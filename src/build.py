@@ -133,6 +133,9 @@ def gauge(label,v):
 sections=""
 for n,(sid,short,a,b,col,place,title,scene,story,ears,(te,cx,da),names,players) in enumerate(E,1):
     ps=f'<div class="listen"><h3>À écouter</h3>{"".join(players)}</div>' if players else ''
+    if sid=='racines':
+        ps='''<div class="listen"><h3>Pour se mettre dans l’ambiance</h3><div class="invite"><h4>La naissance du jazz en 6 extraits</h4>
+<p>De 1916 à 1925, trois minutes de musique qui s’enchaînent toutes seules pendant votre lecture.</p><button type="button" class="btn main" id="tour">▶ Lancer les extraits</button></div></div>'''
     el=('<h3 class="h">À l’oreille</h3><ul class="ears">'+"".join(f'<li>{e}</li>' for e in ears)+'</ul>') if ears else ''
     sections+=f"""<section id="{sid}" class="era" data-c="{col}" style="--c:{col}"><div class="ghost" aria-hidden="true">{a}</div>
 <div class="in"><header class="rv"><p class="place">Chapitre {n} · {place}</p><h2>{title}</h2><p class="scene">{scene}</p></header>

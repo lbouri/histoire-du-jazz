@@ -33,7 +33,24 @@ h1{font-size:clamp(7rem,31vw,22rem);font-weight:900;letter-spacing:-.05em;line-h
  background:linear-gradient(100deg,#f4ecdc 20%,#ffb23e 40%,#ff5d7a 55%,#7d8cff 70%,#f4ecdc 90%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 12s ease-in-out infinite alternate;padding:0 .04em .06em 0}
 @keyframes shine{to{background-position:100% 0}}
 .lead{font:400 italic clamp(1.3rem,3vw,2rem)/1.4 Fr,Georgia,serif;max-width:30ch}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:30px}
+.start{position:relative;display:inline-flex;align-items:center;gap:14px;padding:9px 20px 9px 9px;border-radius:99px;background:var(--ink);color:#0e0d0c;text-decoration:none;line-height:1.25;transition:transform .25s}
+.start:hover{transform:scale(1.04)}
+.start:active{transform:scale(.97)}
+.start b{display:block;font:600 1.2rem Fr,Georgia,serif}
+.start small{font-size:.76rem;color:#5b5247}
+.start b,.start small{white-space:nowrap}
+@media(max-width:385px){.start{gap:10px;padding-right:14px}.start b{font-size:1rem}.start small{font-size:.68rem}}
+.start::before,.start::after{content:"";position:absolute;inset:0;border-radius:99px;border:2px solid #ff6b3d;pointer-events:none;animation:ring 2.8s ease-out infinite}
+.start::after{border-color:#ffb23e;animation-delay:1.4s}
+@keyframes ring{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(1.13,1.5);opacity:0}}
+.mini-disc{width:48px;height:48px;flex:none;border-radius:50%;background:radial-gradient(circle,#0e0d0c 0 5%,transparent 6% 38%,#14110f 39%),conic-gradient(#ff6b3d 0 25%,#e2467a 0 50%,#ffb23e 0);animation:spin 3s linear infinite}
+.go{font:600 1.35rem In,sans-serif;animation:hop 1.4s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(6px)}}
+.alt-link{font-size:.9rem;color:var(--soft);text-underline-offset:4px}
+.invite{padding:24px;border-radius:20px;background:linear-gradient(145deg,#ffffff14,#ffffff06);border:1px solid var(--line)}
+.invite h4{font-size:1.5rem;font-weight:600}
+.invite p{margin:8px 0 18px;font-size:.95rem}
 .btn{border-radius:99px;padding:13px 24px;font-weight:600;text-decoration:none;border:1px solid var(--ink);background:transparent}
 .btn.main{background:var(--ink);color:#0e0d0c}
 nav{position:sticky;top:0;z-index:9;background:#0e0d0ce6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -150,7 +167,8 @@ footer p{max-width:75ch;margin-bottom:10px}
   <p class="kicker">1880 – 2026 · un récit à écouter</p>
   <h1>Jazz</h1>
   <p class="lead">L’histoire d’une musique née de la contrainte, et qui n’a cessé de réclamer sa liberté.</p>
-  <div class="cta"><button type="button" class="btn main" id="tour">▶ La naissance du jazz en 6 extraits</button><a class="btn" href="#carte">Explorer l’histoire</a></div>
+  <div class="cta"><a class="start" id="start" href="#racines"><i class="mini-disc" aria-hidden="true"></i><span><b>Commencer l’aventure</b><small>Chapitre 1 · La Nouvelle-Orléans</small></span><i class="go" aria-hidden="true">↓</i></a>
+  <a class="alt-link" href="#carte">ou voir la carte des courants</a></div>
  </div>
 </div>
 <nav aria-label="Chapitres"><div><a href="#racines">Racines</a><a href="#ragtime">Ragtime</a><a href="#nouvelle-orleans">Nouvelle-Orléans</a><a href="#annees-folles">Jazz Age</a><a href="#swing">Swing</a><a href="#manouche">Manouche</a><a href="#bebop">Bebop</a><a href="#cool">Cool</a><a href="#hard-bop">Hard bop</a><a href="#bossa">Bossa nova</a><a href="#modal">Modal</a><a href="#free">Free</a><a href="#fusion">Fusion</a><a href="#aujourdhui">Aujourd’hui</a><a href="#musiciens">Musiciens</a></div></nav>
@@ -165,7 +183,8 @@ footer p{max-width:75ch;margin-bottom:10px}
 <div class="story rv"><p>Au XIXe siècle, les personnes réduites en esclavage se rassemblent à Congo Square. Des rythmes venus d’Afrique et des Caraïbes y survivent.</p><p>Après l’abolition, le blues, les spirituals, les chants de travail et les fanfares se croisent dans un port où l’on parle français, anglais, espagnol. Il ne manque qu’une étincelle.</p><h3 class="h">À l’oreille</h3><ul class="ears"><li>Appel et réponse : une voix lance, le groupe répond</li><li>Notes « bleues » : légèrement abaissées, expressives</li></ul>
 <div class="gauges"><div class="g"><span>Tempo</span><b role="img" aria-label="2 sur 5"><i class="on" style="--d:0"></i><i class="on" style="--d:1"></i><i class="" style="--d:2"></i><i class="" style="--d:3"></i><i class="" style="--d:4"></i></b></div><div class="g"><span>Complexité</span><b role="img" aria-label="1 sur 5"><i class="on" style="--d:0"></i><i class="" style="--d:1"></i><i class="" style="--d:2"></i><i class="" style="--d:3"></i><i class="" style="--d:4"></i></b></div><div class="g"><span>Envie de danser</span><b role="img" aria-label="4 sur 5"><i class="on" style="--d:0"></i><i class="on" style="--d:1"></i><i class="on" style="--d:2"></i><i class="on" style="--d:3"></i><i class="" style="--d:4"></i></b></div><small>Repères indicatifs, propres à ce site</small></div>
 <ul class="chips"><li>Fanfares</li><li>Spirituals</li><li>Blues rural</li></ul></div>
-<div class="side rv"></div></div></section>
+<div class="side rv"><div class="listen"><h3>Pour se mettre dans l’ambiance</h3><div class="invite"><h4>La naissance du jazz en 6 extraits</h4>
+<p>De 1916 à 1925, trois minutes de musique qui s’enchaînent toutes seules pendant votre lecture.</p><button type="button" class="btn main" id="tour">▶ Lancer les extraits</button></div></div></div></div></section>
 <section id="ragtime" class="era" data-c="#e8b12c" style="--c:#e8b12c"><div class="ghost" aria-hidden="true">1895</div>
 <div class="in"><header class="rv"><p class="place">Chapitre 2 · Sedalia, Missouri</p><h2>Le temps déchiré</h2><p class="scene">Au Maple Leaf Club, un pianiste fait trébucher la mélodie sans jamais perdre le pas.</p></header>
 <div class="story rv"><p>Le ragtime est écrit, précis, et pourtant il balance. La main gauche marche au pas, la droite arrive « à côté » du temps.</p><p>En 1899, Scott Joplin publie <em>Maple Leaf Rag</em>. La partition se vend partout : l’Amérique découvre la syncope dans son salon.</p><h3 class="h">À l’oreille</h3><ul class="ears"><li>La basse alterne grave et accord, comme une marche</li><li>La mélodie tombe entre les temps</li></ul>
@@ -433,7 +452,7 @@ $('.hero').addEventListener('pointermove',e=>{mx=e.clientX/W;my=e.clientY/innerH
 new IntersectionObserver(([e])=>{const was=heroOn;heroOn=e.isIntersecting;if(heroOn&&!was&&!calm){requestAnimationFrame(waves);requestAnimationFrame(drawNotes)}}).observe($('.hero'));
 /* characters radiating from the record: they light up as each wave passes, then fade away */
 const nc=$('#notes'),n2=nc.getContext('2d'),vinyl=$('.vinyl'),GLYPHS=['·','-','+','*','♩','♪','♫','♯'],INKS=['#ff6b3d','#ffb23e','#e2467a','#7d8cff','#2fb39b'];
-let cells=[],rec,lastNotes=0;
+let cells=[],rec,lastNotes=0,burst=-9;
 const hash=(x,y)=>{const v=Math.sin(x*127.1+y*311.7)*43758.5453;return v-Math.floor(v)};
 function layNotes(){
  const d=Math.min(2,devicePixelRatio||1),w=nc.clientWidth,h=nc.clientHeight,o=nc.getBoundingClientRect(),box=e=>{const r=e.getBoundingClientRect();return{l:r.left-o.left,t:r.top-o.top,r:r.right-o.left,b:r.bottom-o.top}};
@@ -442,13 +461,13 @@ function layNotes(){
  vinyl.style.width=w<900?Math.max(84,Math.min(w*.5,box($('.hero .kicker')).t-14))+'px':'';
  const v=box(vinyl);rec={x:(v.l+v.r)/2,y:(v.t+v.b)/2,r:(v.r-v.l)/2};
  /* keep the words readable: characters stay faint behind them */
- const range=document.createRange(),words=$$('.hero .kicker,.hero h1,.hero .lead,.hero .btn').map(e=>{range.selectNodeContents(e);return box(range)});
+ const range=document.createRange(),words=$$('.hero .kicker,.hero h1,.hero .lead,.start,.alt-link').map(e=>{range.selectNodeContents(e);return box(range)});
  const reach=Math.max(w*.62,h*.75);cells=[];
  for(let y=8,j=0;y<h;y+=16,j++)for(let x=6,i=0;x<w;x+=13,i++){
   const dx=x-rec.x,dy=y-rec.y,dist=Math.hypot(dx,dy)-rec.r;
   if(dist<3||dist>reach)continue;
   const over=words.some(q=>x>q.l-10&&x<q.r+10&&y>q.t-6&&y<q.b+6),seed=hash(i,j);
-  cells.push({x,y,dist,seed,a:Math.atan2(dy,dx),fade:(1-dist/reach)**1.4*(over?.16:1),ink:seed>.55?INKS[Math.floor(seed*997)%5]:'#f4ecdc'});
+  cells.push({x,y,dist,seed,a:Math.atan2(dy,dx),over,fade:(1-dist/reach)**1.4*(over?.16:1),ink:seed>.55?INKS[Math.floor(seed*997)%5]:'#f4ecdc'});
  }
  if(calm)drawNotes(1500);
 }
@@ -459,13 +478,23 @@ function drawNotes(now){
  for(const c of cells){
   const bend=Math.sin(c.a*3+t*.35)*1.1+Math.sin(c.a*7-t*.5)*.6;
   const crest=Math.max(0,Math.sin(c.dist*.034-t*1.9+bend));
-  const p=crest**1.3*(.6+.4*Math.sin(c.seed*40+t*3))*c.fade*(1+live*.7);
+  /* the start button sends one bright ring out of the record */
+  const front=Math.exp(-(((c.dist-(t-burst)*1300)/70)**2))*(c.over?.25:.9);
+  const p=Math.max(front,crest**1.3*(.6+.4*Math.sin(c.seed*40+t*3))*c.fade*(1+live*.7));
   if(p<.03)continue;
   n2.globalAlpha=Math.min(.95,p*(c.ink==='#f4ecdc'?.8:1.8));n2.fillStyle=c.ink;
   n2.fillText(GLYPHS[Math.min(7,Math.floor(p*10+c.seed*1.5))],c.x,c.y);
  }
 }
 addEventListener('resize',layNotes);layNotes();document.fonts?.ready.then(layNotes);if(!calm)requestAnimationFrame(drawNotes);
+/* start: the record speeds up, a ring of notes goes out, then the page glides to chapter 1 */
+$('#start').addEventListener('click',e=>{
+ if(calm||e.metaKey||e.ctrlKey||e.shiftKey)return;
+ e.preventDefault();burst=performance.now()/1000;
+ const spin=$('.vinyl svg').getAnimations?.()[0];
+ if(spin){spin.updatePlaybackRate(7);setTimeout(()=>spin.updatePlaybackRate(1),1400)}
+ setTimeout(()=>{location.hash='racines'},450);
+});
 /* reveal on scroll */
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 $$('.rv,.scroller,.lives').forEach(el=>seen.observe(el));

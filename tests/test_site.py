@@ -104,7 +104,7 @@ def test_le_vinyle_laisse_le_texte_lisible(browser, width, height):
     covered = page.evaluate("""() => {
       const v = document.querySelector('.vinyl').getBoundingClientRect();
       const cx = v.x + v.width / 2, cy = v.y + v.height / 2, range = document.createRange();
-      return ['.kicker', '.lead'].filter(s => {
+      return ['.kicker', '.lead', '.start'].filter(s => {
         range.selectNodeContents(document.querySelector('.hero ' + s));
         return [...range.getClientRects()].some(r => {
           const dx = Math.max(r.left - cx, 0, cx - r.right), dy = Math.max(r.top - cy, 0, cy - r.bottom);
@@ -114,6 +114,12 @@ def test_le_vinyle_laisse_le_texte_lisible(browser, width, height):
     }""")
     page.close()
     assert covered == []
+
+
+def test_le_bouton_mene_au_chapitre_1(site):
+    site.click("#start")
+    site.wait_for_function("Math.abs(document.querySelector('#racines').getBoundingClientRect().top - 56) < 3")
+    assert site.evaluate("location.hash") == "#racines"
 
 
 def test_un_extrait_se_lance_et_se_met_en_pause(site):
