@@ -1,0 +1,126 @@
+"""Tests du site, sans accès réseau : les sources audio et Spotify sont simulées."""
+import io
+import math
+import pathlib
+import re
+import struct
+import subprocess
+import sys
+import wave
+
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+INDEX = ROOT / "index.html"
+HTML = INDEX.read_text(encoding="utf-8")
+BLOCKED = "default-src 'self' data: blob: 'unsafe-inline'; frame-src 'none'"
+
+
+def tone(seconds=40, rate=8000):
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes(b"".join(struct.pack("<h", int(8000 * math.sin(i / 3))) for i in range(rate * seconds)))
+    return buf.getvalue()
+
+
+WAV = tone()
+
+
+@pytest.fixture(scope="session")
+def browser_type_launch_args():
+    return {"args": ["--autoplay-policy=no-user-gesture-required"]}
+
+
+@pytest.fixture(params=["mobile", "ordinateur"])
+def site(request, browser):
+    phone = request.param == "mobile"
+    size = {"width": 390, "height": 780} if phone else {"width": 1280, "height": 800}
+    ctx = browser.new_context(viewport=size, is_mobile=phone, has_touch=phone)
+    page = ctx.new_page()
+    page.js_errors = []
+    page.on("pageerror", lambda e: page.js_errors.append(str(e)))
+
+    def handle(route):
+        url = route.request.url
+        if "upload.wikimedia.org" in url:
+            route.fulfill(body=WAV, content_type="audio/wav", headers={"Access-Control-Allow-Origin": "*"})
+        elif "open.spotify.com/embed" in url:
+            route.fulfill(body="<p>lecteur</p>", content_type="text/html")
+        elif url.startswith("http"):
+            route.abort()
+        else:
+            route.continue_()
+
+    page.route("**/*", handle)
+    page.goto(INDEX.as_uri())
+    yield page
+    assert page.js_errors == []
+    ctx.close()
+
+
+def test_index_est_a_jour():
+    subprocess.run([sys.executable, str(ROOT / "src" / "build.py")], check=True)
+    assert INDEX.read_text(encoding="utf-8") == HTML, "Lancez python src/build.py puis committez index.html"
+
+
+def test_contenu_complet():
+    assert HTML.count('class="era"') == 14
+    assert len(re.findall(r'data-play="\w+"', HTML)) == 6
+    assert len(re.findall(r'class="track spot"', HTML)) == 9
+    assert "<!--" not in HTML, "Un repère du modèle n'a pas été remplacé"
+
+
+def test_liens_internes():
+    ids = re.findall(r'\bid="([^"]+)"', HTML)
+    assert len(ids) == len(set(ids)), "Identifiant en double"
+    assert set(re.findall(r'href="#([^"]+)"', HTML)) <= set(ids)
+
+
+def test_aucun_debordement(site):
+    assert site.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def test_un_extrait_se_lance_et_se_met_en_pause(site):
+    button = site.locator('[data-play="livery"]')
+    button.click()
+    site.wait_for_function("!au.paused && au.currentTime > 0.2")
+    assert site.inner_text("#t") == "Livery Stable Blues"
+    button.click()
+    site.wait_for_function("au.paused")
+
+
+def test_le_parcours_enchaine_apres_30_secondes(site):
+    site.click("#tour")
+    site.wait_for_function("key === 'maple' && au.currentTime > 0.2")
+    site.evaluate("au.playbackRate = 16")
+    site.wait_for_function("key === 'livery' && !au.paused", timeout=15000)
+
+
+def test_spotify_se_charge_seulement_au_clic(site):
+    assert site.locator("iframe").count() == 0
+    site.click("#swing .load")
+    assert "open.spotify.com/embed/track/" in site.get_attribute("#swing iframe", "src")
+
+
+def test_filtre_des_musiciens(site):
+    site.click('[data-f="swing"]')
+    assert site.locator(".lives li:visible").count() == 6
+    site.click('[data-f="all"]')
+    assert site.locator(".lives li:visible").count() == 20
+
+
+def test_liens_directs_si_les_lecteurs_sont_bloques(browser, tmp_path):
+    copy = tmp_path / "index.html"
+    meta = f'<head><meta http-equiv="Content-Security-Policy" content="{BLOCKED}">'
+    copy.write_text(HTML.replace("<head>", meta, 1), encoding="utf-8")
+    page = browser.new_page()
+    page.goto(copy.as_uri())
+    page.click("#tour")
+    page.wait_for_selector('#s a[href*="commons.wikimedia.org"]')
+    page.click("#close")
+    page.click("#swing .load")
+    page.wait_for_selector('#swing a.load[href*="open.spotify.com/track/"]')
+    page.close()

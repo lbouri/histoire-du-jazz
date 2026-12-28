@@ -1,0 +1,19 @@
+name: Liens
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 3 * *"
+
+permissions:
+  contents: read
+
+jobs:
+  liens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python tests/check_links.py
