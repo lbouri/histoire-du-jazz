@@ -73,6 +73,12 @@ def test_contenu_complet():
     assert "<!--" not in HTML, "Un repère du modèle n'a pas été remplacé"
 
 
+def test_chapitres_dans_l_ordre_chronologique():
+    years = [int(y) for y in re.findall(r'class="ghost"[^>]*>(\d{4})<', HTML)]
+    assert len(years) == 14
+    assert years == sorted(years)
+
+
 def test_liens_internes():
     ids = re.findall(r'\bid="([^"]+)"', HTML)
     assert len(ids) == len(set(ids)), "Identifiant en double"

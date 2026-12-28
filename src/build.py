@@ -101,6 +101,11 @@ E=[
  ["Une nouvelle génération garde la virtuosité du bop mais veut un son plus chaud, plus physique : blues et gospel reviennent au premier plan.","Les Jazz Messengers d’Art Blakey deviennent une école où passent des générations de jeunes talents."],
  ['Un rythme appuyé','Des thèmes que l’on peut chanter'],(3,4,4),['Art Blakey','Horace Silver','Clifford Brown','Sonny Rollins','Charles Mingus'],
  [spot('Moanin’','Art Blakey & The Jazz Messengers',1958,'Appel du piano, réponse de l’orchestre.','4Vkk3iD1VrENHJEACNddvt')]),
+('bossa','Bossa nova',1958,1968,'#4fc46a','La Havane · Rio · New York','Le jazz prend le soleil',
+ "Une voix presque murmurée, une guitare, et le monde découvre Ipanema.",
+ ["Le jazz regardait déjà vers le sud : en 1947, Dizzy Gillespie et le percussionniste cubain Chano Pozo avaient marié bebop et rythmes afro-cubains.","À la fin des années 1950 naît au Brésil la bossa nova. Sa rencontre avec le saxophone de Stan Getz en fait un succès planétaire."],
+ ['La guitare joue en décalé','Le chant reste intime'],(2,3,4),['Antônio Carlos Jobim','João Gilberto','Stan Getz','Chano Pozo'],
+ [spot('The Girl from Ipanema','Stan Getz, João et Astrud Gilberto',1964,'Douceur et balancement.','1mzKd4lul92VCIdehoP8rg')]),
 ('modal','Modal',1958,1967,'#8c86ff','New York · studio Columbia','Moins d’accords, plus d’espace',
  "Au printemps 1959, Miles Davis arrive en studio avec de simples esquisses.",
  ["Plutôt que de courir après les accords, les musiciens improvisent longuement sur quelques modes. Le temps semble s’étirer.","<em>Kind of Blue</em> devient l’un des albums de jazz les plus vendus. John Coltrane poussera ensuite cette liberté très loin."],
@@ -111,11 +116,6 @@ E=[
  ["Ornette Coleman abandonne les grilles d’accords. Certains crient à l’imposture, d’autres au génie.","Dans l’Amérique de la lutte pour les droits civiques, la liberté musicale prend aussi un sens politique."],
  ['La mélodie ne suit aucune grille','Les souffleurs s’écartent du tempo'],(4,5,1),['Ornette Coleman','Cecil Taylor','Albert Ayler','Sun Ra','John Coltrane'],
  [spot('Lonely Woman','Ornette Coleman',1959,'Une plainte libre sur une rythmique rapide.','23aDP04QX8MAHA99FLaPtN')]),
-('bossa','Bossa & latin',1947,1968,'#4fc46a','La Havane · Rio · New York','Le jazz prend le soleil',
- "Une voix presque murmurée, une guitare, et le monde découvre Ipanema.",
- ["Dès 1947, Dizzy Gillespie et le percussionniste cubain Chano Pozo marient bebop et rythmes afro-cubains.","À la fin des années 1950 naît au Brésil la bossa nova. Sa rencontre avec le saxophone de Stan Getz en fait un succès planétaire."],
- ['La guitare joue en décalé','Le chant reste intime'],(2,3,4),['Antônio Carlos Jobim','João Gilberto','Stan Getz','Chano Pozo'],
- [spot('The Girl from Ipanema','Stan Getz, João et Astrud Gilberto',1964,'Douceur et balancement.','1mzKd4lul92VCIdehoP8rg')]),
 ('fusion','Fusion',1969,1985,'#b866e8','Studios électriques','Le jazz se branche',
  "Claviers électriques, basse qui gronde, bandes magnétiques découpées au montage.",
  ["Avec <em>Bitches Brew</em> (enregistré en 1969), Miles Davis assume le choc du rock et du funk.","Ses anciens partenaires fondent les groupes phares du genre. Herbie Hancock fait danser une nouvelle génération."],
@@ -123,17 +123,18 @@ E=[
  [spot('Chameleon','Herbie Hancock',1973,'Un classique du jazz-funk.','4Ce66JznW8QbeyTdSzdGwR')]),
 ('aujourdhui','Aujourd’hui',1980,2026,'#f4ecdc','Londres · Los Angeles · Paris…','L’histoire continue',
  "Chaque 30 avril, l’UNESCO célèbre la Journée internationale du jazz.",
- ["Certains, comme Wynton Marsalis, défendent l’héritage. D’autres mélangent jazz, hip-hop, électro ou musiques du monde.","La meilleure suite de ce récit est peut-être un concert près de chez vous."],
+ ["<strong>Années 1980.</strong> Après l’électricité, le retour à l’acoustique : le trompettiste Wynton Marsalis défend l’héritage du swing et du bop. En France, le pianiste Michel Petrucciani s’impose sur la scène internationale.",
+  "<strong>Années 1990 et 2000.</strong> Le hip-hop puise dans les disques de jazz, et des musiciens lui répondent. Brad Mehldau, lui, improvise aussi bien sur des standards que sur des chansons rock.",
+  "<strong>Depuis 2010.</strong> Robert Glasper rapproche jazz, soul et rap avec <em>Black Radio</em> (2012), Kamasi Washington voit grand avec <em>The Epic</em> (2015), et une jeune scène londonienne mêle jazz, afrobeat et musiques de club.","La meilleure suite de ce récit est peut-être un concert près de chez vous."],
  [],(3,4,3),['Wynton Marsalis','Brad Mehldau','Esperanza Spalding','Robert Glasper','Kamasi Washington','Michel Petrucciani','Ibrahim Maalouf'],[]),
 ]
 def gauge(label,v):
     return f'<div class="g"><span>{label}</span><b role="img" aria-label="{v} sur 5">'+"".join(f'<i class="{"on" if i<v else ""}" style="--d:{i}"></i>' for i in range(5))+'</b></div>'
 sections=""
 for n,(sid,short,a,b,col,place,title,scene,story,ears,(te,cx,da),names,players) in enumerate(E,1):
-    year={'racines':'1880','aujourdhui':'2026'}.get(sid,str(a))
     ps=f'<div class="listen"><h3>À écouter</h3>{"".join(players)}</div>' if players else ''
     el=('<h3 class="h">À l’oreille</h3><ul class="ears">'+"".join(f'<li>{e}</li>' for e in ears)+'</ul>') if ears else ''
-    sections+=f"""<section id="{sid}" class="era" data-c="{col}" style="--c:{col}"><div class="ghost" aria-hidden="true">{year}</div>
+    sections+=f"""<section id="{sid}" class="era" data-c="{col}" style="--c:{col}"><div class="ghost" aria-hidden="true">{a}</div>
 <div class="in"><header class="rv"><p class="place">Chapitre {n} · {place}</p><h2>{title}</h2><p class="scene">{scene}</p></header>
 <div class="story rv">{"".join(f"<p>{p}</p>" for p in story)}{el}
 <div class="gauges">{gauge('Tempo',te)}{gauge('Complexité',cx)}{gauge('Envie de danser',da)}<small>Repères indicatifs, propres à ce site</small></div>
@@ -152,7 +153,7 @@ for p,c in LINKS:
     m.append(f'<path class="link" data-a="{p}" data-b="{c}" pathLength="1" d="M{x:.0f} {ay} C{x:.0f} {by} {x:.0f} {by} {b0:.0f} {by}" stroke="{col}"/>')
 for k,(x0,x1,y,col,short) in pos.items():
     right=x1+130<1100
-    tx,an=(x1+10,'start') if right else (x0-10,'end')
+    tx,an=(x1+10,'start') if right else (x0-44,'end')
     m.append(f'<a href="#{k}" data-k="{k}"><rect class="hit" x="{x0-6:.0f}" y="{y-16}" width="{x1-x0+12:.0f}" height="32"/><rect class="b" x="{x0:.0f}" y="{y-8}" width="{x1-x0:.0f}" height="16" rx="8" fill="{col}"/><text x="{tx:.0f}" y="{y+5}" text-anchor="{an}">{short}</text></a>')
 m.append('</svg>')
 # frise des musiciens
