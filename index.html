@@ -487,13 +487,28 @@ function drawNotes(now){
  }
 }
 addEventListener('resize',layNotes);layNotes();document.fonts?.ready.then(layNotes);if(!calm)requestAnimationFrame(drawNotes);
+/* setting location.hash does nothing when the address already ends with it, so scroll directly,
+   then check the arrival: if something cut the glide short and the reader did not scroll, finish the trip */
+let trip=0;
+function goTo(id){
+ const el=document.getElementById(id),me=++trip,away=()=>Math.abs(el.getBoundingClientRect().top-56)>6;
+ let mine=true;const stop=()=>{mine=false};
+ ['wheel','touchmove','keydown'].forEach(t=>addEventListener(t,stop,{passive:true,once:true}));
+ if(location.hash!=='#'+id)try{history.pushState(null,'','#'+id)}catch{}
+ el.scrollIntoView({behavior:'smooth',block:'start'});
+ let last=-1;const watch=setInterval(()=>{
+  if(!mine||me!==trip){clearInterval(watch);return}
+  if(scrollY!==last){last=scrollY;return}
+  clearInterval(watch);if(away())el.scrollIntoView({behavior:'instant',block:'start'});
+ },200);
+}
 /* start: the record speeds up, a ring of notes goes out, then the page glides to chapter 1 */
 $('#start').addEventListener('click',e=>{
  if(calm||e.metaKey||e.ctrlKey||e.shiftKey)return;
  e.preventDefault();burst=performance.now()/1000;
  const spin=$('.vinyl svg').getAnimations?.()[0];
  if(spin){spin.updatePlaybackRate(7);setTimeout(()=>spin.updatePlaybackRate(1),1400)}
- setTimeout(()=>{location.hash='racines'},450);
+ setTimeout(()=>goTo('racines'),450);
 });
 /* reveal on scroll */
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});

@@ -19,5 +19,7 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-dev.txt
       - run: pip install -r requirements-dev.txt
-      - run: playwright install --with-deps chromium
+      - run: playwright install --with-deps chromium webkit
       - run: pytest -v
+      - name: Bouton de départ sur le moteur de Safari
+        run: pytest -v --browser webkit -k bouton

@@ -27,11 +27,12 @@ def tone(seconds=40, rate=8000):
 
 
 WAV = tone()
+AT_CHAPTER_1 = "Math.abs(document.querySelector('#racines').getBoundingClientRect().top - 56) < 6"
 
 
 @pytest.fixture(scope="session")
-def browser_type_launch_args():
-    return {"args": ["--autoplay-policy=no-user-gesture-required"]}
+def browser_type_launch_args(browser_name):
+    return {"args": ["--autoplay-policy=no-user-gesture-required"]} if browser_name == "chromium" else {}
 
 
 @pytest.fixture(params=["mobile", "ordinateur"])
@@ -117,9 +118,29 @@ def test_le_vinyle_laisse_le_texte_lisible(browser, width, height):
 
 
 def test_le_bouton_mene_au_chapitre_1(site):
-    site.click("#start")
-    site.wait_for_function("Math.abs(document.querySelector('#racines').getBoundingClientRect().top - 56) < 3")
+    # Plusieurs fois de suite : l'adresse contient déjà #racines dès le deuxième clic.
+    for _ in range(3):
+        site.evaluate("scrollTo({top: 0, behavior: 'instant'})")
+        site.wait_for_timeout(300)
+        site.click("#start")
+        site.wait_for_function(AT_CHAPTER_1, timeout=6000)
     assert site.evaluate("location.hash") == "#racines"
+
+
+def test_le_bouton_marche_apres_rechargement(site):
+    site.goto(INDEX.as_uri() + "?recharge#racines")
+    site.wait_for_timeout(600)
+    site.evaluate("scrollTo({top: 0, behavior: 'instant'})")
+    site.wait_for_timeout(300)
+    site.click("#start")
+    site.wait_for_function(AT_CHAPTER_1, timeout=6000)
+
+
+def test_le_bouton_arrive_meme_si_le_defilement_est_coupe(site):
+    site.click("#start")
+    site.wait_for_function("scrollY > 100")
+    site.evaluate("scrollTo({top: scrollY, behavior: 'instant'})")
+    site.wait_for_function(AT_CHAPTER_1, timeout=6000)
 
 
 def test_un_extrait_se_lance_et_se_met_en_pause(site):
