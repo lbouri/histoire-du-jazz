@@ -89,6 +89,33 @@ def test_aucun_debordement(site):
     assert site.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
+def test_le_vinyle_ne_deplace_rien(site):
+    top = "document.querySelector('#carte').getBoundingClientRect().top + scrollY"
+    before = site.evaluate(top)
+    site.evaluate("document.querySelectorAll('.vinyl, #notes').forEach(e => e.remove())")
+    assert site.evaluate(top) == before
+
+
+@pytest.mark.parametrize("width,height", [(360, 640), (390, 780), (768, 1024), (1280, 800)])
+def test_le_vinyle_laisse_le_texte_lisible(browser, width, height):
+    page = browser.new_page(viewport={"width": width, "height": height})
+    page.goto(INDEX.as_uri())
+    page.evaluate("document.fonts.ready.then(layNotes)")
+    covered = page.evaluate("""() => {
+      const v = document.querySelector('.vinyl').getBoundingClientRect();
+      const cx = v.x + v.width / 2, cy = v.y + v.height / 2, range = document.createRange();
+      return ['.kicker', '.lead'].filter(s => {
+        range.selectNodeContents(document.querySelector('.hero ' + s));
+        return [...range.getClientRects()].some(r => {
+          const dx = Math.max(r.left - cx, 0, cx - r.right), dy = Math.max(r.top - cy, 0, cy - r.bottom);
+          return Math.hypot(dx, dy) < v.width / 2;
+        });
+      });
+    }""")
+    page.close()
+    assert covered == []
+
+
 def test_un_extrait_se_lance_et_se_met_en_pause(site):
     button = site.locator('[data-play="livery"]')
     button.click()
