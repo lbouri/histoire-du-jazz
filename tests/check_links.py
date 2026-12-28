@@ -25,7 +25,8 @@ def status(url):
                 return r.status
         except Exception as e:
             error = getattr(e, "code", None) or repr(e)
-            time.sleep(5 * (attempt + 1))
+            wait = (getattr(e, "headers", None) or {}).get("Retry-After", "")
+            time.sleep(min(int(wait), 120) if wait.isdigit() else 20 * (attempt + 1))
     return error
 
 
@@ -33,8 +34,9 @@ if __name__ == "__main__":
     bad = 0
     for url in targets():
         s = status(url)
-        ok = s in (200, 206)
-        bad += not ok
-        print("OK " if ok else "KO ", s, url)
-        time.sleep(1)
+        # 429 : le serveur limite nos requêtes, cela ne dit rien du fichier.
+        label = "OK" if s in (200, 206) else "NON VERIFIE" if s == 429 else "KO"
+        bad += label == "KO"
+        print(label, s, url, flush=True)
+        time.sleep(6)
     sys.exit(1 if bad else 0)
