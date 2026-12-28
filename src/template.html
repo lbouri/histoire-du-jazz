@@ -89,8 +89,8 @@ svg a.lit .b{filter:brightness(1.25) drop-shadow(0 0 6px currentColor)}
 .play{width:56px;height:56px;border-radius:50%;border:0;background:var(--c);display:grid;place-items:center;flex:none}
 .play span{border-left:17px solid #111;border-block:11px solid transparent;margin-left:5px}
 .play.is span{width:16px;height:19px;border-block:0;border-inline:5px solid #111;margin:0}
-.frame{margin-top:12px;min-height:80px}
-.load{width:100%;height:80px;border-radius:12px;border:1px dashed var(--c);background:transparent;font-weight:600}
+.frame{margin-top:12px;min-height:152px}
+.load{width:100%;height:152px;border-radius:12px;border:1px dashed var(--c);background:transparent;font-weight:600}
 .out{display:grid;place-items:center;text-align:center;text-decoration:none;padding:0 12px}
 iframe{width:100%;height:152px;border:0;border-radius:12px;display:block}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
@@ -163,7 +163,7 @@ footer p{max-width:75ch;margin-bottom:10px}
 </main>
 <footer>
  <p><strong>Crédits et droits.</strong> Les enregistrements marqués « Domaine public (É.-U.) » datent de 1916 à 1925 et sont diffusés par Wikimedia Commons.</p>
- <p>Les morceaux plus récents restent protégés : ils sont écoutés via le lecteur officiel de Spotify, sans copie sur ce site. La durée d’écoute dépend de Spotify et de votre compte. Le lecteur n’est chargé que si vous cliquez, et Spotify peut alors déposer des cookies.</p>
+ <p>Les morceaux plus récents restent protégés : ils sont écoutés via le lecteur officiel de Spotify, sans copie sur ce site. La durée d’écoute dépend de Spotify et de votre compte. Chaque lecteur se charge quand vous arrivez à son niveau, et Spotify peut alors déposer des cookies.</p>
  <p>Textes et graphismes originaux. Polices Fraunces et Inter (licence SIL Open Font).</p>
 </footer>
 <div id="dock" role="region" aria-label="Lecteur">
@@ -242,13 +242,21 @@ $('#pp').addEventListener('click',()=>toggle(key));
 $('#next').addEventListener('click',next);
 $('#close').addEventListener('click',()=>{tour=false;au.pause();dock.classList.remove('open')});
 $('#tour').addEventListener('click',()=>{tour=true;au.volume=1;play(ORDER[0])});
-$$('.load').forEach(btn=>btn.addEventListener('click',()=>{
- tour=false;au.pause();dock.classList.remove('open');
+function showSpotify(btn){
+ if(!btn.isConnected)return;
  const s=btn.closest('.spot'),f=document.createElement('iframe');
  f.src='https://open.spotify.com/embed/track/'+s.dataset.id+'?theme=0';
  f.title='Lecteur Spotify : '+s.dataset.title;f.allow='autoplay; encrypted-media; clipboard-write';
  btn.replaceWith(f);
-}));
+}
+/* each player loads as it comes near the screen; the short wait skips those passed by a menu jump */
+const near=new IntersectionObserver(es=>es.forEach(({target:b,isIntersecting})=>{
+ clearTimeout(b.wait);
+ if(isIntersecting)b.wait=setTimeout(()=>{near.unobserve(b);showSpotify(b)},250);
+}),{rootMargin:'250px 0px'});
+$$('.load').forEach(b=>{near.observe(b);b.addEventListener('click',()=>showSpotify(b))});
+/* using a Spotify player stops the site's own music */
+addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement?.tagName==='IFRAME'){tour=false;au.pause()}}));
 /* some previews forbid outside players: say so and offer the direct link */
 document.addEventListener('securitypolicyviolation',e=>{
  if(!/frame|child|default/.test(e.effectiveDirective)||!e.blockedURI.includes('spotify'))return;

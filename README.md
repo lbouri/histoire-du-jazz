@@ -6,7 +6,7 @@ Un site d'une page qui raconte l'histoire du jazz, des racines à aujourd'hui, a
 
 - 14 chapitres, une carte des courants et une frise de 20 musiciens
 - 6 enregistrements de 1916 à 1925, en extraits de 30 secondes ou en entier
-- 9 morceaux plus récents via le lecteur officiel de Spotify, chargé seulement au clic
+- 9 morceaux plus récents via le lecteur officiel de Spotify, chargé quand on arrive à son niveau
 - Aucune dépendance : tout le site tient dans `index.html`
 
 ## Modifier le site

@@ -105,10 +105,23 @@ def test_le_parcours_enchaine_apres_30_secondes(site):
     site.wait_for_function("key === 'livery' && !au.paused", timeout=15000)
 
 
-def test_spotify_se_charge_seulement_au_clic(site):
-    assert site.locator("iframe").count() == 0
-    site.click("#swing .load")
+def test_spotify_s_affiche_au_defilement(site):
+    site.wait_for_timeout(600)
+    assert site.locator("iframe").count() == 0, "Aucun lecteur ne doit se charger en haut de page"
+    site.locator("#swing .frame").scroll_into_view_if_needed()
+    site.wait_for_selector("#swing iframe")
     assert "open.spotify.com/embed/track/" in site.get_attribute("#swing iframe", "src")
+    assert site.locator("#fusion iframe").count() == 0, "Les lecteurs éloignés doivent attendre"
+
+
+def test_spotify_met_le_site_en_pause(site):
+    site.click('[data-play="stlouis"]')
+    site.wait_for_function("!au.paused")
+    site.locator("#swing .frame").scroll_into_view_if_needed()
+    site.wait_for_selector("#swing iframe")
+    assert not site.evaluate("au.paused"), "Afficher le lecteur ne doit pas couper la musique"
+    site.click("#swing iframe")
+    site.wait_for_function("au.paused")
 
 
 def test_filtre_des_musiciens(site):
@@ -127,6 +140,6 @@ def test_liens_directs_si_les_lecteurs_sont_bloques(browser, tmp_path):
     page.click("#tour")
     page.wait_for_selector('#s a[href*="commons.wikimedia.org"]')
     page.click("#close")
-    page.click("#swing .load")
+    page.locator("#swing .frame").scroll_into_view_if_needed()
     page.wait_for_selector('#swing a.load[href*="open.spotify.com/track/"]')
     page.close()
