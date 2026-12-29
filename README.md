@@ -1,27 +1,48 @@
-# Jazz, un siècle de liberté
+<p align="center">
+  <a href="https://lbouri.github.io/histoire-du-jazz/"><img src="assets/banniere.svg" alt="Jazz, un siècle de liberté, à écouter" width="100%"></a>
+</p>
 
-Un site d'une page qui raconte l'histoire du jazz, des racines à aujourd'hui, avec des extraits à écouter.
+<p align="center">
+  <a href="https://github.com/lbouri/histoire-du-jazz/actions/workflows/ci.yml"><img src="https://github.com/lbouri/histoire-du-jazz/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/lbouri/histoire-du-jazz/actions/workflows/liens.yml"><img src="https://github.com/lbouri/histoire-du-jazz/actions/workflows/liens.yml/badge.svg" alt="Liens"></a>
+  <img src="https://img.shields.io/badge/chapitres-20-ff6b3d" alt="20 chapitres">
+  <img src="https://img.shields.io/badge/portraits-41-ffb23e" alt="41 portraits">
+  <img src="https://img.shields.io/badge/langue-fran%C3%A7ais-7d8cff" alt="Langue : français">
+</p>
 
-**[Voir le site](https://lbouri.github.io/histoire-du-jazz/)**
+<h3 align="center"><a href="https://lbouri.github.io/histoire-du-jazz/">▶ Ouvrir le site</a></h3>
 
-- 14 chapitres, une carte des courants et une frise de 20 musiciens
-- 6 enregistrements de 1916 à 1925, en extraits de 30 secondes ou en entier
-- 9 morceaux plus récents via le lecteur officiel de Spotify, chargé quand on arrive à son niveau
-- Aucune dépendance : tout le site tient dans `index.html`
+L'histoire du jazz racontée comme un récit, de 1880 à aujourd'hui, avec la musique à portée de doigt.
+
+<p align="center">
+  <img src="assets/demo.gif" alt="Trois pages de musiciens, avec leur album qui tourne en 3D" width="640">
+</p>
+
+## Au programme
+
+- **20 chapitres**, des chants de travail à la scène londonienne, et une carte des courants
+- **41 portraits**, de Scott Joplin à Samara Joy : un album en 3D à faire tourner, l'essentiel sur une carte, une histoire courte et deux anecdotes
+- **28 morceaux** au fil du récit, dont 6 enregistrements de 1916 à 1925 en écoute directe
+- Pensé d'abord pour le téléphone, utilisable au clavier, et calme si vous avez réduit les animations
 
 ## Modifier le site
 
-Ne modifiez pas `index.html` à la main : il est généré.
+`index.html`, `musiciens/` et `assets/pochettes/` sont générés : ne les modifiez pas à la main.
 
 | Fichier | Contenu |
 | --- | --- |
-| `src/build.py` | Textes, dates, musiciens et morceaux |
-| `src/template.html` | Mise en page, styles et scripts |
-| `src/fonts/` | Polices intégrées à la page |
+| `src/build.py` | Chapitres, dates et morceaux |
+| `src/musiciens.py` | Portraits, albums et anecdotes |
+| `src/pochettes.py` | Dessin des pochettes |
+| `src/template.html` | Page d'accueil |
+| `src/musicien.html` | Modèle d'une page de musicien |
+| `assets/` | Logo, polices, style et script des pages de musiciens |
 
 ```sh
 python src/build.py
 ```
+
+Pour ajouter un musicien, copiez une entrée de `src/musiciens.py`, changez-la, puis relancez la commande. L'identifiant de l'album est le nombre à la fin de son adresse sur deezer.com.
 
 ## Tester
 
@@ -31,9 +52,7 @@ playwright install chromium
 pytest
 ```
 
-Les tests tournent à chaque push. Ils vérifient que `index.html` est à jour, que les liens internes existent, et que la lecture, le parcours et les filtres fonctionnent sur mobile et ordinateur. Le réseau y est simulé.
-
-Un second workflow, « Liens », vérifie chaque mois que les morceaux existent toujours en ligne. Il se lance aussi à la main depuis l'onglet Actions.
+Les tests tournent à chaque push, sur mobile et ordinateur, avec un réseau simulé. Le workflow « Liens » vérifie chaque mois que les morceaux et les albums existent toujours en ligne. Il se lance aussi à la main depuis l'onglet Actions.
 
 ## Publier
 
@@ -42,5 +61,6 @@ Dans **Settings → Pages**, choisir **Deploy from a branch**, puis `main` et `/
 ## Droits et crédits
 
 - Les 6 enregistrements anciens sont signalés comme étant dans le domaine public aux États-Unis et sont diffusés par Wikimedia Commons, dont la page est liée sous chaque morceau. Les règles peuvent différer dans d'autres pays.
-- Les morceaux récents restent protégés. Aucun n'est copié dans ce dépôt.
-- Polices Fraunces et Inter, sous licence SIL Open Font (textes dans `src/fonts/`).
+- Les autres morceaux restent protégés. Aucun n'est copié dans ce dépôt : ils passent par les lecteurs officiels de Spotify et de Deezer.
+- Les pochettes du site sont des dessins originaux. Les vraies n'apparaissent que dans ces lecteurs.
+- Polices Fraunces et Inter, sous licence SIL Open Font (textes dans `assets/polices/`).

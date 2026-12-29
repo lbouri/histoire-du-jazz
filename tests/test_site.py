@@ -1,4 +1,4 @@
-"""Tests du site, sans accès réseau : les sources audio et Spotify sont simulées."""
+"""Tests du site, sans accès réseau : les sources audio, Spotify et Deezer sont simulées."""
 import io
 import math
 import pathlib
@@ -13,6 +13,10 @@ import pytest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 INDEX = ROOT / "index.html"
 HTML = INDEX.read_text(encoding="utf-8")
+sys.path.insert(0, str(ROOT / "src"))
+from musiciens import ALIAS, MUSICIENS, PAR_SLUG  # noqa: E402
+
+PAGES = {m["slug"]: ROOT / "musiciens" / f"{m['slug']}.html" for m in MUSICIENS}
 BLOCKED = "default-src 'self' data: blob: 'unsafe-inline'; frame-src 'none'"
 
 
@@ -48,7 +52,7 @@ def site(request, browser):
         url = route.request.url
         if "upload.wikimedia.org" in url:
             route.fulfill(body=WAV, content_type="audio/wav", headers={"Access-Control-Allow-Origin": "*"})
-        elif "open.spotify.com/embed" in url:
+        elif "open.spotify.com/embed" in url or "widget.deezer.com" in url:
             route.fulfill(body="<p>lecteur</p>", content_type="text/html")
         elif url.startswith("http"):
             route.abort()
@@ -62,21 +66,24 @@ def site(request, browser):
     ctx.close()
 
 
-def test_index_est_a_jour():
+def test_pages_generees_a_jour():
+    files = [INDEX, *PAGES.values(), *(ROOT / "assets/pochettes").glob("*.svg")]
+    before = {f: f.read_bytes() for f in files}
     subprocess.run([sys.executable, str(ROOT / "src" / "build.py")], check=True)
-    assert INDEX.read_text(encoding="utf-8") == HTML, "Lancez python src/build.py puis committez index.html"
+    assert [f.name for f in files if f.read_bytes() != before[f]] == [], "Lancez python src/build.py puis committez"
+    assert {p.stem for p in (ROOT / "musiciens").iterdir()} == set(PAGES), "Page en trop ou manquante"
 
 
 def test_contenu_complet():
-    assert HTML.count('class="era"') == 14
+    assert HTML.count('class="era"') == 20
     assert len(re.findall(r'data-play="\w+"', HTML)) == 6
-    assert len(re.findall(r'class="track spot"', HTML)) == 9
+    assert len(re.findall(r'class="track spot"', HTML)) == 22
     assert "<!--" not in HTML, "Un repère du modèle n'a pas été remplacé"
 
 
 def test_chapitres_dans_l_ordre_chronologique():
     years = [int(y) for y in re.findall(r'class="ghost"[^>]*>(\d{4})<', HTML)]
-    assert len(years) == 14
+    assert len(years) == 20
     assert years == sorted(years)
 
 
@@ -179,10 +186,14 @@ def test_spotify_met_le_site_en_pause(site):
 
 
 def test_filtre_des_musiciens(site):
-    site.click('[data-f="swing"]')
-    assert site.locator(".lives li:visible").count() == 6
+    groups = [m["groupe"] for m in MUSICIENS]
+    for name in ("swing", "recent", "groupe"):
+        site.click(f'[data-f="{name}"]')
+        assert site.locator(".wall li:visible").count() == groups.count(name)
+    assert not site.is_visible("#croisements"), "La frise des vies ne concerne pas les groupes"
     site.click('[data-f="all"]')
-    assert site.locator(".lives li:visible").count() == 20
+    assert site.locator(".wall li:visible").count() == len(MUSICIENS)
+    assert site.locator(".lives li:visible").count() == len(MUSICIENS) - groups.count("groupe")
 
 
 def test_liens_directs_si_les_lecteurs_sont_bloques(browser, tmp_path):
@@ -196,4 +207,70 @@ def test_liens_directs_si_les_lecteurs_sont_bloques(browser, tmp_path):
     page.click("#close")
     page.locator("#swing .frame").scroll_into_view_if_needed()
     page.wait_for_selector('#swing a.load[href*="open.spotify.com/track/"]')
+    page.locator("#londres .frame").first.scroll_into_view_if_needed()
+    page.wait_for_selector('#londres a.load[href*="www.deezer.com/track/"]')
+    page.close()
+
+
+def test_deezer_s_affiche_au_defilement(site):
+    site.locator("#voix .frame").first.scroll_into_view_if_needed()
+    site.wait_for_selector("#voix iframe")
+    assert "widget.deezer.com/widget/dark/track/" in site.locator("#voix iframe").first.get_attribute("src")
+
+
+@pytest.mark.parametrize("slug", PAGES)
+def test_page_musicien(slug):
+    page, m = PAGES[slug].read_text(encoding="utf-8"), PAR_SLUG[slug]
+    assert "{{" not in page
+    for link in re.findall(r'(?:href|src)="(?!https?:|#)([^"#]+)', page):
+        assert (PAGES[slug].parent / link).is_file(), link
+    assert f'id="{m["chapitre"]}"' in HTML, "Chapitre inconnu"
+    assert f'href="musiciens/{slug}.html"' in HTML, "La page n'est pas accessible depuis l'accueil"
+    words = len(re.sub(r"<.*?>", " ", " ".join(m["histoire"] + [b for _, b in m["anecdotes"]])).split())
+    assert 60 <= words <= 170, f"{words} mots : la page doit rester courte"
+
+
+def test_liens_vers_les_musiciens():
+    assert set(ALIAS.values()) <= set(PAGES)
+    assert set(re.findall(r'href="musiciens/([\w-]+)\.html"', HTML)) == set(PAGES)
+
+
+def test_l_album_tourne_et_se_fait_glisser(site):
+    site.goto(PAGES["miles-davis"].as_uri())
+    assert site.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    before = site.evaluate("ry")
+    site.wait_for_function("b => ry > b + 2", arg=before)
+    site.locator("#scene").scroll_into_view_if_needed()
+    box = site.locator("#scene").bounding_box()
+    x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+    before = site.evaluate("ry")
+    site.mouse.move(x, y)
+    site.mouse.down()
+    site.mouse.move(x - 120, y, steps=5)
+    assert site.evaluate("ry") < before - 40
+    site.mouse.up()
+
+
+def test_l_album_reste_immobile_sans_animation(browser):
+    page = browser.new_page(reduced_motion="reduce")
+    page.goto(PAGES["miles-davis"].as_uri())
+    page.wait_for_timeout(500)
+    assert page.evaluate("ry") == -28
+    page.close()
+
+
+def test_le_lecteur_de_l_album_se_charge(site):
+    site.goto(PAGES["lisa-ekdahl"].as_uri())
+    site.locator("#lecteur").scroll_into_view_if_needed()
+    site.wait_for_selector("#lecteur iframe")
+    assert site.get_attribute("#lecteur iframe", "src").endswith("/album/76597072")
+
+
+@pytest.mark.parametrize("width", [320, 390, 768, 1024])
+def test_les_noms_longs_ne_debordent_pas(browser, width):
+    page = browser.new_page(viewport={"width": width, "height": 780})
+    for slug in ("original-dixieland-jass-band", "jazz-messengers", "django-reinhardt", "wynton-marsalis"):
+        page.goto(PAGES[slug].as_uri())
+        page.evaluate("document.fonts.ready")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth && document.querySelector('h1').scrollWidth <= document.querySelector('h1').clientWidth"), slug
     page.close()

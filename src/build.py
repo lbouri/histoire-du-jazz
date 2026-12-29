@@ -1,15 +1,14 @@
-"""Construit index.html à partir de template.html et des contenus ci-dessous.
+"""Construit index.html et les pages de musiciens/ à partir des modèles et des contenus.
 
 Usage : python src/build.py
 """
-import base64, html, json, pathlib, re
+import html, json, pathlib
+
+from musiciens import ALIAS, MUSICIENS, PAR_SLUG
+from pochettes import pochette
 
 HERE = pathlib.Path(__file__).resolve().parent
-def font(name,fam,w,style='normal'):
-    d = base64.b64encode((HERE/'fonts'/f'{name}.woff2').read_bytes()).decode()
-    return f"@font-face{{font-family:'{fam}';font-weight:{w};font-style:{style};font-display:swap;src:url(data:font/woff2;base64,{d}) format('woff2')}}"
-fonts = "".join([font('fraunces-latin-600-normal','Fr',600),font('fraunces-latin-900-normal','Fr',900),
- font('fraunces-latin-400-italic','Fr',400,'italic'),font('inter-latin-400-normal','In',400),font('inter-latin-600-normal','In',600)])
+ROOT = HERE.parent
 U='https://upload.wikimedia.org/wikipedia/commons/'
 C='https://commons.wikimedia.org/wiki/File:'
 def t(path,name,ext='ogg'):
@@ -17,28 +16,6 @@ def t(path,name,ext='ogg'):
     if ext=='mp3': src=[(U+path+'/'+name,'audio/mpeg')]
     else: src=[(U+'transcoded/'+path+'/'+name+'/'+name+'.mp3','audio/mpeg'),(U+path+'/'+name,'audio/'+ext)]
     return src, C+name
-people=[
-('Scott Joplin','1868–1917','Piano','debuts','Le « roi du ragtime ».'),
-('Jelly Roll Morton','1890–1941','Piano','debuts','Pianiste et l’un des premiers grands compositeurs du jazz.'),
-('Sidney Bechet','1897–1959','Saxophone soprano','debuts','Soliste flamboyant, adopté par la France.'),
-('Louis Armstrong','1901–1971','Trompette, chant','debuts','Il a inventé l’art moderne du solo.'),
-('Bessie Smith','1894–1937','Chant','debuts','L’Impératrice du blues.'),
-('Duke Ellington','1899–1974','Piano, orchestre','swing','Des milliers d’œuvres et un son d’orchestre unique.'),
-('Count Basie','1904–1984','Piano, orchestre','swing','Le swing de Kansas City, sobre et irrésistible.'),
-('Billie Holiday','1915–1959','Chant','swing','Une émotion à nu, notamment dans « Strange Fruit ».'),
-('Ella Fitzgerald','1917–1996','Chant','swing','Diction parfaite et maîtresse du scat.'),
-('Django Reinhardt','1910–1953','Guitare','swing','Virtuose malgré une main gauche gravement brûlée.'),
-('Mary Lou Williams','1910–1981','Piano, arrangements','swing','Elle a traversé et nourri tous les styles.'),
-('Charlie Parker','1920–1955','Saxophone alto','moderne','« Bird », génie du bebop.'),
-('Dizzy Gillespie','1917–1993','Trompette','moderne','Pionnier du bebop et du jazz afro-cubain.'),
-('Thelonious Monk','1917–1982','Piano','moderne','Des mélodies anguleuses et des silences inoubliables.'),
-('Miles Davis','1926–1991','Trompette','moderne','Cool, modal, fusion : toujours un temps d’avance.'),
-('John Coltrane','1926–1967','Saxophone','moderne','Une quête musicale et spirituelle : « A Love Supreme ».'),
-('Charles Mingus','1922–1979','Contrebasse','moderne','Compositeur fougueux et engagé.'),
-('Ornette Coleman','1930–2015','Saxophone','libre','Le pionnier du free jazz.'),
-('Herbie Hancock','né en 1940','Piano, claviers','libre','Du hard bop au funk électronique.'),
-('Michel Petrucciani','1962–1999','Piano','libre','Un jeu lumineux et une énergie hors du commun.'),
-]
 
 def free(key,title,who,year,listen,spec):
     src,page=spec
@@ -46,10 +23,14 @@ def free(key,title,who,year,listen,spec):
     return f"""<article class="track" data-k="{key}"><button class="play" type="button" data-play="{key}" aria-label="Écouter {html.escape(title)}"><span></span></button>
 <div><h4>{title}</h4><p class="who">{who} · {year}</p></div><p class="tip">{listen}</p>
 <p class="src"><span class="tag">Domaine public (É.-U.)</span><a href="{page}" target="_blank" rel="noopener">Wikimedia Commons</a></p></article>"""
+def embed(title,who,year,listen,site,src,link):
+    return f"""<article class="track spot" data-src="{src}" data-link="{link}" data-site="{site}" data-title="{html.escape(title)}"><div class="wide"><h4>{title}</h4><p class="who">{who} · {year}</p></div><p class="tip">{listen}</p>
+<div class="frame"><button type="button" class="load">▶ Afficher le lecteur {site}</button></div>
+<p class="src"><span class="tag alt">Lecteur officiel</span><a href="{link}" target="_blank" rel="noopener">ouvrir sur {site}</a></p></article>"""
 def spot(title,who,year,listen,tid):
-    return f"""<article class="track spot" data-id="{tid}" data-title="{html.escape(title)}"><div class="wide"><h4>{title}</h4><p class="who">{who} · {year}</p></div><p class="tip">{listen}</p>
-<div class="frame"><button type="button" class="load">▶ Afficher le lecteur Spotify</button></div>
-<p class="src"><span class="tag alt">Lecteur officiel</span><a href="https://open.spotify.com/track/{tid}" target="_blank" rel="noopener">ouvrir sur Spotify</a></p></article>"""
+    return embed(title,who,year,listen,'Spotify',f'https://open.spotify.com/embed/track/{tid}?theme=0',f'https://open.spotify.com/track/{tid}')
+def deez(title,who,year,listen,tid):
+    return embed(title,who,year,listen,'Deezer',f'https://widget.deezer.com/widget/dark/track/{tid}',f'https://www.deezer.com/track/{tid}')
 TRACKS={}
 # identifiant, nom court, début, fin, couleur, lieu, titre, scène, récit, à l'oreille,
 # (tempo, complexité, envie de danser), musiciens, morceaux
@@ -121,13 +102,51 @@ E=[
  ["Avec <em>Bitches Brew</em> (enregistré en 1969), Miles Davis assume le choc du rock et du funk.","Ses anciens partenaires fondent les groupes phares du genre. Herbie Hancock fait danser une nouvelle génération."],
  ['La ligne de basse obsédante','Les couleurs du synthétiseur'],(3,4,4),['Herbie Hancock','Weather Report','Chick Corea','Mahavishnu Orchestra'],
  [spot('Chameleon','Herbie Hancock',1973,'Un classique du jazz-funk.','4Ce66JznW8QbeyTdSzdGwR')]),
-('aujourdhui','Aujourd’hui',1980,2026,'#f4ecdc','Londres · Los Angeles · Paris…','L’histoire continue',
- "Chaque 30 avril, l’UNESCO célèbre la Journée internationale du jazz.",
- ["<strong>Années 1980.</strong> Après l’électricité, le retour à l’acoustique : le trompettiste Wynton Marsalis défend l’héritage du swing et du bop. En France, le pianiste Michel Petrucciani s’impose sur la scène internationale.",
-  "<strong>Années 1990 et 2000.</strong> Le hip-hop puise dans les disques de jazz, et des musiciens lui répondent. Brad Mehldau, lui, improvise aussi bien sur des standards que sur des chansons rock.",
-  "<strong>Depuis 2010.</strong> Robert Glasper rapproche jazz, soul et rap avec <em>Black Radio</em> (2012), Kamasi Washington voit grand avec <em>The Epic</em> (2015), et une jeune scène londonienne mêle jazz, afrobeat et musiques de club.","La meilleure suite de ce récit est peut-être un concert près de chez vous."],
- [],(3,4,3),['Wynton Marsalis','Brad Mehldau','Esperanza Spalding','Robert Glasper','Kamasi Washington','Michel Petrucciani','Ibrahim Maalouf'],[]),
+('acoustique','Retour acoustique',1980,1995,'#d8b45a','New York · Orange · Paris','Débranchez tout',
+ "1980 : un trompettiste de 18 ans rejoint les Jazz Messengers. Il porte un costume, et il joue comme un maître.",
+ ["Après dix ans d’électricité, une génération revient au son naturel du piano et de la contrebasse. Wynton Marsalis en est le porte-drapeau : on étudie les anciens, et on place la barre très haut.","En France, un pianiste d’un mètre de haut éblouit tout le monde. Michel Petrucciani joue vite, fort et joyeux, comme si chaque concert était le dernier."],
+ ['Aucun instrument branché','Un piano qui chante, avec une main gauche en acier'],(4,4,3),['Wynton Marsalis','Michel Petrucciani','Branford Marsalis','Keith Jarrett','Joshua Redman'],
+ [deez('Looking Up','Michel Petrucciani',1989,'La mélodie qui met de bonne humeur en dix secondes.',3124035)]),
+('hip-hop','Jazz & rap',1989,2005,'#ff7eb0','New York · Londres','Le sample et le saxophone',
+ "Un producteur fouille dans un bac de vieux vinyles Blue Note. Il vient de trouver son prochain tube.",
+ ["À la fin des années 1980, les rappeurs découpent les disques de leurs parents. A Tribe Called Quest invite même le contrebassiste Ron Carter en studio.","En 1993, Guru réunit musiciens de jazz et rappeurs sur <em>Jazzmatazz</em>. La même année, Us3 pioche dans les archives de Blue Note et fait danser la planète sur un vieux thème de Herbie Hancock."],
+ ['Une boucle de piano répétée','La batterie, plus lourde que dans le jazz'],(3,3,5),['A Tribe Called Quest','Guru','Gang Starr','Us3','Herbie Hancock'],
+ [deez('Cantaloop (Flip Fantasia)','Us3',1993,'Le piano vient de « Cantaloupe Island », de Herbie Hancock.',3361453)]),
+('voix','Les voix',1993,2026,'#f2a7b8','Stockholm · New York · Paris','Murmurer plutôt que crier',
+ "Stockholm, 1995 : une chanteuse pop pousse la porte du jazz, sur la pointe des pieds.",
+ ["Dans les années 1990, Cassandra Wilson et Diana Krall ramènent le jazz vocal dans les salons. Puis viennent Lisa Ekdahl, sa voix de verre fin et son trio, et Norah Jones, qui murmure et vend des millions d’albums.","La relève a du caractère : Gregory Porter et son baryton de velours, Melody Gardot, ou la Franco-Américaine Cécile McLorin Salvant, conteuse autant que chanteuse."],
+ ['Le souffle fait partie de la musique','Les silences entre les mots'],(1,2,2),['Lisa Ekdahl','Norah Jones','Diana Krall','Cassandra Wilson','Gregory Porter','Melody Gardot','Cécile McLorin Salvant'],
+ [deez('When Did You Leave Heaven','Lisa Ekdahl et le Peter Nordahl Trio',1995,'Un standard des années 1930, chanté à l’oreille.',994341),
+  deez('Don’t Know Why','Norah Jones',2002,'Trois minutes qui ont changé la vie d’une serveuse new-yorkaise.',3155839)]),
+('europe','Europe & électro',1996,2013,'#9fd3d9','Stockholm · Oslo · Paris','L’Europe invente le sien',
+ "Un club parisien, en l’an 2000 : une voix tourne en boucle, la cymbale file, plus personne n’est assis.",
+ ["Dans le Nord, des musiciens élevés au rock fabriquent un jazz de grands espaces. Les Suédois d’E.S.T. y ajoutent fumée et lumières de concert pop.","En France, St Germain marie house et jazz avec <em>Tourist</em>, Erik Truffaz branche sa trompette sur les machines, et Ibrahim Maalouf relie Beyrouth à Paris."],
+ ['Des boucles électroniques sous les solos','Des mélodies simples, presque des refrains'],(3,3,4),['E.S.T.','St Germain','Erik Truffaz','Bugge Wesseltoft','Ibrahim Maalouf','Jan Garbarek'],
+ [deez('Dodge the Dodo','Esbjörn Svensson Trio',1999,'Un trio acoustique qui frappe comme un groupe de rock.',520456412),
+  deez('Rose rouge','St Germain',2000,'Le jazz passe au club, version française.',35946821),
+  deez('True Sorry','Ibrahim Maalouf',2013,'Commence comme une berceuse, finit comme un stade.',71927345)]),
+('nouveau-groove','Nouveau groove',2012,2020,'#ffa14d','Los Angeles · Houston · New York','Le jazz retourne dans la rue',
+ "2015 : Kendrick Lamar sort un album de rap qui fait date. Dans les crédits, toute une bande de jazzmen.",
+ ["Pour cette génération, Coltrane et le hip-hop vivent dans la même playlist. Robert Glasper invite la soul sur <em>Black Radio</em>, Kamasi Washington voit immense avec <em>The Epic</em>.","Les vidéos font le reste. Snarky Puppy filme ses enregistrements au milieu du public, et des millions d’internautes découvrent qu’ils aiment le jazz."],
+ ['Une batterie légèrement en retard, exprès','Des morceaux longs, qui prennent leur élan'],(3,4,4),['Robert Glasper','Kamasi Washington','Snarky Puppy','Esperanza Spalding','Thundercat','BADBADNOTGOOD'],
+ [deez('Afro Blue','Robert Glasper Experiment, avec Erykah Badu',2012,'Un classique du jazz afro-cubain, version soul.',16483790),
+  deez('Lingus','Snarky Puppy',2014,'Patientez jusqu’au solo de clavier.',438434912),
+  deez('Truth','Kamasi Washington',2017,'Cinq mélodies empilées, et tout s’éclaire.',407500252)]),
+('londres','Londres',2015,2026,'#ffd23e','Londres','Le jazz qui transpire',
+ "Une salle sans chaises, dans le sud de Londres. Le saxophone joue, la foule saute.",
+ ["Tout part d’un atelier ouvert aux jeunes, Tomorrow’s Warriors. Enfants de familles caribéennes ou africaines, ils apprennent Monk et y versent reggae, afrobeat et grime.","Shabaka Hutchings, Nubya Garcia, puis Ezra Collective : en 2023, le groupe remporte le Mercury Prize, une première pour le jazz."],
+ ['La basse dub, énorme','Des cuivres comme à la fanfare'],(4,3,5),['Ezra Collective','Nubya Garcia','Shabaka Hutchings','Moses Boyd','Yussef Dayes','Alfa Mist'],
+ [deez('Pace','Nubya Garcia',2020,'Un saxophone qui monte, monte, monte.',1052647952),
+  deez('Victory Dance','Ezra Collective',2022,'Essayez de rester immobile.',3125116651)]),
+('aujourdhui','Aujourd’hui',2020,2026,'#f4ecdc','Partout','L’histoire continue',
+ "Chaque 30 avril, le monde fête la Journée internationale du jazz. Il n’a plus de capitale.",
+ ["Une chanteuse du Bronx, Samara Joy, remet les standards à la mode sur TikTok. Tigran Hamasyan mêle le piano aux chants d’Arménie, Nduduzo Makhathini aux rituels d’Afrique du Sud.","Le jazz n’a jamais été un style figé : c’est une façon d’écouter les autres et de répondre. La meilleure suite de ce récit est peut-être un concert près de chez vous."],
+ [],(3,4,3),['Samara Joy','Tigran Hamasyan','Nduduzo Makhathini','Immanuel Wilkins','DOMi & JD BECK'],
+ [deez('Guess Who I Saw Today','Samara Joy',2022,'Une histoire en trois minutes. Écoutez bien la dernière phrase.',1910065527)]),
 ]
+def lien(nom):
+    slug=ALIAS.get(nom)
+    return f'<li><a href="musiciens/{slug}.html">{nom}</a></li>' if slug else f'<li>{nom}</li>'
 def gauge(label,v):
     return f'<div class="g"><span>{label}</span><b role="img" aria-label="{v} sur 5">'+"".join(f'<i class="{"on" if i<v else ""}" style="--d:{i}"></i>' for i in range(5))+'</b></div>'
 sections=""
@@ -141,15 +160,16 @@ for n,(sid,short,a,b,col,place,title,scene,story,ears,(te,cx,da),names,players) 
 <div class="in"><header class="rv"><p class="place">Chapitre {n} · {place}</p><h2>{title}</h2><p class="scene">{scene}</p></header>
 <div class="story rv">{"".join(f"<p>{p}</p>" for p in story)}{el}
 <div class="gauges">{gauge('Tempo',te)}{gauge('Complexité',cx)}{gauge('Envie de danser',da)}<small>Repères indicatifs, propres à ce site</small></div>
-<ul class="chips">{"".join(f"<li>{x}</li>" for x in names)}</ul></div>
+<ul class="chips">{"".join(map(lien,names))}</ul></div>
 <div class="side rv">{ps}</div></div></section>\n"""
 # carte des courants
-LINKS=[('racines','ragtime'),('racines','nouvelle-orleans'),('ragtime','nouvelle-orleans'),('nouvelle-orleans','annees-folles'),('annees-folles','swing'),('swing','manouche'),('swing','bebop'),('bebop','cool'),('bebop','hard-bop'),('bebop','bossa'),('cool','modal'),('hard-bop','modal'),('modal','free'),('modal','fusion'),('free','aujourdhui'),('fusion','aujourdhui')]
+LINKS=[('racines','ragtime'),('racines','nouvelle-orleans'),('ragtime','nouvelle-orleans'),('nouvelle-orleans','annees-folles'),('annees-folles','swing'),('swing','manouche'),('swing','bebop'),('bebop','cool'),('bebop','hard-bop'),('bebop','bossa'),('cool','modal'),('hard-bop','modal'),('modal','free'),('modal','fusion'),('hard-bop','acoustique'),('fusion','hip-hop'),('acoustique','europe'),('fusion','nouveau-groove'),('hip-hop','nouveau-groove'),('nouveau-groove','londres'),('voix','aujourdhui'),('europe','aujourdhui'),('londres','aujourdhui')]
 X=lambda y:20+(y-1880)/(2026-1880)*1060
 pos={e[0]:(X(e[2]),X(e[3]),46+i*34,e[4],e[1]) for i,e in enumerate(E)}
-m=['<svg viewBox="0 0 1100 530" role="group" aria-label="Carte des courants du jazz de 1880 à 2026">']
+H=60+34*len(E)
+m=[f'<svg viewBox="0 0 1100 {H}" role="group" aria-label="Carte des courants du jazz de 1880 à 2026">']
 for y in range(1880,2021,20):
-    m.append(f'<line class="grid" x1="{X(y):.0f}" x2="{X(y):.0f}" y1="24" y2="515"/><text class="yr" x="{X(y):.0f}" y="16">{y}</text>')
+    m.append(f'<line class="grid" x1="{X(y):.0f}" x2="{X(y):.0f}" y1="24" y2="{H-15}"/><text class="yr" x="{X(y):.0f}" y="16">{y}</text>')
 for p,c in LINKS:
     a0,a1,ay,_,_=pos[p]; b0,b1,by,col,_=pos[c]
     x=min(max(b0-14,a0+8),a1)
@@ -160,15 +180,39 @@ for k,(x0,x1,y,col,short) in pos.items():
     m.append(f'<a href="#{k}" data-k="{k}"><rect class="hit" x="{x0-6:.0f}" y="{y-16}" width="{x1-x0+12:.0f}" height="32"/><rect class="b" x="{x0:.0f}" y="{y-8}" width="{x1-x0:.0f}" height="16" rx="8" fill="{col}"/><text x="{tx:.0f}" y="{y+5}" text-anchor="{an}">{short}</text></a>')
 m.append('</svg>')
 # frise des musiciens
-COL={'debuts':'#ff6b3d','swing':'#2fb39b','moderne':'#4d86ff','libre':'#b866e8'}
+COL={'debuts':'#ff6b3d','swing':'#2fb39b','moderne':'#4d86ff','libre':'#b866e8','recent':'#f2a7b8'}
 P=lambda y:(y-1860)/(2030-1860)*100
 lives=""
-for name,dates,inst,g,txt in people:
-    yrs=[int(v) for v in re.findall(r'\d{4}',dates)]
+for mu in MUSICIENS:
+    if mu['groupe']=='groupe': continue
+    yrs=[int(v) for v in ''.join(c if c.isdigit() else ' ' for c in mu['dates']).split()]
     b0,b1=yrs[0],(yrs[1] if len(yrs)>1 else 2026)
-    lives+=f"""<li data-g="{g}" style="--c:{COL[g]}"><button type="button" aria-expanded="false"><span class="n">{name}</span><span class="track-l"><i style="left:{P(b0):.1f}%;width:{P(b1)-P(b0):.1f}%"></i></span></button><p hidden><b>{dates}</b> · {inst}. {txt}</p></li>"""
+    lives+=f"""<li data-g="{mu['groupe']}" style="--c:{COL[mu['groupe']]}"><button type="button" aria-expanded="false"><span class="n">{mu['nom']}</span><span class="track-l"><i style="left:{P(b0):.1f}%;width:{P(b1)-P(b0):.1f}%"></i></span></button><p hidden><b>{mu['dates']}</b> · {mu['role']}. {mu['accroche']} <a href="musiciens/{mu['slug']}.html">Lire son histoire →</a></p></li>"""
+def carte(mu,base):
+    return f"""<li data-g="{mu['groupe']}"><a href="{base}{mu['slug']}.html" style="--c:{mu['couleur']}"><img src="{'../' if not base else ''}assets/pochettes/{mu['slug']}.svg" alt="" width="400" height="400" loading="lazy"><b>{mu['nom']}</b><span>{mu['role']}</span></a></li>"""
+mur="".join(carte(mu,'musiciens/') for mu in MUSICIENS)
 nav="".join(f'<a href="#{e[0]}">{e[1]}</a>' for e in E)+'<a href="#musiciens">Musiciens</a>'
-out=(HERE/'template.html').read_text(encoding='utf-8')
-for k,v in {'/*FONTS*/':fonts,'<!--NAV-->':nav,'<!--MAP-->':"".join(m),'<!--ERAS-->':sections,'<!--LIVES-->':lives,'/*TRACKS*/':json.dumps(TRACKS,ensure_ascii=False)}.items():
-    out=out.replace(k,v)
-(HERE.parent/'index.html').write_text(out, encoding='utf-8')
+def remplir(modele,valeurs):
+    out=(HERE/modele).read_text(encoding='utf-8')
+    for k,v in valeurs.items(): out=out.replace(k,str(v))
+    return out
+def ecrire(chemin,texte):
+    (ROOT/chemin).parent.mkdir(parents=True,exist_ok=True)
+    (ROOT/chemin).write_text(texte,encoding='utf-8')
+ecrire('index.html',remplir('template.html',{'<!--NAV-->':nav,'<!--MAP-->':"".join(m),'<!--ERAS-->':sections,'<!--MUR-->':mur,'<!--LIVES-->':lives,'/*TRACKS*/':json.dumps(TRACKS,ensure_ascii=False)}))
+# une page par musicien ou groupe
+CHAP={e[0]:(i,e[1],e[6]) for i,e in enumerate(E,1)}
+for i,mu in enumerate(MUSICIENS):
+    prev,suiv=MUSICIENS[i-1],MUSICIENS[(i+1)%len(MUSICIENS)]
+    titre,annee,did,pourquoi=mu['album']; num,court,_=CHAP[mu['chapitre']]
+    ecrire(f"assets/pochettes/{mu['slug']}.svg",pochette(mu))
+    ecrire(f"musiciens/{mu['slug']}.html",remplir('musicien.html',{
+     '{{nom}}':mu['nom'],'{{slug}}':mu['slug'],'{{couleur}}':mu['couleur'],'{{dates}}':mu['dates'],'{{role}}':mu['role'],'{{accroche}}':mu['accroche'],
+     '{{taille}}':'court' if len(mu['nom'])<14 else 'moyen' if len(mu['nom'])<22 else 'long',
+     '{{carte}}':"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k,v in mu['carte']),
+     '{{histoire}}':"".join(f"<p>{p}</p>" for p in mu['histoire']),
+     '{{anecdotes}}':"".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a,b in mu['anecdotes']),
+     '{{album}}':titre,'{{album_attr}}':html.escape(titre),'{{annee}}':annee,'{{deezer}}':did,'{{pourquoi}}':pourquoi,
+     '{{chapitre}}':mu['chapitre'],'{{chapitre_nom}}':f'Chapitre {num} · {court}',
+     '{{voisins}}':"".join(carte(PAR_SLUG[v],'') for v in mu['voisins']),
+     '{{prev}}':prev['slug'],'{{prev_nom}}':prev['nom'],'{{suiv}}':suiv['slug'],'{{suiv_nom}}':suiv['nom']}))
