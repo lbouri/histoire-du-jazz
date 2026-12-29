@@ -76,11 +76,13 @@ def discographie(nom, annee):
 
 if __name__ == "__main__":
     donnees = json.loads(SORTIE.read_text(encoding="utf-8")) if SORTIE.exists() else {}
+    # sur GitHub, le travail est partagé en lots
+    lot, lots = (int(x) for x in sys.argv[2:4]) if len(sys.argv) > 3 else (0, 1)
     if len(sys.argv) > 1 and sys.argv[1]:
         liste = [x.split("|") for x in sys.argv[1].split(";")]
     else:
         liste = [(m["nom"], re.search(r"\d{4}", m["dates"])[0]) for m in MUSICIENS]
-    for nom, annee in liste:
+    for nom, annee in liste[lot::lots]:
         try:
             donnees[nom] = d = discographie(nom, annee)
             print(f"{nom} ({annee}) -> {d['nom']} {d['debut']}/{d['fin']} deezer={d['deezer']} albums={len(d['albums'])} avec lien={sum('d' in x for x in d['albums'])}", flush=True)
