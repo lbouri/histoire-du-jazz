@@ -1,0 +1,66 @@
+{
+ "name": "Jazz, un siècle de liberté",
+ "short_name": "Jazz",
+ "description": "L’histoire du jazz à lire et à écouter.",
+ "lang": "fr",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0e0d0c",
+ "theme_color": "#0e0d0c",
+ "categories": [
+  "music",
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "assets/icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/icone-pleine-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Rechercher",
+   "url": "./#chercher",
+   "icons": [
+    {
+     "src": "assets/icone-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Surprends-moi",
+   "url": "./#surprise",
+   "icons": [
+    {
+     "src": "assets/icone-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Mes favoris",
+   "url": "favoris.html",
+   "icons": [
+    {
+     "src": "assets/icone-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}

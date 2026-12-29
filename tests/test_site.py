@@ -1,11 +1,15 @@
 """Tests du site, sans accès réseau : les sources audio et Deezer sont simulées."""
+import functools
+import http.server
 import io
+import json
 import math
 import pathlib
 import re
 import struct
 import subprocess
 import sys
+import threading
 import wave
 
 import pytest
@@ -418,9 +422,12 @@ def test_l_ecran_d_accueil_tient_en_entier(browser, width, height):
     page = browser.new_page(viewport={"width": width, "height": height})
     page.goto(INDEX.as_uri())
     page.evaluate("document.fonts.ready")
-    boxes = page.evaluate("['.kicker', '.start', '.acces'].map(s => { const r = document.querySelector('.hero ' + s).getBoundingClientRect(); return [r.top, r.bottom]; })")
+    boxes = page.evaluate("['.kicker', '.start', '.acces', '.outils', '.outils :last-child'].map(s => { const r = document.querySelector('.hero ' + s).getBoundingClientRect(); return [r.top, r.bottom, r.left, r.right]; })")
+    coupes = page.evaluate("[...document.querySelectorAll('.acces span, .outils span')].filter(s => s.scrollWidth > s.clientWidth + 1 && getComputedStyle(s).display !== 'inline' || s.getBoundingClientRect().right > s.parentElement.getBoundingClientRect().right).map(s => s.textContent)")
     page.close()
     assert boxes[0][0] >= 0 and boxes[-1][1] <= height - 8, boxes
+    assert boxes[-1][3] <= width - 8, boxes
+    assert coupes == []
 
 
 def test_la_fleche_ramene_en_haut(site):
@@ -462,3 +469,98 @@ def test_les_lecteurs_lointains_sont_decharges(site):
     site.evaluate(loin)
     site.wait_for_timeout(700)
     assert site.locator("#europe iframe").count() == 1
+
+
+def resultats(page, texte):
+    page.fill(".recherche input", texte)
+    return page.evaluate("[...document.querySelectorAll('.res a')].map(a => a.querySelector('b').textContent)")
+
+
+def test_la_recherche(site):
+    site.click(".outils [data-action=chercher]")
+    site.wait_for_selector(".idees a")
+    assert site.evaluate("document.activeElement.type") == "search"
+    for texte, attendu in {"miles": "Miles Davis", "cecile": "Cécile McLorin Salvant", "coltraine": "John Coltrane", "monck": "Thelonious Monk",
+                           "kind of blue": "Kind of Blue", "miles kind": "Kind of Blue", "bossa": "Bossa nova", "take five": "Take Five", "bud powell": "Bud Powell", "e.s.t.": "Esbjörn Svensson Trio (E.S.T.)"}.items():
+        assert resultats(site, texte)[0] == attendu, texte
+    assert "Louis Armstrong" in resultats(site, "trompette")
+    n = len(resultats(site, "1959"))
+    site.click(".recherche .encore")
+    assert site.locator(".res a").count() > n >= 12
+    assert resultats(site, "xyzxyz") == [] and "Rien trouvé" in site.inner_text(".res")
+    resultats(site, "sketches of spain")
+    site.keyboard.press("Enter")
+    site.wait_for_url("**/miles-davis.html#disque-1960-sketchesofspain")
+    assert site.inner_text("#d-titre") == "Sketches of Spain"
+    # depuis la même page, un autre album
+    site.click("nav [data-action=chercher]")
+    site.wait_for_selector(".idees a")
+    resultats(site, "bitches brew")
+    site.keyboard.press("Enter")
+    site.wait_for_function("document.querySelector('#d-titre').textContent === 'Bitches Brew'")
+    assert not site.is_visible(".recherche")
+    assert site.js_errors == []
+
+
+def test_la_recherche_mene_partout():
+    js = (ROOT / "assets/recherche.js").read_text(encoding="utf-8")
+    donnees = json.loads(js[len("window.JAZZ="):-2])
+    assert {n[0] for n in donnees["noms"]} == set(PAGES)
+    assert {c[0] for c in donnees["courants"]} == set(STYLES)
+    assert {m[2] for m in donnees["morceaux"]} | {c[1] for c in donnees["cites"]} <= set(STYLES)
+    assert all('id="ecoute"' in STYLES[m[2]].read_text(encoding="utf-8") for m in donnees["morceaux"])
+    assert sum(len(n[5]) for n in donnees["noms"]) > 1500
+
+
+def test_surprends_moi(site):
+    vus = set()
+    site.click(".outils [data-action=surprise]")
+    for _ in range(4):
+        site.wait_for_url(re.compile(r"/musiciens/[\w-]+\.html$"))
+        site.wait_for_load_state()
+        vus.add(site.url)
+        avant = site.url
+        site.click("nav [data-action=surprise]")
+        site.wait_for_url(lambda u: u != avant)
+    assert len(vus) == 4
+
+
+def test_l_icone_sur_l_ecran_d_accueil(site):
+    fiche = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
+    assert fiche["display"] == "standalone"
+    for i in fiche["icons"]:
+        assert (ROOT / i["src"]).read_bytes()[16:24] == struct.pack(">II", *map(int, i["sizes"].split("x")))
+    for page in (INDEX, ROOT / "favoris.html", PAGES["miles-davis"], STYLES["bebop"]):
+        lien = re.search(r'rel="manifest" href="([^"]+)"', page.read_text(encoding="utf-8"))
+        assert (page.parent / lien[1]).exists()
+    site.click(".poche")
+    assert site.locator(".aide li").count() >= 3
+    site.click(".aide .btn")
+    assert site.locator(".aide").count() == 0
+
+
+def test_hors_connexion(browser):
+    class Muet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+    serveur = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Muet, directory=str(ROOT)))
+    threading.Thread(target=serveur.serve_forever, daemon=True).start()
+    adresse = f"http://127.0.0.1:{serveur.server_port}/"
+    ctx = browser.new_context()
+    page = ctx.new_page()
+    page.goto(adresse)
+    page.evaluate("navigator.serviceWorker.ready")
+    page.wait_for_function("navigator.serviceWorker.controller")
+    page.goto(adresse + "musiciens/nina-simone.html")
+    page.wait_for_load_state()
+    serveur.shutdown()
+    serveur.server_close()
+    page.goto(adresse + "musiciens/nina-simone.html")
+    assert page.inner_text("h1") == "Nina Simone"
+    assert page.evaluate("getComputedStyle(document.querySelector('nav')).position") == "sticky"
+    page.goto(adresse)
+    page.click(".outils [data-action=chercher]")
+    page.wait_for_selector(".idees a")
+    assert resultats(page, "monk")[0] == "Thelonious Monk"
+    ctx.close()

@@ -172,7 +172,7 @@ function dessiner() {
     $('d-ecouter').textContent = a.d ? '▶ Écouter cet album' : 'Chercher sur Deezer ↗';
     if (document.activeElement !== curseur || !saisie) curseur.value = c0;
     const slug = location.pathname.split('/').pop().replace('.html', '');
-    $('d-coeur').dataset.fav = JSON.stringify({ k: 'album', id: `album:${slug}:${a.a}:${a.t}`, t: a.t, s: `${artiste}, ${a.a}`, u: `musiciens/${slug}.html#discographie`, d: lienDe(a), img: slug });
+    $('d-coeur').dataset.fav = JSON.stringify({ k: 'album', id: `album:${slug}:${a.a}:${a.t}`, t: a.t, s: `${artiste}, ${a.a}`, u: `musiciens/${slug}.html#${adresseAlbum(a.a, a.t)}`, d: lienDe(a), img: slug });
     Favoris.maj();
     $('d-prec').disabled = !c0;
     $('d-suiv').disabled = c0 === albums.length - 1;
@@ -250,3 +250,15 @@ $('d-ecouter').addEventListener('click', ecouter);
 addEventListener('resize', dessiner);
 if (albums.length < 2) document.querySelector('.pilote').hidden = true;
 dessiner();
+
+/* Une adresse en #disque-1959-kindofblue ouvre la discographie sur cet album. */
+function versAlbum() {
+  if (!location.hash.startsWith('#disque-')) return;
+  const i = albums.findIndex(a => '#' + adresseAlbum(a.a, a.t) === location.hash);
+  if (i < 0) return;
+  pos = but = i;
+  dessiner();
+  document.getElementById('discographie').scrollIntoView({ behavior: 'instant', block: 'start' });
+}
+addEventListener('hashchange', versAlbum);
+versAlbum();

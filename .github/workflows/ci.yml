@@ -22,4 +22,4 @@ jobs:
       - run: playwright install --with-deps chromium webkit
       - run: pytest -v
       - name: Bouton de départ et noms sur le moteur de Safari
-        run: pytest -v --browser webkit -k "bouton or coupe or accueil or fleche or sommaire"
+        run: pytest -v --browser webkit -k "bouton or coupe or accueil or fleche or sommaire or recherche or surprends"

@@ -8,6 +8,7 @@ from urllib.parse import quote
 from courants import COURANTS
 from dates import EXPLICATIONS
 from details import DETAILS
+from index_recherche import index
 from musiciens import ALIAS, MUSICIENS, PAR_SLUG
 from pochettes import pochette
 
@@ -216,13 +217,19 @@ def remplir(modele,valeurs):
     out=(HERE/modele).read_text(encoding='utf-8')
     for k,v in valeurs.items(): out=out.replace(k,str(v))
     return out
-VERSIONS={p.name:hashlib.sha256(p.read_bytes()).hexdigest()[:8] for p in (ROOT/'assets').iterdir() if p.suffix in ('.css','.js')}
+def versions(): return {p.name:hashlib.sha256(p.read_bytes()).hexdigest()[:8] for p in (ROOT/'assets').iterdir() if p.suffix in ('.css','.js')}
+TETE="""<link rel="manifest" href="{r}manifest.webmanifest">
+<link rel="apple-touch-icon" href="{r}assets/icone-180.png">
+<meta name="theme-color" content="#0e0d0c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jazz">
+"""
 def ecrire(chemin,texte):
     # une page neuve ne doit jamais utiliser un ancien style gardé en mémoire
     if chemin.endswith('.html'): texte=re.sub(r'(assets/)([\w-]+\.(?:css|js))"',lambda m:f'{m[1]}{m[2]}?v={VERSIONS[m[2]]}"',texte)
+    if chemin.endswith('.html'): texte=re.sub(r'<link rel="icon" href="((?:\.\./)?)assets/logo',lambda m:TETE.format(r=m[1])+m[0],texte,count=1)
     (ROOT/chemin).parent.mkdir(parents=True,exist_ok=True)
     (ROOT/chemin).write_text(texte,encoding='utf-8')
-ecrire('index.html',remplir('template.html',{'<!--NAV-->':nav,'<!--MAP-->':"".join(m),'<!--ERAS-->':sections,'<!--MUR-->':mur,'<!--FILTRES-->':filtres,'<!--PLAN-->':''.join(f'<li><a href="#{e[0]}" style="--c:{e[4]}"><b>{e[1]}</b><small>{e[2]}</small></a></li>' for e in E),'<!--NB-->':len(MUSICIENS),'<!--LIVES-->':lives,'/*TRACKS*/':json.dumps(TRACKS,ensure_ascii=False)}))
 # largeur des lettres du titre (en em) : la taille s'adapte au mot le plus long, qui n'est jamais coupé
 LARGEURS={c:w for w,cs in {0.35: '.', 0.4: 'ijl', 0.45: '()t', 0.5: 'If', 0.55: 'rsz', 0.6: 'cevé', 0.65: 'JSabgoxyôö', 0.7: 'EFLdhknpu', 0.75: 'CTY', 0.8: 'ABGNPV', 0.85: 'DOQR', 0.9: 'Kw', 0.95: 'H', 1.0: 'M', 1.05: '&m', 1.15: 'W'}.items() for c in cs}
 def mot(nom): return round(max(sum(LARGEURS.get(c,.9) for c in m) for m in nom.split()),2)
@@ -250,6 +257,8 @@ def discographie(mu):
     phare.update(t=titre,a=annee,p=1)
     if did: phare['d']=did
     return sorted(liste,key=lambda a:a['a'])
+(ROOT/'assets/recherche.js').write_text(index(E,MUSICIENS,discographie,ALIAS,MU_COURANTS),encoding='utf-8')
+VERSIONS=versions()
 for i,mu in enumerate(MUSICIENS):
     prev,suiv=MUSICIENS[i-1],MUSICIENS[(i+1)%len(MUSICIENS)]
     titre,annee,did,pourquoi=mu['album']; num,court,_=CHAP[mu['chapitre']]
@@ -296,9 +305,19 @@ for i,e in enumerate(E):
      '{{reperes}}':"".join(f"<li><h3>{x}</h3><p>{y}</p></li>" for x,y in reperes),
      '{{jauges}}':gauge('Tempo',te)+gauge('Complexité',cx)+gauge('Envie de danser',da),
      '{{dates}}':"".join(f"<li><b>{y}</b><div><h3>{x}</h3><p>{z}</p></div></li>" for y,x,z in dates),
-     '{{ecoute}}':'<section class="morceaux"><h2>À écouter</h2><div>'+"".join(map(lecteur,players))+'</div></section>' if players else '',
+     '{{ecoute}}':'<section class="morceaux" id="ecoute"><h2>À écouter</h2><div>'+"".join(map(lecteur,players))+'</div></section>' if players else '',
      '{{noms}}':(f'<section class="suite noms"><h2>Les grands noms</h2><ul>{"".join(carte(mu,"../musiciens/","../") for mu in noms)}</ul>' if noms else '<section class="suite noms"><h2>Les grands noms</h2>')+(f'<p class="note">Et aussi : {", ".join(autres)}.</p>' if autres else '')+'</section>',
      '{{disques}}':"".join(f"""<li><b>{t}</b><span>{q}, {y}</span><p>{w}</p>{f'<a href="../musiciens/{m}.html">Voir la page →</a>' if m else f'<a href="{html.escape(cherche(q,t))}" target="_blank" rel="noopener">Chercher sur Deezer ↗</a>'}</li>""" for t,q,y,w,m in disques),
      '{{anecdotes}}':"".join(f"<li><h3>{x}</h3><p>{y}</p></li>" for x,y in anecdotes),
      '{{filiation}}':(f'<p><span>D’où ça vient</span>{avant}</p>' if avant else '')+(f'<p><span>Où ça mène</span>{apres}</p>' if apres else ''),
      '{{prev}}':prev[0],'{{prev_nom}}':prev[1],'{{suiv}}':suiv[0],'{{suiv_nom}}':suiv[1]}))
+ecrire('index.html',remplir('template.html',{'<!--NAV-->':nav,'<!--MAP-->':"".join(m),'<!--ERAS-->':sections,'<!--MUR-->':mur,'<!--FILTRES-->':filtres,'<!--PLAN-->':''.join(f'<li><a href="#{e[0]}" style="--c:{e[4]}"><b>{e[1]}</b><small>{e[2]}</small></a></li>' for e in E),'<!--NB-->':len(MUSICIENS),'<!--LIVES-->':lives,'/*TRACKS*/':json.dumps(TRACKS,ensure_ascii=False)}))
+# application : fiche d'identité et copie pour le hors connexion
+ecrire('manifest.webmanifest',json.dumps({
+ 'name':'Jazz, un siècle de liberté','short_name':'Jazz','description':'L’histoire du jazz à lire et à écouter.','lang':'fr','id':'./','start_url':'./','scope':'./',
+ 'display':'standalone','background_color':'#0e0d0c','theme_color':'#0e0d0c','categories':['music','education'],
+ 'icons':[{'src':'assets/icone-192.png','sizes':'192x192','type':'image/png'},{'src':'assets/icone-512.png','sizes':'512x512','type':'image/png'},{'src':'assets/icone-pleine-512.png','sizes':'512x512','type':'image/png','purpose':'maskable'}],
+ 'shortcuts':[{'name':n,'url':u,'icons':[{'src':'assets/icone-192.png','sizes':'192x192'}]} for n,u in (('Rechercher','./#chercher'),('Surprends-moi','./#surprise'),('Mes favoris','favoris.html'))]},ensure_ascii=False,indent=1)+'\n')
+BASE=['index.html','favoris.html']+[f'assets/{n}?v={v}' for n,v in sorted(VERSIONS.items()) if n!='polices.css']+['assets/polices/polices.css','assets/logo.svg','assets/icone-192.png']+[f'assets/polices/{p.name}' for p in sorted((ROOT/'assets/polices').glob('*.woff2'))]
+empreinte=hashlib.sha256(b''.join((ROOT/b.split('?')[0]).read_bytes() for b in BASE)).hexdigest()[:10]
+ecrire('sw.js',remplir('sw.js',{'/*VERSION*/':empreinte,'/*BASE*/[]':json.dumps(BASE)}))

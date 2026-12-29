@@ -66,6 +66,7 @@ h1{font-size:clamp(4.6rem,31vw,22rem);font-size:clamp(4.6rem,min(31vw,38svh),22r
 .acces .nb-fav{font-style:normal}
 @media(max-height:740px){.hero{padding-block:18px}.lead{font-size:clamp(1.1rem,min(3vw,3.4svh),1.7rem);line-height:1.32}.cta{margin-top:18px;gap:12px 26px}.acces a{padding:10px 11px;gap:6px;font-size:.82rem}.acces svg{width:27px;height:27px}.mini-disc{width:42px;height:42px}}
 @media(max-height:500px){.hero{padding-block:10px}.start small{display:none}.start{padding-block:6px}.mini-disc{width:36px;height:36px}.acces a{flex-direction:row;align-items:center}.acces svg{flex:none;width:24px;height:24px}}
+@media(max-width:350px) and (max-height:500px){.acces a{padding:9px 7px;gap:6px;font-size:.74rem}.acces svg{width:20px;height:20px}}
 .hero.off *,.hero.off *::before,.hero.off *::after{animation-play-state:paused!important}
 .sommaire{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:14;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .25s,transform .25s,visibility .25s}
 .descendu .sommaire{opacity:1;visibility:visible;transform:none}
@@ -86,8 +87,9 @@ h1{font-size:clamp(4.6rem,31vw,22rem);font-size:clamp(4.6rem,min(31vw,38svh),22r
 .invite p{margin:8px 0 18px;font-size:.95rem}
 .btn{border-radius:99px;padding:13px 24px;font-weight:600;text-decoration:none;border:1px solid var(--ink);background:transparent}
 .btn.main{background:var(--ink);color:#0e0d0c}
-nav{position:sticky;top:0;z-index:9;background:#0e0d0cf5;border-bottom:1px solid var(--line)}
-nav div{display:flex;gap:4px;overflow-x:auto;padding:10px 16px;scrollbar-width:none;max-width:1400px;margin:auto}
+nav{display:flex;align-items:center;position:sticky;top:0;z-index:9;background:#0e0d0c;border-bottom:1px solid var(--line)}
+nav div{display:flex;gap:4px;overflow-x:auto;padding:10px 16px;scrollbar-width:none;max-width:1400px;margin:0 auto;min-width:0}
+nav .icones{padding:0 10px 0 6px}nav .icones [data-action=surprise]{display:none}
 nav a{white-space:nowrap;text-decoration:none;font-size:.83rem;padding:5px 12px;border-radius:99px;color:var(--soft);transition:.3s}
 nav a.on{background:var(--tint);color:#0e0d0c}
 .block{max-width:1120px;margin:auto;padding:90px 20px}
@@ -205,6 +207,7 @@ svg a text{paint-order:stroke;stroke:#0e0d0c;stroke-width:5px;stroke-linejoin:ro
 </style>
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="assets/commun.css">
+<link rel="stylesheet" href="assets/chercher.css">
 </head>
 <body>
 <i class="fond vu" aria-hidden="true"></i><i class="fond" aria-hidden="true"></i>
@@ -222,10 +225,11 @@ svg a text{paint-order:stroke;stroke:#0e0d0c;stroke-width:5px;stroke-linejoin:ro
   <h1>Jazz</h1>
   <p class="lead">L’histoire d’une musique née de la contrainte, et qui n’a cessé de réclamer sa liberté.</p>
   <div class="cta"><a class="start" id="start" href="#racines"><i class="mini-disc" aria-hidden="true"></i><span><b>Commencer l’aventure</b><small>Chapitre 1 · La Nouvelle-Orléans</small></span><i class="go" aria-hidden="true">↓</i></a>
-  <div class="acces"><a href="#musiciens" style="--c:#ffb23e"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19 9.500a7 7 0 0 1 0 13"/><path d="M19.500 5.300a11 11 0 0 1 0 21.400"/><rect x="4" y="6" width="15" height="20" rx="2.500"/><circle class="p" cx="11.500" cy="13" r="2.800"/><path d="M7 22c.4-3 2.200-4.300 4.500-4.300S15.600 19 16 22"/></svg><span>Les <!--NB--> grands noms</span></a><a href="#carte" style="--c:#2fb39b"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 8h7c5 0 5 8 10 8"/><path d="M7 8c5 0 4 16 10 16h7"/><circle class="p" cx="6.500" cy="8" r="2.800"/><circle class="p" cx="25" cy="16" r="2.800"/><circle class="p" cx="25" cy="24" r="2.800"/><path d="M16 6h9"/></svg><span>La carte des courants</span></a><a href="favoris.html" style="--c:#e2467a"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 26S5 19.500 5 12.300C5 8.800 7.700 6.500 10.600 6.500c2.300 0 4.300 1.400 5.400 3.700 1.100-2.300 3.100-3.700 5.400-3.700 2.900 0 5.600 2.300 5.600 5.800C27 19.500 16 26 16 26z"/><circle class="p" cx="13.300" cy="18.300" r="2.200"/><path d="M15.500 18.300v-6l4-1v3"/></svg><span>Mes favoris<i class="nb-fav"></i></span></a></div></div>
+  <div class="acces"><a href="#musiciens" style="--c:#ffb23e"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19 9.500a7 7 0 0 1 0 13"/><path d="M19.500 5.300a11 11 0 0 1 0 21.400"/><rect x="4" y="6" width="15" height="20" rx="2.500"/><circle class="p" cx="11.500" cy="13" r="2.800"/><path d="M7 22c.4-3 2.200-4.300 4.500-4.300S15.600 19 16 22"/></svg><span>Les <!--NB--> grands noms</span></a><a href="#carte" style="--c:#2fb39b"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 8h7c5 0 5 8 10 8"/><path d="M7 8c5 0 4 16 10 16h7"/><circle class="p" cx="6.500" cy="8" r="2.800"/><circle class="p" cx="25" cy="16" r="2.800"/><circle class="p" cx="25" cy="24" r="2.800"/><path d="M16 6h9"/></svg><span>La carte des courants</span></a><a href="favoris.html" style="--c:#e2467a"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 26S5 19.500 5 12.300C5 8.800 7.700 6.500 10.600 6.500c2.300 0 4.300 1.400 5.400 3.700 1.100-2.300 3.100-3.700 5.400-3.700 2.900 0 5.600 2.300 5.600 5.800C27 19.500 16 26 16 26z"/><circle class="p" cx="13.300" cy="18.300" r="2.200"/><path d="M15.500 18.300v-6l4-1v3"/></svg><span>Mes favoris<i class="nb-fav"></i></span></a></div>
+  <div class="outils"><button type="button" data-action="chercher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg><span>Rechercher</span></button><button type="button" data-action="surprise"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><circle class="p" cx="8.500" cy="8.500" r="1.600"/><circle class="p" cx="12" cy="12" r="1.600"/><circle class="p" cx="15.500" cy="15.500" r="1.600"/></svg><span>Surprends-moi</span></button></div></div>
  </div>
 </div>
-<nav aria-label="Chapitres"><div><!--NAV--></div></nav>
+<nav aria-label="Chapitres"><div><!--NAV--></div><span class="icones"><button type="button" data-action="chercher" aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg></button><button type="button" data-action="surprise" aria-label="Surprends-moi : un musicien au hasard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><circle class="p" cx="8.500" cy="8.500" r="1.600"/><circle class="p" cx="12" cy="12" r="1.600"/><circle class="p" cx="15.500" cy="15.500" r="1.600"/></svg></button></span></nav>
 <main>
 <section class="block" id="carte">
  <h2>La carte des courants</h2>
@@ -251,6 +255,7 @@ svg a text{paint-order:stroke;stroke:#0e0d0c;stroke-width:5px;stroke-linejoin:ro
 <div class="sommaire"><button type="button" id="ou" aria-expanded="false" aria-controls="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h7"/></svg><span>Sommaire</span></button>
 <div id="plan" role="navigation" aria-label="Sommaire" hidden><p><a href="#carte">La carte</a><a href="#musiciens">Les noms</a><a href="favoris.html">Favoris</a></p><ol><!--PLAN--></ol></div></div>
 <footer>
+ <button type="button" class="poche" data-action="installer"><img src="assets/icone-192.png" alt="" width="56" height="56" loading="lazy"><span><b>Le jazz sur l’écran d’accueil</b><small>Une icône, et le site s’ouvre comme une application.</small></span></button>
  <p><strong>Crédits et droits.</strong> Les enregistrements marqués « Domaine public (É.-U.) » datent de 1916 à 1925 et sont diffusés par Wikimedia Commons.</p>
  <p>Les morceaux plus récents restent protégés : ils sont écoutés via le lecteur officiel de Deezer, sans copie sur ce site. Vous y entendez des extraits de 30 secondes ; les titres entiers demandent un abonnement Deezer. Chaque lecteur se charge quand vous arrivez à son niveau, et Deezer peut alors déposer des cookies.</p>
  <p>Textes, graphismes et pochettes du mur sont originaux : les vraies pochettes n’apparaissent que dans le lecteur Deezer. Polices Fraunces et Inter (licence SIL Open Font).</p>
@@ -267,6 +272,7 @@ svg a text{paint-order:stroke;stroke:#0e0d0c;stroke-width:5px;stroke-linejoin:ro
  <div id="bar"></div>
 </div>
 <script src="assets/commun.js"></script>
+<script src="assets/chercher.js" data-index="assets/recherche.js"></script>
 <script>
 const T=/*TRACKS*/, ORDER=['maple','livery','downhearted','dipper','rhapsody','stlouis'];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -412,7 +418,7 @@ function layNotes(){
  vinyl.style.width=w<900?Math.max(84,Math.min(w*.5,box($('.hero .kicker')).t-14))+'px':'';
  const v=box(vinyl);rec={x:(v.l+v.r)/2,y:(v.t+v.b)/2,r:(v.r-v.l)/2};
  /* keep the words readable: characters stay faint behind them */
- const range=document.createRange(),words=$$('.hero .kicker,.hero h1,.hero .lead,.start,.acces a').map(e=>{range.selectNodeContents(e);return box(range)});
+ const range=document.createRange(),words=$$('.hero .kicker,.hero h1,.hero .lead,.start,.acces a,.outils span').map(e=>{range.selectNodeContents(e);return box(range)});
  const reach=Math.max(w*.62,h*.75);cells=[];
  for(let y=8,j=0;y<h;y+=16,j++)for(let x=6,i=0;x<w;x+=13,i++){
   const dx=x-rec.x,dy=y-rec.y,dist=Math.hypot(dx,dy)-rec.r;

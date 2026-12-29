@@ -6,7 +6,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-grad
 h1,h2,h3{font-family:Fr,Georgia,serif;line-height:1.08}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--c);outline-offset:4px}
-nav{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:8px 18px;padding:10px 20px;background:#0e0d0cf5;border-bottom:1px solid var(--line);font-size:.85rem;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+nav{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:8px 18px;padding:10px 20px;background:#0e0d0c;border-bottom:1px solid var(--line);font-size:.85rem;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
 nav a{text-decoration:none;color:var(--soft);padding:6px 0}
 nav a:hover{color:var(--ink)}
 nav .logo{display:flex;align-items:center;gap:9px;font:900 1.3rem Fr,serif;color:var(--ink);margin-right:auto}

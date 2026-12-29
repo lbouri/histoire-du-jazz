@@ -14,9 +14,10 @@
 <link rel="stylesheet" href="../assets/polices/polices.css">
 <link rel="stylesheet" href="../assets/musicien.css">
 <link rel="stylesheet" href="../assets/commun.css">
+<link rel="stylesheet" href="../assets/chercher.css">
 </head>
 <body class="courant" style="--c:{{couleur}}">
-<nav aria-label="Navigation"><a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="" width="34" height="34">Jazz</a><a href="../index.html#carte">Tous les courants</a><a href="../favoris.html">♥<span class="nb-fav"></span><span class="sr"> Mes favoris</span></a><a href="../index.html#{{id}}">Chapitre {{num}}</a></nav>
+<nav aria-label="Navigation"><a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="" width="34" height="34">Jazz</a><span class="icones"><button type="button" data-action="chercher" aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg></button><button type="button" data-action="surprise" aria-label="Surprends-moi : un musicien au hasard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><circle class="p" cx="8.500" cy="8.500" r="1.600"/><circle class="p" cx="12" cy="12" r="1.600"/><circle class="p" cx="15.500" cy="15.500" r="1.600"/></svg></button></span><a href="../index.html#carte">Tous les courants</a><a href="../favoris.html">♥<span class="nb-fav"></span><span class="sr"> Mes favoris</span></a><a href="../index.html#{{id}}">Chapitre {{num}}</a></nav>
 <main>
 <header class="ouverture">
  <div class="ondes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -38,6 +39,7 @@
 <footer><a href="{{prev}}.html">← {{prev_nom}}</a><a href="{{suiv}}.html">{{suiv_nom}} →</a>
 <p>© 2026 Laurent Bouri, textes et pochettes originaux. La musique récente est diffusée par le lecteur officiel de Deezer, qui peut déposer des cookies.</p></footer>
 <script src="../assets/commun.js"></script>
+<script src="../assets/chercher.js" data-index="../assets/recherche.js"></script>
 <script src="../assets/courant.js"></script>
 </body>
 </html>
