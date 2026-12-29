@@ -61,7 +61,7 @@ const Son = {
   /* secours pour un lecteur muet : le toucher lui donne le focus */
   regarder() {
     const f = document.activeElement;
-    if (f?.tagName !== 'IFRAME') return;
+    if (f?.tagName !== 'IFRAME') { this.dernier = null; return; }
     f.utilise = true;
     if (!f.parle && f !== this.dernier) this.garder(f);
     this.dernier = f;
@@ -69,14 +69,9 @@ const Son = {
 };
 document.querySelectorAll('audio').forEach(a => Son.suivre(a));
 addEventListener('message', e => Son.ecouter(e));
-let veille;
-addEventListener('blur', () => {
-  setTimeout(() => Son.regarder());
-  /* d'un lecteur à l'autre, la page ne reçoit plus rien : on regarde tant qu'elle n'a pas repris la main */
-  clearInterval(veille);
-  veille = setInterval(() => Son.regarder(), 250);
-});
-addEventListener('focus', () => { clearInterval(veille); Son.dernier = null; });
+addEventListener('blur', () => setTimeout(() => Son.regarder()));
+/* d'un lecteur à l'autre, la page n'est pas prévenue : un coup d'œil régulier, qui ne coûte rien */
+setInterval(() => { if (!document.hidden) Son.regarder(); }, 300);
 
 /* Flèche en bas à droite, dès qu'on a descendu un écran. */
 const haut = document.createElement('button');
