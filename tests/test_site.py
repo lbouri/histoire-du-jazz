@@ -663,3 +663,23 @@ def test_le_lecteur_dit_quand_le_son_est_bloque(browser):
 def test_les_sources_du_lecteur():
     liste = re.search(r'<details class="sources">(.*?)</details>', HTML, re.S)[1]
     assert "Les 16 morceaux" in liste and len(set(re.findall(r'href="(https://commons[^"]+)"', liste))) == 16
+
+
+@pytest.mark.parametrize("width,height", [(390, 664), (768, 1024), (900, 700), (1024, 600), (1280, 650), (1440, 900), (1920, 960)])
+def test_l_agencement_de_l_accueil(browser, width, height):
+    page = browser.new_page(viewport={"width": width, "height": height})
+    page.goto(INDEX.as_uri())
+    page.evaluate("document.fonts.ready")
+    page.wait_for_timeout(200)
+    b = page.evaluate("""Object.fromEntries(['.lead', '.start', '.acces', '.outils', '.platine', '.vinyl', 'nav'].map(s => {
+        const r = document.querySelector(s).getBoundingClientRect(); return [s, [r.left, r.top, r.right, r.bottom]]; }))""")
+    titre = page.evaluate("(() => { const r = document.createRange(); r.selectNodeContents(document.querySelector('h1')); return r.getBoundingClientRect().right; })()")
+    page.close()
+    # une seule colonne : mêmes bords à gauche et à droite
+    colonne = [".start", ".acces", ".outils"] + ([".platine"] if width < 900 else [])
+    assert len({round(b[k][0]) for k in colonne}) == 1 and max(b[k][2] for k in colonne) - min(b[k][2] for k in colonne) < 2, b
+    if width >= 900:
+        # la platine : le lecteur sous le disque, sans rien toucher à gauche
+        assert b[".platine"][1] >= b[".vinyl"][3] + 10 and b[".platine"][3] <= b["nav"][1], b
+        assert b[".vinyl"][1] >= 0 and b[".platine"][0] >= max(b[".acces"][2], titre) + 10, (titre, b)
+        assert b[".platine"][0] <= b[".vinyl"][0] + 1 and b[".vinyl"][2] <= b[".platine"][2], b
