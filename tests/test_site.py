@@ -585,6 +585,7 @@ def test_un_seul_son_a_la_fois(site, parle):
     def lancer(i):
         cadre = site.locator("iframe").nth(i)
         cadre.scroll_into_view_if_needed()
+        site.wait_for_timeout(600)  # Chrome ignore les clics sur un cadre qui vient de bouger
         cadre.content_frame.locator("button").click()
         site.wait_for_timeout(700)
 
@@ -594,7 +595,7 @@ def test_un_seul_son_a_la_fois(site, parle):
         site.wait_for_function(f"document.querySelectorAll('.frame iframe').length > {i}")
     for i in (0, 1, 2, 0):
         lancer(i)
-        assert len(en_lecture()) == 1
+        assert len(en_lecture()) == 1, (i, en_lecture())
 
     # sur l'accueil, la musique du site et les lecteurs Deezer se cèdent la place
     site.goto(INDEX.as_uri())
