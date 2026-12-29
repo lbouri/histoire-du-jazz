@@ -11,6 +11,8 @@
 <meta property="og:image" content="https://lbouri.github.io/histoire-du-jazz/assets/apercu.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="assets/polices/fraunces-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/polices/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/polices/polices.css">
 <style>
 :root{--ink:#f4ecdc;--soft:#c3baa8;--line:#f4ecdc1f;--tint:#ff6b3d}
@@ -407,11 +409,17 @@ function goTo(id){
  ['wheel','touchmove','keydown'].forEach(t=>addEventListener(t,stop,{passive:true,once:true}));
  if(location.hash!=='#'+id)try{history.pushState(null,'','#'+id)}catch{}
  el.scrollIntoView({behavior:'smooth',block:'start'});
- let last=-1;const watch=setInterval(()=>{
-  if(!mine||me!==trip){clearInterval(watch);return}
-  if(scrollY!==last){last=scrollY;return}
-  clearInterval(watch);if(away())el.scrollIntoView({behavior:'instant',block:'start'});
- },200);
+ /* until arrival: finish the trip if the glide was cut. After arrival: only follow late layout shifts, never the reader */
+ let last=-1,still=performance.now(),arrived=0;
+ (function watch(now){
+  if(!mine||me!==trip||(arrived&&now-arrived>1500))return;
+  const moved=scrollY!==last;
+  if(!away())arrived=arrived||now;
+  else if(arrived){if(moved)return;el.scrollIntoView({behavior:'instant',block:'start'})}
+  else if(!moved&&now-still>250)el.scrollIntoView({behavior:'instant',block:'start'});
+  if(moved)still=now;
+  last=scrollY;requestAnimationFrame(watch);
+ })(performance.now());
 }
 /* start: the record speeds up, a ring of notes goes out, then the page glides to chapter 1 */
 $('#start').addEventListener('click',e=>{

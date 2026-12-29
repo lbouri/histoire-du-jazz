@@ -154,6 +154,24 @@ def test_le_bouton_arrive_meme_si_le_defilement_est_coupe(site):
     site.wait_for_function(AT_CHAPTER_1, timeout=6000)
 
 
+def test_apres_le_bouton_on_peut_remonter_aussitot(site):
+    # Sans geste détectable, comme en touchant la barre d'état d'un iPhone.
+    for _ in range(3):
+        site.click("#start")
+        site.wait_for_function(AT_CHAPTER_1, timeout=6000)
+        site.evaluate("scrollTo({top: 0, behavior: 'instant'})")
+        site.wait_for_timeout(700)
+        assert site.evaluate("scrollY") < 5
+
+
+def test_le_bouton_suit_une_mise_en_page_tardive(site):
+    site.click("#start")
+    site.wait_for_function(AT_CHAPTER_1, timeout=6000)
+    site.evaluate("document.querySelector('#carte').style.paddingTop = '300px'")
+    site.wait_for_timeout(400)
+    assert site.evaluate(AT_CHAPTER_1)
+
+
 def test_un_extrait_se_lance_et_se_met_en_pause(site):
     button = site.locator('[data-play="livery"]')
     button.click()
