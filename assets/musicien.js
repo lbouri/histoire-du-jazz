@@ -1,11 +1,13 @@
 /* Album en 3D : tourne seul, se fait glisser au doigt ou à la souris, et aux flèches du clavier. */
 const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const scene = document.getElementById('scene'), objet = document.getElementById('objet');
-let ry = -28, rx = -8, elan = 0, prise = null, visible = true, avant = 0;
+let ry = -28, rx = -8, elan = 0, prise = null, visible = true, avant = 0, eclat = '';
 
 function poser() {
   objet.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
-  objet.style.setProperty('--eclat', (.45 + .55 * Math.cos((ry + 40) * Math.PI / 180) ** 2).toFixed(2));
+  /* le reflet force un nouveau dessin : on ne le change que par paliers visibles */
+  const e = (.45 + .55 * Math.cos((ry + 40) * Math.PI / 180) ** 2).toFixed(1);
+  if (e !== eclat) objet.style.setProperty('--eclat', eclat = e);
 }
 function boucle(t) {
   if (!visible) return;
@@ -41,6 +43,7 @@ scene.addEventListener('keydown', e => {
 new IntersectionObserver(([e]) => {
   const etait = visible;
   visible = e.isIntersecting;
+  scene.classList.toggle('pause', !visible);
   if (visible && !etait) requestAnimationFrame(boucle);
 }).observe(scene);
 poser();
@@ -64,11 +67,15 @@ function choisir(b) {
   lecteur();
 }
 onglets.forEach(b => b.addEventListener('click', () => { if (b !== choix || !zone.firstChild) choisir(b); }));
+/* Le lecteur est lourd : on l'attend visible, et la discographie à l'arrêt, pour ne pas la ralentir. */
 new IntersectionObserver((es, io) => {
   if (!es[0].isIntersecting) return;
   io.disconnect();
-  if (!zone.firstChild) lecteur();
-}, { rootMargin: '300px 0px' }).observe(zone);
+  (function pret() {
+    if (saisie || bouge) return setTimeout(pret, 200);
+    if (!zone.firstChild) lecteur();
+  })();
+}, { rootMargin: '60px 0px' }).observe(zone);
 document.addEventListener('securitypolicyviolation', e => {
   if (!e.blockedURI.includes('deezer')) return;
   const a = document.createElement('a');
@@ -88,28 +95,67 @@ let pos = phare, but = phare, saisie = null, bouge = false, montre = -1;
 curseur.max = albums.length - 1;
 
 const lienDe = a => a.d ? 'https://www.deezer.com/album/' + a.d : 'https://www.deezer.com/search/' + encodeURIComponent(artiste + ' ' + a.t);
-function creer(i) {
-  const c = document.createElement('div'), a = albums[i];
-  c.className = 'pochette' + (a.p ? ' phare' : '');
-  c.setAttribute('role', 'option');
-  c.setAttribute('aria-label', `${a.t}, ${a.a}`);
-  const n = i * 7 + a.t.length * 3;
-  c.innerHTML = '<div class="art"><i></i></div><small></small>';
-  c.querySelector('small').textContent = a.a;
-  const art = c.querySelector('i');
-  if (!a.p) {
-    art.style.filter = `hue-rotate(${(n * 47) % 360}deg)`;
-    art.style.backgroundSize = 100 + (n * 29) % 130 + '%';
-    art.style.backgroundPosition = `${(n * 31) % 100}% ${(n * 53) % 100}%`;
-    art.style.transform = `rotate(${(n % 4) * 90}deg)`;
+/* Les variantes de couleur sont peintes une seule fois, en petites images : bien plus léger qu'un filtre. */
+const TEINTES = 8, teintes = [], reserve = [];
+let base = null;
+const image = new Image();
+image.onload = () => {
+  const t = document.createElement('canvas');
+  t.width = t.height = Math.min(480, Math.round(flux.clientHeight * .82 * Math.min(2, devicePixelRatio)));
+  const x = t.getContext('2d', { willReadFrequently: true });
+  try {
+    x.drawImage(image, 0, 0, t.width, t.height);
+    base = x.getImageData(0, 0, t.width, t.height);
+  } catch { return; }
+  for (const c of cartes.values()) habiller(c);
+};
+image.src = getComputedStyle(flux).getPropertyValue('--img').replace(/^\s*url\(["']?|["']?\)\s*$/g, '').replace(/^\.\.\/assets/, '../assets');
+function teinte(k) {
+  if (teintes[k]) return teintes[k];
+  const t = document.createElement('canvas'), n = new ImageData(new Uint8ClampedArray(base.data), base.width), d = n.data;
+  const a = k * 2 * Math.PI / TEINTES, c = Math.cos(a), s = Math.sin(a);
+  const m = [.213 + c * .787 - s * .213, .715 - c * .715 - s * .715, .072 - c * .072 + s * .928,
+    .213 - c * .213 + s * .143, .715 + c * .285 + s * .14, .072 - c * .072 - s * .283,
+    .213 - c * .213 - s * .787, .715 - c * .715 + s * .715, .072 + c * .928 + s * .072];
+  for (let i = 0; i < d.length; i += 4) {
+    const r = d[i], g = d[i + 1], b = d[i + 2];
+    d[i] = m[0] * r + m[1] * g + m[2] * b;
+    d[i + 1] = m[3] * r + m[4] * g + m[5] * b;
+    d[i + 2] = m[6] * r + m[7] * g + m[8] * b;
   }
+  t.width = t.height = base.width;
+  t.getContext('2d').putImageData(n, 0, 0);
+  return teintes[k] = `url(${t.toDataURL('image/jpeg', .85)})`;
+}
+function habiller(c) {
+  const a = albums[c.dataset.i], n = c.dataset.i * 7 + a.t.length * 3, art = c.querySelector('i').style, k = a.p ? 0 : (n * 5) % TEINTES;
+  art.backgroundImage = base ? teinte(k) : '';
+  art.filter = base || !k ? '' : `hue-rotate(${k * 360 / TEINTES}deg)`;
+  art.backgroundSize = a.p ? '' : 100 + (n * 29) % 130 + '%';
+  art.backgroundPosition = a.p ? '' : `${(n * 31) % 100}% ${(n * 53) % 100}%`;
+  art.transform = a.p ? '' : `rotate(${(n % 4) * 90}deg)`;
+}
+function creer(i) {
+  /* on réutilise les pochettes sorties de l'écran au lieu d'en fabriquer de nouvelles */
+  let c = reserve.pop();
+  if (!c) {
+    c = document.createElement('div');
+    c.setAttribute('role', 'option');
+    c.innerHTML = '<div class="art"><i></i></div><small></small>';
+    flux.append(c);
+  }
+  const a = albums[i];
+  c.hidden = false;
+  c.className = 'pochette' + (a.p ? ' phare' : '');
+  c.setAttribute('aria-label', `${a.t}, ${a.a}`);
+  c.querySelector('small').textContent = a.a;
   c.dataset.i = i;
-  flux.append(c);
+  habiller(c);
   return c;
 }
 function dessiner() {
   const pas = flux.clientHeight * .5, c0 = Math.round(pos);
-  for (const [i, c] of cartes) if (Math.abs(i - pos) > VISIBLES + 1) { c.remove(); cartes.delete(i); }
+  for (const [i, c] of cartes) if (Math.abs(i - pos) > VISIBLES + 1) { c.hidden = true; reserve.push(c); cartes.delete(i); }
   for (let i = Math.max(0, c0 - VISIBLES); i <= Math.min(albums.length - 1, c0 + VISIBLES); i++) {
     if (!cartes.has(i)) cartes.set(i, creer(i));
     const x = i - pos, k = Math.max(-1, Math.min(1, x)), c = cartes.get(i);

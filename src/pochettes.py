@@ -104,4 +104,4 @@ MOTIFS = dict(trompette=trompette, sax=sax, piano=piano, voix=voix, guitare=guit
 def pochette(m):
     c = teintes(m['couleur'])
     corps = ''.join(MOTIFS[m['motif']](random.Random(m['slug']), c))
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="{c[1]}"/>{corps}</svg>\n'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="{c[1]}"/>{corps}</svg>\n'

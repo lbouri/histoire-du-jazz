@@ -6,7 +6,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-grad
 h1,h2,h3{font-family:Fr,Georgia,serif;line-height:1.08}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--c);outline-offset:4px}
-nav{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:8px 18px;padding:10px 20px;background:#0e0d0ce6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);font-size:.85rem;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+nav{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:8px 18px;padding:10px 20px;background:#0e0d0cf5;border-bottom:1px solid var(--line);font-size:.85rem;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
 nav a{text-decoration:none;color:var(--soft);padding:6px 0}
 nav a:hover{color:var(--ink)}
 nav .logo{display:flex;align-items:center;gap:9px;font:900 1.3rem Fr,serif;color:var(--ink);margin-right:auto}
@@ -96,10 +96,10 @@ dd{font-weight:600;line-height:1.35}
 .flux:focus-visible{outline-offset:-4px}
 .pochette{position:absolute;left:calc(50% - var(--h)/2);top:calc(var(--h)*.08);width:var(--h);will-change:transform}
 .pochette::after{content:"";position:absolute;left:6%;right:6%;top:calc(var(--h) + 8px);height:18px;border-radius:50%;background:radial-gradient(closest-side,#000c,transparent)}
-.art{position:relative;height:var(--h);overflow:hidden;border-radius:4px;box-shadow:0 18px 40px #000a}
+.art{position:relative;height:var(--h);overflow:hidden;border-radius:4px;box-shadow:0 10px 20px #0009}
 .art i{position:absolute;inset:0;background:var(--img) center/100%}
 .art::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#ffffff30,transparent 34%,#0004)}
-.phare .art{box-shadow:0 0 0 3px var(--ink),0 18px 40px #000a}
+.phare .art{box-shadow:0 0 0 3px var(--ink),0 10px 20px #0009}
 .pochette small{position:absolute;left:10px;bottom:10px;background:#0e0d0cd9;border-radius:99px;padding:3px 11px;font-weight:600;font-size:.8rem}
 .choisi{min-height:4.6rem;margin-top:4px;padding:0 6px}
 .choisi b{display:block;font:600 1.4rem/1.25 Fr,serif}
@@ -184,3 +184,6 @@ footer p{flex-basis:100%;font-size:.78rem;color:var(--soft)}
 .fav p{font-size:.82rem;color:var(--soft)}
 .ouvrir{font-size:.85rem;font-weight:600;white-space:nowrap}
 .rien{padding:10px 0 80px}
+.scene.pause .disque i{animation-play-state:paused}
+.pochette[hidden]{display:none}
+.flux{contain:layout paint}
