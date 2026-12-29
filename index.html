@@ -55,7 +55,13 @@ h1{font-size:clamp(7rem,31vw,22rem);font-weight:900;letter-spacing:-.05em;line-h
 .mini-disc{width:48px;height:48px;flex:none;border-radius:50%;background:radial-gradient(circle,#0e0d0c 0 5%,transparent 6% 38%,#14110f 39%),conic-gradient(#ff6b3d 0 25%,#e2467a 0 50%,#ffb23e 0);animation:spin 3s linear infinite}
 .go{font:600 1.35rem In,sans-serif;animation:hop 1.4s ease-in-out infinite}
 @keyframes hop{50%{transform:translateY(6px)}}
-.alt-link{font-size:.9rem;color:var(--soft);text-underline-offset:4px}
+.acces{flex-basis:100%;display:grid;grid-template-columns:repeat(3,minmax(0,170px));gap:10px;margin-top:4px}
+.acces a{display:flex;flex-direction:column;gap:8px;padding:13px 12px;border-radius:16px;text-decoration:none;font-weight:600;font-size:.86rem;line-height:1.22;background:color-mix(in srgb,var(--c) 14%,#14110fe0);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);transition:transform .25s,background .25s}
+.acces a:hover{transform:translateY(-3px);background:color-mix(in srgb,var(--c) 26%,#14110f)}
+.acces a:active{transform:scale(.97)}
+.acces svg{width:32px;height:32px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.acces .p{fill:var(--c)}
+.acces .nb-fav{font-style:normal}
 .invite{padding:24px;border-radius:20px;background:linear-gradient(145deg,#ffffff14,#ffffff06);border:1px solid var(--line)}
 .invite h4{font-size:1.5rem;font-weight:600}
 .invite p{margin:8px 0 18px;font-size:.95rem}
@@ -179,7 +185,7 @@ svg a text{paint-order:stroke;stroke:#0e0d0c;stroke-width:5px;stroke-linejoin:ro
 .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 </style>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="assets/favoris.css">
+<link rel="stylesheet" href="assets/favoris.css?v=4123dfe0">
 </head>
 <body>
 <div id="progress"></div>
@@ -197,7 +203,7 @@ svg a text{paint-order:stroke;stroke:#0e0d0c;stroke-width:5px;stroke-linejoin:ro
   <h1>Jazz</h1>
   <p class="lead">L’histoire d’une musique née de la contrainte, et qui n’a cessé de réclamer sa liberté.</p>
   <div class="cta"><a class="start" id="start" href="#racines"><i class="mini-disc" aria-hidden="true"></i><span><b>Commencer l’aventure</b><small>Chapitre 1 · La Nouvelle-Orléans</small></span><i class="go" aria-hidden="true">↓</i></a>
-  <a class="alt-link" href="#musiciens">Les 62 grands noms</a><a class="alt-link" href="#carte">La carte des courants</a><a class="alt-link" href="favoris.html">♥ Mes favoris<span class="nb-fav"></span></a></div>
+  <div class="acces"><a href="#musiciens" style="--c:#ffb23e"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19 9.500a7 7 0 0 1 0 13"/><path d="M19.500 5.300a11 11 0 0 1 0 21.400"/><rect x="4" y="6" width="15" height="20" rx="2.500"/><circle class="p" cx="11.500" cy="13" r="2.800"/><path d="M7 22c.4-3 2.200-4.300 4.500-4.300S15.600 19 16 22"/></svg><span>Les 62 grands noms</span></a><a href="#carte" style="--c:#2fb39b"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 8h7c5 0 5 8 10 8"/><path d="M7 8c5 0 4 16 10 16h7"/><circle class="p" cx="6.500" cy="8" r="2.800"/><circle class="p" cx="25" cy="16" r="2.800"/><circle class="p" cx="25" cy="24" r="2.800"/><path d="M16 6h9"/></svg><span>La carte des courants</span></a><a href="favoris.html" style="--c:#e2467a"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 26S5 19.500 5 12.300C5 8.800 7.700 6.500 10.600 6.500c2.300 0 4.300 1.400 5.400 3.700 1.100-2.300 3.100-3.700 5.400-3.700 2.900 0 5.600 2.300 5.600 5.800C27 19.500 16 26 16 26z"/><circle class="p" cx="13.300" cy="18.300" r="2.200"/><path d="M15.500 18.300v-6l4-1v3"/></svg><span>Mes favoris<i class="nb-fav"></i></span></a></div></div>
  </div>
 </div>
 <nav aria-label="Chapitres"><div><a href="#racines">Racines</a><a href="#ragtime">Ragtime</a><a href="#nouvelle-orleans">Nouvelle-Orléans</a><a href="#annees-folles">Jazz Age</a><a href="#swing">Swing</a><a href="#manouche">Manouche</a><a href="#bebop">Bebop</a><a href="#cool">Cool</a><a href="#hard-bop">Hard bop</a><a href="#bossa">Bossa nova</a><a href="#modal">Modal</a><a href="#free">Free</a><a href="#fusion">Fusion</a><a href="#acoustique">Retour acoustique</a><a href="#hip-hop">Jazz & rap</a><a href="#voix">Les voix</a><a href="#europe">Europe & électro</a><a href="#nouveau-groove">Nouveau groove</a><a href="#londres">Londres</a><a href="#aujourdhui">Aujourd’hui</a><a href="#musiciens">Musiciens</a></div></nav>
@@ -436,7 +442,7 @@ svg a text{paint-order:stroke;stroke:#0e0d0c;stroke-width:5px;stroke-linejoin:ro
  <button type="button" class="mini" id="close" aria-label="Fermer le lecteur">✕</button>
  <div id="bar"></div>
 </div>
-<script src="assets/favoris.js"></script>
+<script src="assets/favoris.js?v=a75abf6f"></script>
 <script>
 const T={"maple": {"title": "Maple Leaf Rag", "who": "Scott Joplin, rouleau de piano · 1916", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e9/Maple_Leaf_Rag_-_played_by_Scott_Joplin_1916_sample.ogg/Maple_Leaf_Rag_-_played_by_Scott_Joplin_1916_sample.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/e/e9/Maple_Leaf_Rag_-_played_by_Scott_Joplin_1916_sample.ogg"], "page": "https://commons.wikimedia.org/wiki/File:Maple_Leaf_Rag_-_played_by_Scott_Joplin_1916_sample.ogg"}, "livery": {"title": "Livery Stable Blues", "who": "Original Dixieland Jass Band · 1917", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/1/19/Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_%281917%29_with_hiss_reduction.ogg/Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_%281917%29_with_hiss_reduction.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/1/19/Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_%281917%29_with_hiss_reduction.ogg"], "page": "https://commons.wikimedia.org/wiki/File:Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_%281917%29_with_hiss_reduction.ogg"}, "dipper": {"title": "Dippermouth Blues", "who": "King Oliver's Creole Jazz Band · 1923", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e6/Dippermouth_Blues_-_KING_OLIVER%27S_JAZZ_BAND.flac/Dippermouth_Blues_-_KING_OLIVER%27S_JAZZ_BAND.flac.mp3", "https://upload.wikimedia.org/wikipedia/commons/e/e6/Dippermouth_Blues_-_KING_OLIVER%27S_JAZZ_BAND.flac"], "page": "https://commons.wikimedia.org/wiki/File:Dippermouth_Blues_-_KING_OLIVER%27S_JAZZ_BAND.flac"}, "downhearted": {"title": "Downhearted Blues", "who": "Bessie Smith · 1923", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/2/27/Bessie_Smith_-_Downhearted_Blues_%281923%29.ogg/Bessie_Smith_-_Downhearted_Blues_%281923%29.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/2/27/Bessie_Smith_-_Downhearted_Blues_%281923%29.ogg"], "page": "https://commons.wikimedia.org/wiki/File:Bessie_Smith_-_Downhearted_Blues_%281923%29.ogg"}, "stlouis": {"title": "St. Louis Blues", "who": "Bessie Smith et Louis Armstrong · 1925", "src": ["https://upload.wikimedia.org/wikipedia/commons/b/b2/Bessie_Smith_and_Louis_Armstrong_-_The_St._Louis_Blues_%281925%29.mp3"], "page": "https://commons.wikimedia.org/wiki/File:Bessie_Smith_and_Louis_Armstrong_-_The_St._Louis_Blues_%281925%29.mp3"}, "rhapsody": {"title": "Rhapsody in Blue", "who": "George Gershwin, orchestre de Paul Whiteman · 1924", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d7/Gershwin_-_Rhapsody_in_Blue_%281924%29.ogg/Gershwin_-_Rhapsody_in_Blue_%281924%29.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/d/d7/Gershwin_-_Rhapsody_in_Blue_%281924%29.ogg"], "page": "https://commons.wikimedia.org/wiki/File:Gershwin_-_Rhapsody_in_Blue_%281924%29.ogg"}}, ORDER=['maple','livery','downhearted','dipper','rhapsody','stlouis'];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -575,7 +581,7 @@ function layNotes(){
  vinyl.style.width=w<900?Math.max(84,Math.min(w*.5,box($('.hero .kicker')).t-14))+'px':'';
  const v=box(vinyl);rec={x:(v.l+v.r)/2,y:(v.t+v.b)/2,r:(v.r-v.l)/2};
  /* keep the words readable: characters stay faint behind them */
- const range=document.createRange(),words=$$('.hero .kicker,.hero h1,.hero .lead,.start,.alt-link').map(e=>{range.selectNodeContents(e);return box(range)});
+ const range=document.createRange(),words=$$('.hero .kicker,.hero h1,.hero .lead,.start,.acces a').map(e=>{range.selectNodeContents(e);return box(range)});
  const reach=Math.max(w*.62,h*.75);cells=[];
  for(let y=8,j=0;y<h;y+=16,j++)for(let x=6,i=0;x<w;x+=13,i++){
   const dx=x-rec.x,dy=y-rec.y,dist=Math.hypot(dx,dy)-rec.r;

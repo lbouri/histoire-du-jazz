@@ -80,7 +80,7 @@ document.addEventListener('securitypolicyviolation', e => {
 });
 
 /* Discographie : les pochettes passent de gauche à droite, en 3D. Seules les plus proches sont dessinées. */
-const flux = $('flux'), albums = JSON.parse($('albums').textContent), VISIBLES = 5;
+const flux = $('flux'), albums = JSON.parse($('albums').textContent), VISIBLES = innerWidth < 700 ? 3 : 5;
 const phare = Math.max(0, albums.findIndex(a => a.p)), curseur = $('d-curseur');
 const pourquoi = $('e-pourquoi').textContent, artiste = document.querySelector('h1').textContent;
 const cartes = new Map();
@@ -113,7 +113,7 @@ function dessiner() {
   for (let i = Math.max(0, c0 - VISIBLES); i <= Math.min(albums.length - 1, c0 + VISIBLES); i++) {
     if (!cartes.has(i)) cartes.set(i, creer(i));
     const x = i - pos, k = Math.max(-1, Math.min(1, x)), c = cartes.get(i);
-    c.style.transform = `translateX(${k * pas * .95 + (x - k) * pas * .5}px) translateZ(${-Math.abs(k) * pas * .6}px) rotateY(${-k * 58}deg)`;
+    c.style.transform = `perspective(${pas * 5.5}px) translateX(${k * pas * .95 + (x - k) * pas * .5}px) translateZ(${-Math.abs(k) * pas * .6}px) rotateY(${-k * 58}deg)`;
     c.style.zIndex = 100 - Math.round(Math.abs(x) * 10);
     c.style.opacity = Math.max(0, Math.min(1, VISIBLES + .5 - Math.abs(x)));
     c.setAttribute('aria-selected', i === c0);
@@ -132,17 +132,20 @@ function dessiner() {
     $('d-suiv').disabled = c0 === albums.length - 1;
   }
 }
-function glisse() {
+let tic = 0;
+function glisse(t) {
   if (saisie) { bouge = false; return; }
   const d = but - pos;
   if (calme || Math.abs(d) < .002) { pos = but; dessiner(); bouge = false; return; }
-  pos += d * .16;
+  /* même durée sur un téléphone lent ou rapide */
+  pos += d * (1 - Math.exp(-Math.min(120, t - tic) / 85));
+  tic = t;
   dessiner();
   requestAnimationFrame(glisse);
 }
 function aller(i) {
   but = Math.max(0, Math.min(albums.length - 1, Math.round(i)));
-  if (!bouge) { bouge = true; requestAnimationFrame(glisse); }
+  if (!bouge) { bouge = true; tic = performance.now() - 16; requestAnimationFrame(glisse); }
 }
 function ecouter() {
   const a = albums[but], lien = lienDe(a);

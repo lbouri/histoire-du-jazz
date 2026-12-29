@@ -2,7 +2,7 @@
 
 Usage : python src/build.py
 """
-import html, json, pathlib, re, unicodedata
+import hashlib, html, json, pathlib, re, unicodedata
 from urllib.parse import quote
 
 from courants import COURANTS
@@ -216,7 +216,10 @@ def remplir(modele,valeurs):
     out=(HERE/modele).read_text(encoding='utf-8')
     for k,v in valeurs.items(): out=out.replace(k,str(v))
     return out
+VERSIONS={p.name:hashlib.sha256(p.read_bytes()).hexdigest()[:8] for p in (ROOT/'assets').iterdir() if p.suffix in ('.css','.js')}
 def ecrire(chemin,texte):
+    # une page neuve ne doit jamais utiliser un ancien style gardé en mémoire
+    if chemin.endswith('.html'): texte=re.sub(r'(assets/)([\w-]+\.(?:css|js))"',lambda m:f'{m[1]}{m[2]}?v={VERSIONS[m[2]]}"',texte)
     (ROOT/chemin).parent.mkdir(parents=True,exist_ok=True)
     (ROOT/chemin).write_text(texte,encoding='utf-8')
 ecrire('index.html',remplir('template.html',{'<!--NAV-->':nav,'<!--MAP-->':"".join(m),'<!--ERAS-->':sections,'<!--MUR-->':mur,'<!--FILTRES-->':filtres,'<!--NB-->':len(MUSICIENS),'<!--LIVES-->':lives,'/*TRACKS*/':json.dumps(TRACKS,ensure_ascii=False)}))

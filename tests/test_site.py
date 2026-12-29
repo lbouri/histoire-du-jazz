@@ -245,7 +245,7 @@ def test_liens_directs_si_les_lecteurs_sont_bloques(browser, tmp_path):
 def test_page_musicien(slug):
     page, m = PAGES[slug].read_text(encoding="utf-8"), PAR_SLUG[slug]
     assert "{{" not in page
-    for link in re.findall(r'(?:href|src)="(?!https?:|#)([^"#]+)', page):
+    for link in re.findall(r'(?:href|src)="(?!https?:|#)([^"#?]+)', page):
         assert (PAGES[slug].parent / link).is_file(), link
     assert f'id="{m["chapitre"]}"' in HTML, "Chapitre inconnu"
     assert f'href="musiciens/{slug}.html"' in HTML, "La page n'est pas accessible depuis l'accueil"
@@ -260,7 +260,7 @@ def test_page_musicien(slug):
 def test_page_courant(nom):
     page = STYLES[nom].read_text(encoding="utf-8")
     assert "{{" not in page and "None" not in page
-    for link in re.findall(r'(?:href|src)="(?!https?:|#)([^"#]+)', page):
+    for link in re.findall(r'(?:href|src)="(?!https?:|#)([^"#?]+)', page):
         assert (STYLES[nom].parent / link).is_file(), link
     dates = [d[0] for d in COURANTS[nom][2]]
     assert len(dates) == 4 and dates == sorted(dates)

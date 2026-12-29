@@ -55,7 +55,13 @@ h1{font-size:clamp(7rem,31vw,22rem);font-weight:900;letter-spacing:-.05em;line-h
 .mini-disc{width:48px;height:48px;flex:none;border-radius:50%;background:radial-gradient(circle,#0e0d0c 0 5%,transparent 6% 38%,#14110f 39%),conic-gradient(#ff6b3d 0 25%,#e2467a 0 50%,#ffb23e 0);animation:spin 3s linear infinite}
 .go{font:600 1.35rem In,sans-serif;animation:hop 1.4s ease-in-out infinite}
 @keyframes hop{50%{transform:translateY(6px)}}
-.alt-link{font-size:.9rem;color:var(--soft);text-underline-offset:4px}
+.acces{flex-basis:100%;display:grid;grid-template-columns:repeat(3,minmax(0,170px));gap:10px;margin-top:4px}
+.acces a{display:flex;flex-direction:column;gap:8px;padding:13px 12px;border-radius:16px;text-decoration:none;font-weight:600;font-size:.86rem;line-height:1.22;background:color-mix(in srgb,var(--c) 14%,#14110fe0);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);transition:transform .25s,background .25s}
+.acces a:hover{transform:translateY(-3px);background:color-mix(in srgb,var(--c) 26%,#14110f)}
+.acces a:active{transform:scale(.97)}
+.acces svg{width:32px;height:32px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.acces .p{fill:var(--c)}
+.acces .nb-fav{font-style:normal}
 .invite{padding:24px;border-radius:20px;background:linear-gradient(145deg,#ffffff14,#ffffff06);border:1px solid var(--line)}
 .invite h4{font-size:1.5rem;font-weight:600}
 .invite p{margin:8px 0 18px;font-size:.95rem}
@@ -197,7 +203,7 @@ svg a text{paint-order:stroke;stroke:#0e0d0c;stroke-width:5px;stroke-linejoin:ro
   <h1>Jazz</h1>
   <p class="lead">L’histoire d’une musique née de la contrainte, et qui n’a cessé de réclamer sa liberté.</p>
   <div class="cta"><a class="start" id="start" href="#racines"><i class="mini-disc" aria-hidden="true"></i><span><b>Commencer l’aventure</b><small>Chapitre 1 · La Nouvelle-Orléans</small></span><i class="go" aria-hidden="true">↓</i></a>
-  <a class="alt-link" href="#musiciens">Les <!--NB--> grands noms</a><a class="alt-link" href="#carte">La carte des courants</a><a class="alt-link" href="favoris.html">♥ Mes favoris<span class="nb-fav"></span></a></div>
+  <div class="acces"><a href="#musiciens" style="--c:#ffb23e"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19 9.500a7 7 0 0 1 0 13"/><path d="M19.500 5.300a11 11 0 0 1 0 21.400"/><rect x="4" y="6" width="15" height="20" rx="2.500"/><circle class="p" cx="11.500" cy="13" r="2.800"/><path d="M7 22c.4-3 2.200-4.300 4.500-4.300S15.600 19 16 22"/></svg><span>Les <!--NB--> grands noms</span></a><a href="#carte" style="--c:#2fb39b"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 8h7c5 0 5 8 10 8"/><path d="M7 8c5 0 4 16 10 16h7"/><circle class="p" cx="6.500" cy="8" r="2.800"/><circle class="p" cx="25" cy="16" r="2.800"/><circle class="p" cx="25" cy="24" r="2.800"/><path d="M16 6h9"/></svg><span>La carte des courants</span></a><a href="favoris.html" style="--c:#e2467a"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 26S5 19.500 5 12.300C5 8.800 7.700 6.500 10.600 6.500c2.300 0 4.300 1.400 5.400 3.700 1.100-2.300 3.100-3.700 5.400-3.700 2.900 0 5.600 2.300 5.600 5.800C27 19.500 16 26 16 26z"/><circle class="p" cx="13.300" cy="18.300" r="2.200"/><path d="M15.500 18.300v-6l4-1v3"/></svg><span>Mes favoris<i class="nb-fav"></i></span></a></div></div>
  </div>
 </div>
 <nav aria-label="Chapitres"><div><!--NAV--></div></nav>
@@ -378,7 +384,7 @@ function layNotes(){
  vinyl.style.width=w<900?Math.max(84,Math.min(w*.5,box($('.hero .kicker')).t-14))+'px':'';
  const v=box(vinyl);rec={x:(v.l+v.r)/2,y:(v.t+v.b)/2,r:(v.r-v.l)/2};
  /* keep the words readable: characters stay faint behind them */
- const range=document.createRange(),words=$$('.hero .kicker,.hero h1,.hero .lead,.start,.alt-link').map(e=>{range.selectNodeContents(e);return box(range)});
+ const range=document.createRange(),words=$$('.hero .kicker,.hero h1,.hero .lead,.start,.acces a').map(e=>{range.selectNodeContents(e);return box(range)});
  const reach=Math.max(w*.62,h*.75);cells=[];
  for(let y=8,j=0;y<h;y+=16,j++)for(let x=6,i=0;x<w;x+=13,i++){
   const dx=x-rec.x,dy=y-rec.y,dist=Math.hypot(dx,dy)-rec.r;
