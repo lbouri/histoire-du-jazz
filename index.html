@@ -19,15 +19,17 @@
 @property --tint{syntax:'<color>';inherits:true;initial-value:#ff6b3d}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:56px}
-body{background:#0e0d0c;color:var(--ink);font:400 17px/1.65 In,system-ui,sans-serif;overflow-x:hidden;transition:--tint 1s;padding-bottom:96px}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60vmax 50vmax at 85% 10%,color-mix(in srgb,var(--tint) 24%,transparent),transparent 70%),radial-gradient(50vmax 50vmax at 0% 100%,color-mix(in srgb,var(--tint) 14%,transparent),transparent 70%)}
+body{background:#0e0d0c;color:var(--ink);font:400 17px/1.65 In,system-ui,sans-serif;overflow-x:hidden;padding-bottom:96px}
+.fond.vu{opacity:1;visibility:visible;transition:opacity .9s}
+/* two coloured backdrops, each on its own layer: the chapter colour changes by fading one over the other, without repainting the page */
+.fond{position:fixed;inset:0;z-index:-1;opacity:0;visibility:hidden;transition:opacity .9s,visibility 0s .9s;will-change:opacity;pointer-events:none;background:radial-gradient(60vmax 50vmax at 85% 10%,color-mix(in srgb,var(--tint) 24%,transparent),transparent 70%),radial-gradient(50vmax 50vmax at 0% 100%,color-mix(in srgb,var(--tint) 14%,transparent),transparent 70%)}
 h1,h2,h3,h4{font-family:Fr,Georgia,serif;line-height:1.1}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--tint);outline-offset:3px}
 #progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--tint);transform-origin:0 50%;transform:scaleX(0);z-index:20}
-.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding:40px 20px}
-#waves,#notes{position:absolute;inset:0;width:100%;height:100%}
+.hero{min-height:92vh;min-height:calc(100svh - 54px);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding:40px 20px}
+#notes{position:absolute;inset:0;width:100%;height:100%}
 /* the record sits in the free space at the top: out of the flow, so nothing moves */
 .vinyl{position:absolute;pointer-events:none;border-radius:50%;aspect-ratio:1;width:min(50vw,27vh);top:14px;right:-9vw;
  background:conic-gradient(from 20deg,transparent 4%,#ffffff26 11%,transparent 19% 52%,#ffffff1f 60%,transparent 68%),repeating-radial-gradient(circle,#211d1a 0 1.5px,#0b0a09 1.5px 4px);
@@ -37,8 +39,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(min-width:900px){.vinyl{width:min(33vw,56vh,460px);top:7vh;right:max(24px,calc(50vw - 590px))}}
 .hero>div{position:relative;max-width:1120px;width:100%;margin:auto}
 .kicker,.place{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:600}
-h1{font-size:clamp(7rem,31vw,22rem);font-weight:900;letter-spacing:-.05em;line-height:.88;
- background:linear-gradient(100deg,#f4ecdc 20%,#ffb23e 40%,#ff5d7a 55%,#7d8cff 70%,#f4ecdc 90%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 12s ease-in-out infinite alternate;padding:0 .04em .06em 0}
+h1{font-size:clamp(4.6rem,31vw,22rem);font-size:clamp(4.6rem,min(31vw,38svh),22rem);font-weight:900;letter-spacing:-.05em;line-height:.88;
+ background:linear-gradient(100deg,#f4ecdc 20%,#ffb23e 40%,#ff5d7a 55%,#7d8cff 70%,#f4ecdc 90%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 12s steps(180) infinite alternate;padding:0 .04em .06em 0}
 @keyframes shine{to{background-position:100% 0}}
 .lead{font:400 italic clamp(1.3rem,3vw,2rem)/1.4 Fr,Georgia,serif;max-width:30ch}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:30px}
@@ -52,7 +54,7 @@ h1{font-size:clamp(7rem,31vw,22rem);font-weight:900;letter-spacing:-.05em;line-h
 .start::before,.start::after{content:"";position:absolute;inset:0;border-radius:99px;border:2px solid #ff6b3d;pointer-events:none;animation:ring 2.8s ease-out infinite}
 .start::after{border-color:#ffb23e;animation-delay:1.4s}
 @keyframes ring{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(1.13,1.5);opacity:0}}
-.mini-disc{width:48px;height:48px;flex:none;border-radius:50%;background:radial-gradient(circle,#0e0d0c 0 5%,transparent 6% 38%,#14110f 39%),conic-gradient(#ff6b3d 0 25%,#e2467a 0 50%,#ffb23e 0);animation:spin 3s linear infinite}
+.mini-disc{will-change:transform;width:48px;height:48px;flex:none;border-radius:50%;background:radial-gradient(circle,#0e0d0c 0 5%,transparent 6% 38%,#14110f 39%),conic-gradient(#ff6b3d 0 25%,#e2467a 0 50%,#ffb23e 0);animation:spin 3s linear infinite}
 .go{font:600 1.35rem In,sans-serif;animation:hop 1.4s ease-in-out infinite}
 @keyframes hop{50%{transform:translateY(6px)}}
 .acces{flex-basis:100%;display:grid;grid-template-columns:repeat(3,minmax(0,170px));gap:10px;margin-top:4px}
@@ -62,12 +64,29 @@ h1{font-size:clamp(7rem,31vw,22rem);font-weight:900;letter-spacing:-.05em;line-h
 .acces svg{width:32px;height:32px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .acces .p{fill:var(--c)}
 .acces .nb-fav{font-style:normal}
+@media(max-height:740px){.hero{padding-block:18px}.lead{font-size:clamp(1.1rem,min(3vw,3.4svh),1.7rem);line-height:1.32}.cta{margin-top:18px;gap:12px 26px}.acces a{padding:10px 11px;gap:6px;font-size:.82rem}.acces svg{width:27px;height:27px}.mini-disc{width:42px;height:42px}}
+@media(max-height:500px){.hero{padding-block:10px}.start small{display:none}.start{padding-block:6px}.mini-disc{width:36px;height:36px}.acces a{flex-direction:row;align-items:center}.acces svg{flex:none;width:24px;height:24px}}
+.hero.off *,.hero.off *::before,.hero.off *::after{animation-play-state:paused!important}
+.sommaire{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:14;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .25s,transform .25s,visibility .25s}
+.descendu .sommaire{opacity:1;visibility:visible;transform:none}
+#ou{display:flex;align-items:center;gap:10px;height:50px;max-width:calc(100vw - 96px);padding:0 18px 0 15px;border-radius:99px;border:1px solid #f4ecdc33;background:#1d1a17;font-weight:600;font-size:.92rem}
+#ou svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--tint);stroke-width:2.4;stroke-linecap:round}
+#ou span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#plan{position:absolute;left:0;bottom:60px;width:min(430px,calc(100vw - 28px));max-height:min(620px,calc(100svh - 150px));overflow-y:auto;overscroll-behavior:contain;padding:12px;border-radius:22px;background:#171411;border:1px solid #f4ecdc2b;box-shadow:0 18px 50px #000c}
+#plan[hidden]{display:none}
+#plan p{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 8px}
+#plan p a{justify-content:center;background:#ffffff12;font-weight:600;padding:0 6px}
+#plan ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px 6px;grid-auto-flow:column;grid-template-rows:repeat(10,auto)}
+#plan a{display:flex;align-items:center;gap:9px;min-height:42px;padding:0 9px;border-radius:12px;text-decoration:none;font-size:.88rem;line-height:1.15}
+#plan ol a::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--c)}
+#plan b{font-weight:400}#plan small{margin-left:auto;color:var(--soft);font-size:.72rem}
+#plan a:hover,#plan a[aria-current]{background:color-mix(in srgb,var(--c,#f4ecdc) 24%,transparent)}
 .invite{padding:24px;border-radius:20px;background:linear-gradient(145deg,#ffffff14,#ffffff06);border:1px solid var(--line)}
 .invite h4{font-size:1.5rem;font-weight:600}
 .invite p{margin:8px 0 18px;font-size:.95rem}
 .btn{border-radius:99px;padding:13px 24px;font-weight:600;text-decoration:none;border:1px solid var(--ink);background:transparent}
 .btn.main{background:var(--ink);color:#0e0d0c}
-nav{position:sticky;top:0;z-index:9;background:#0e0d0ce6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:9;background:#0e0d0cf5;border-bottom:1px solid var(--line)}
 nav div{display:flex;gap:4px;overflow-x:auto;padding:10px 16px;scrollbar-width:none;max-width:1400px;margin:auto}
 nav a{white-space:nowrap;text-decoration:none;font-size:.83rem;padding:5px 12px;border-radius:99px;color:var(--soft);transition:.3s}
 nav a.on{background:var(--tint);color:#0e0d0c}
@@ -185,12 +204,12 @@ svg a text{paint-order:stroke;stroke:#0e0d0c;stroke-width:5px;stroke-linejoin:ro
 .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 </style>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="assets/favoris.css?v=4123dfe0">
+<link rel="stylesheet" href="assets/commun.css?v=bb06def5">
 </head>
 <body>
+<i class="fond vu" aria-hidden="true"></i><i class="fond" aria-hidden="true"></i>
 <div id="progress"></div>
 <div class="hero">
- <canvas id="waves" aria-hidden="true"></canvas>
  <canvas id="notes" aria-hidden="true"></canvas>
  <span class="vinyl" aria-hidden="true"><svg viewBox="0 0 200 200">
   <circle cx="100" cy="100" r="99" fill="#ffb23e"/><path d="M1 100a99 99 0 0 1 198 0z" fill="#ff6b3d"/><path d="M100 1a99 99 0 0 1 99 99h-99z" fill="#e2467a"/>
@@ -426,6 +445,8 @@ svg a text{paint-order:stroke;stroke:#0e0d0c;stroke-width:5px;stroke-linejoin:ro
  <ul class="lives"><li data-g="debuts" style="--c:#ff6b3d"><button type="button" aria-expanded="false"><span class="n">Scott Joplin</span><span class="track-l"><i style="left:4.7%;width:28.8%"></i></span></button><p hidden><b>1868–1917</b> · Piano. Il a mis l’Amérique à contretemps, une partition à la fois. <a href="musiciens/scott-joplin.html">Lire son histoire →</a></p></li><li data-g="debuts" style="--c:#ff6b3d"><button type="button" aria-expanded="false"><span class="n">Jelly Roll Morton</span><span class="track-l"><i style="left:17.6%;width:30.0%"></i></span></button><p hidden><b>1890–1941</b> · Piano. Il jurait avoir inventé le jazz. Il exagérait à peine. <a href="musiciens/jelly-roll-morton.html">Lire son histoire →</a></p></li><li data-g="debuts" style="--c:#ff6b3d"><button type="button" aria-expanded="false"><span class="n">Bessie Smith</span><span class="track-l"><i style="left:20.0%;width:25.3%"></i></span></button><p hidden><b>1894–1937</b> · Chant. Pas besoin de micro : elle remplissait le théâtre à elle seule. <a href="musiciens/bessie-smith.html">Lire son histoire →</a></p></li><li data-g="debuts" style="--c:#ff6b3d"><button type="button" aria-expanded="false"><span class="n">Sidney Bechet</span><span class="track-l"><i style="left:21.8%;width:36.5%"></i></span></button><p hidden><b>1897–1959</b> · Saxophone soprano. Un vibrato immense, et la France à ses pieds. <a href="musiciens/sidney-bechet.html">Lire son histoire →</a></p></li><li data-g="debuts" style="--c:#ff6b3d"><button type="button" aria-expanded="false"><span class="n">Louis Armstrong</span><span class="track-l"><i style="left:24.1%;width:41.2%"></i></span></button><p hidden><b>1901–1971</b> · Trompette, chant. Un sourire, un mouchoir, et le jazz entier change de visage. <a href="musiciens/louis-armstrong.html">Lire son histoire →</a></p></li><li data-g="swing" style="--c:#2fb39b"><button type="button" aria-expanded="false"><span class="n">Duke Ellington</span><span class="track-l"><i style="left:22.9%;width:44.1%"></i></span></button><p hidden><b>1899–1974</b> · Piano, orchestre. Son instrument, ce n’était pas le piano. C’était l’orchestre. <a href="musiciens/duke-ellington.html">Lire son histoire →</a></p></li><li data-g="swing" style="--c:#2fb39b"><button type="button" aria-expanded="false"><span class="n">Count Basie</span><span class="track-l"><i style="left:25.9%;width:47.1%"></i></span></button><p hidden><b>1904–1984</b> · Piano, orchestre. Trois notes bien placées, et tout l’orchestre décolle. <a href="musiciens/count-basie.html">Lire son histoire →</a></p></li><li data-g="swing" style="--c:#2fb39b"><button type="button" aria-expanded="false"><span class="n">Coleman Hawkins</span><span class="track-l"><i style="left:25.9%;width:38.2%"></i></span></button><p hidden><b>1904–1969</b> · Saxophone ténor. Avant lui, le saxophone faisait rire. Après lui, il faisait rêver. <a href="musiciens/coleman-hawkins.html">Lire son histoire →</a></p></li><li data-g="swing" style="--c:#2fb39b"><button type="button" aria-expanded="false"><span class="n">Stéphane Grappelli</span><span class="track-l"><i style="left:28.2%;width:52.4%"></i></span></button><p hidden><b>1908–1997</b> · Violon. Le violon le plus souriant du jazz. <a href="musiciens/stephane-grappelli.html">Lire son histoire →</a></p></li><li data-g="swing" style="--c:#2fb39b"><button type="button" aria-expanded="false"><span class="n">Benny Goodman</span><span class="track-l"><i style="left:28.8%;width:45.3%"></i></span></button><p hidden><b>1909–1986</b> · Clarinette. Il a fait entrer le swing à Carnegie Hall, en smoking. <a href="musiciens/benny-goodman.html">Lire son histoire →</a></p></li><li data-g="swing" style="--c:#2fb39b"><button type="button" aria-expanded="false"><span class="n">Lester Young</span><span class="track-l"><i style="left:28.8%;width:29.4%"></i></span></button><p hidden><b>1909–1959</b> · Saxophone ténor. Il a inventé le cool. Le mot, et la chose. <a href="musiciens/lester-young.html">Lire son histoire →</a></p></li><li data-g="swing" style="--c:#2fb39b"><button type="button" aria-expanded="false"><span class="n">Art Tatum</span><span class="track-l"><i style="left:28.8%;width:27.6%"></i></span></button><p hidden><b>1909–1956</b> · Piano. On cherchait le deuxième pianiste. Il n’y en avait qu’un. <a href="musiciens/art-tatum.html">Lire son histoire →</a></p></li><li data-g="swing" style="--c:#2fb39b"><button type="button" aria-expanded="false"><span class="n">Django Reinhardt</span><span class="track-l"><i style="left:29.4%;width:25.3%"></i></span></button><p hidden><b>1910–1953</b> · Guitare. Deux doigts blessés, et la guitare la plus rapide d’Europe. <a href="musiciens/django-reinhardt.html">Lire son histoire →</a></p></li><li data-g="swing" style="--c:#2fb39b"><button type="button" aria-expanded="false"><span class="n">Mary Lou Williams</span><span class="track-l"><i style="left:29.4%;width:41.8%"></i></span></button><p hidden><b>1910–1981</b> · Piano, arrangements. Elle a joué tous les styles, et formé ceux qui les ont inventés. <a href="musiciens/mary-lou-williams.html">Lire son histoire →</a></p></li><li data-g="swing" style="--c:#2fb39b"><button type="button" aria-expanded="false"><span class="n">Billie Holiday</span><span class="track-l"><i style="left:32.4%;width:25.9%"></i></span></button><p hidden><b>1915–1959</b> · Chant. Elle ne chantait pas les chansons. Elle les avait vécues. <a href="musiciens/billie-holiday.html">Lire son histoire →</a></p></li><li data-g="swing" style="--c:#2fb39b"><button type="button" aria-expanded="false"><span class="n">Ella Fitzgerald</span><span class="track-l"><i style="left:33.5%;width:46.5%"></i></span></button><p hidden><b>1917–1996</b> · Chant. La voix qui pouvait tout faire, avec le sourire. <a href="musiciens/ella-fitzgerald.html">Lire son histoire →</a></p></li><li data-g="moderne" style="--c:#4d86ff"><button type="button" aria-expanded="false"><span class="n">Dizzy Gillespie</span><span class="track-l"><i style="left:33.5%;width:44.7%"></i></span></button><p hidden><b>1917–1993</b> · Trompette. Des joues comme des ballons, une trompette vers le ciel. <a href="musiciens/dizzy-gillespie.html">Lire son histoire →</a></p></li><li data-g="moderne" style="--c:#4d86ff"><button type="button" aria-expanded="false"><span class="n">Thelonious Monk</span><span class="track-l"><i style="left:33.5%;width:38.2%"></i></span></button><p hidden><b>1917–1982</b> · Piano. La fausse note ? Il la cherchait exprès. <a href="musiciens/thelonious-monk.html">Lire son histoire →</a></p></li><li data-g="moderne" style="--c:#4d86ff"><button type="button" aria-expanded="false"><span class="n">Charlie Parker</span><span class="track-l"><i style="left:35.3%;width:20.6%"></i></span></button><p hidden><b>1920–1955</b> · Saxophone alto. Il a joué si vite qu’il a changé la musique de vitesse. <a href="musiciens/charlie-parker.html">Lire son histoire →</a></p></li><li data-g="moderne" style="--c:#4d86ff"><button type="button" aria-expanded="false"><span class="n">Dave Brubeck</span><span class="track-l"><i style="left:35.3%;width:54.1%"></i></span></button><p hidden><b>1920–2012</b> · Piano. Il a fait danser le monde sur cinq temps. <a href="musiciens/dave-brubeck.html">Lire son histoire →</a></p></li><li data-g="moderne" style="--c:#4d86ff"><button type="button" aria-expanded="false"><span class="n">Charles Mingus</span><span class="track-l"><i style="left:36.5%;width:33.5%"></i></span></button><p hidden><b>1922–1979</b> · Contrebasse. Une contrebasse, un sale caractère et un cœur énorme. <a href="musiciens/charles-mingus.html">Lire son histoire →</a></p></li><li data-g="moderne" style="--c:#4d86ff"><button type="button" aria-expanded="false"><span class="n">Wes Montgomery</span><span class="track-l"><i style="left:37.1%;width:26.5%"></i></span></button><p hidden><b>1923–1968</b> · Guitare. Il a rangé le médiator. Le pouce a suffi. <a href="musiciens/wes-montgomery.html">Lire son histoire →</a></p></li><li data-g="moderne" style="--c:#4d86ff"><button type="button" aria-expanded="false"><span class="n">Sarah Vaughan</span><span class="track-l"><i style="left:37.6%;width:38.8%"></i></span></button><p hidden><b>1924–1990</b> · Chant. Une voix d’opéra qui aurait choisi le club. <a href="musiciens/sarah-vaughan.html">Lire son histoire →</a></p></li><li data-g="moderne" style="--c:#4d86ff"><button type="button" aria-expanded="false"><span class="n">Oscar Peterson</span><span class="track-l"><i style="left:38.2%;width:48.2%"></i></span></button><p hidden><b>1925–2007</b> · Piano. Dix doigts, et l’impression qu’il en avait vingt. <a href="musiciens/oscar-peterson.html">Lire son histoire →</a></p></li><li data-g="moderne" style="--c:#4d86ff"><button type="button" aria-expanded="false"><span class="n">Miles Davis</span><span class="track-l"><i style="left:38.8%;width:38.2%"></i></span></button><p hidden><b>1926–1991</b> · Trompette. Il a changé le cours du jazz. Plusieurs fois. <a href="musiciens/miles-davis.html">Lire son histoire →</a></p></li><li data-g="moderne" style="--c:#4d86ff"><button type="button" aria-expanded="false"><span class="n">John Coltrane</span><span class="track-l"><i style="left:38.8%;width:24.1%"></i></span></button><p hidden><b>1926–1967</b> · Saxophone. Un homme, un saxophone, et la recherche de l’absolu. <a href="musiciens/john-coltrane.html">Lire son histoire →</a></p></li><li data-g="moderne" style="--c:#4d86ff"><button type="button" aria-expanded="false"><span class="n">Stan Getz</span><span class="track-l"><i style="left:39.4%;width:37.6%"></i></span></button><p hidden><b>1927–1991</b> · Saxophone ténor. Un son de velours, et la plage d’Ipanema apparaît. <a href="musiciens/stan-getz.html">Lire son histoire →</a></p></li><li data-g="moderne" style="--c:#4d86ff"><button type="button" aria-expanded="false"><span class="n">Antônio Carlos Jobim</span><span class="track-l"><i style="left:39.4%;width:39.4%"></i></span></button><p hidden><b>1927–1994</b> · Piano, guitare, composition. La plage, la pluie, une fille qui passe. Et le monde fredonne. <a href="musiciens/antonio-carlos-jobim.html">Lire son histoire →</a></p></li><li data-g="moderne" style="--c:#4d86ff"><button type="button" aria-expanded="false"><span class="n">Cannonball Adderley</span><span class="track-l"><i style="left:40.0%;width:27.6%"></i></span></button><p hidden><b>1928–1975</b> · Saxophone alto. Un appétit d’ogre, pour les plats comme pour les notes. <a href="musiciens/cannonball-adderley.html">Lire son histoire →</a></p></li><li data-g="moderne" style="--c:#4d86ff"><button type="button" aria-expanded="false"><span class="n">Chet Baker</span><span class="track-l"><i style="left:40.6%;width:34.7%"></i></span></button><p hidden><b>1929–1988</b> · Trompette, chant. Une voix si douce qu’on se penche pour l’entendre. <a href="musiciens/chet-baker.html">Lire son histoire →</a></p></li><li data-g="moderne" style="--c:#4d86ff"><button type="button" aria-expanded="false"><span class="n">Bill Evans</span><span class="track-l"><i style="left:40.6%;width:30.0%"></i></span></button><p hidden><b>1929–1980</b> · Piano. Le piano comme une confidence, tard le soir. <a href="musiciens/bill-evans.html">Lire son histoire →</a></p></li><li data-g="moderne" style="--c:#4d86ff"><button type="button" aria-expanded="false"><span class="n">Sonny Rollins</span><span class="track-l"><i style="left:41.2%;width:56.5%"></i></span></button><p hidden><b>1930–2026</b> · Saxophone ténor. Il est allé chercher son son sur un pont. <a href="musiciens/sonny-rollins.html">Lire son histoire →</a></p></li><li data-g="moderne" style="--c:#4d86ff"><button type="button" aria-expanded="false"><span class="n">Nina Simone</span><span class="track-l"><i style="left:42.9%;width:41.2%"></i></span></button><p hidden><b>1933–2003</b> · Piano, chant. Elle voulait jouer Bach. Elle a réveillé l’Amérique. <a href="musiciens/nina-simone.html">Lire son histoire →</a></p></li><li data-g="libre" style="--c:#b866e8"><button type="button" aria-expanded="false"><span class="n">Sun Ra</span><span class="track-l"><i style="left:31.8%;width:46.5%"></i></span></button><p hidden><b>1914–1993</b> · Claviers, orchestre. Il disait venir de Saturne. À l’écoute, on le croit. <a href="musiciens/sun-ra.html">Lire son histoire →</a></p></li><li data-g="libre" style="--c:#b866e8"><button type="button" aria-expanded="false"><span class="n">Ornette Coleman</span><span class="track-l"><i style="left:41.2%;width:50.0%"></i></span></button><p hidden><b>1930–2015</b> · Saxophone alto. Et si l’on jetait la grille d’accords par la fenêtre ? <a href="musiciens/ornette-coleman.html">Lire son histoire →</a></p></li><li data-g="libre" style="--c:#b866e8"><button type="button" aria-expanded="false"><span class="n">Wayne Shorter</span><span class="track-l"><i style="left:42.9%;width:52.9%"></i></span></button><p hidden><b>1933–2023</b> · Saxophone. Des mélodies comme des énigmes, et la réponse n’est pas donnée. <a href="musiciens/wayne-shorter.html">Lire son histoire →</a></p></li><li data-g="libre" style="--c:#b866e8"><button type="button" aria-expanded="false"><span class="n">Herbie Hancock</span><span class="track-l"><i style="left:47.1%;width:50.6%"></i></span></button><p hidden><b>né en 1940</b> · Piano, claviers. Du piano à queue au synthétiseur, sans jamais regarder derrière. <a href="musiciens/herbie-hancock.html">Lire son histoire →</a></p></li><li data-g="libre" style="--c:#b866e8"><button type="button" aria-expanded="false"><span class="n">Chick Corea</span><span class="track-l"><i style="left:47.6%;width:47.1%"></i></span></button><p hidden><b>1941–2021</b> · Piano, claviers. Un enfant dans un magasin de jouets, avec 88 touches. <a href="musiciens/chick-corea.html">Lire son histoire →</a></p></li><li data-g="libre" style="--c:#b866e8"><button type="button" aria-expanded="false"><span class="n">Keith Jarrett</span><span class="track-l"><i style="left:50.0%;width:47.6%"></i></span></button><p hidden><b>né en 1945</b> · Piano. Il s’assoit, il ferme les yeux, et rien n’est prévu. <a href="musiciens/keith-jarrett.html">Lire son histoire →</a></p></li><li data-g="libre" style="--c:#b866e8"><button type="button" aria-expanded="false"><span class="n">Pat Metheny</span><span class="track-l"><i style="left:55.3%;width:42.4%"></i></span></button><p hidden><b>né en 1954</b> · Guitare. Une route droite, un ciel immense, une guitare. <a href="musiciens/pat-metheny.html">Lire son histoire →</a></p></li><li data-g="libre" style="--c:#b866e8"><button type="button" aria-expanded="false"><span class="n">Michel Petrucciani</span><span class="track-l"><i style="left:60.0%;width:21.8%"></i></span></button><p hidden><b>1962–1999</b> · Piano. Un mètre de haut, et un piano qui paraissait minuscule. <a href="musiciens/michel-petrucciani.html">Lire son histoire →</a></p></li><li data-g="recent" style="--c:#f2a7b8"><button type="button" aria-expanded="false"><span class="n">Wynton Marsalis</span><span class="track-l"><i style="left:59.4%;width:38.2%"></i></span></button><p hidden><b>né en 1961</b> · Trompette. Le gardien du temple, et il a les clés. <a href="musiciens/wynton-marsalis.html">Lire son histoire →</a></p></li><li data-g="recent" style="--c:#f2a7b8"><button type="button" aria-expanded="false"><span class="n">Diana Krall</span><span class="track-l"><i style="left:61.2%;width:36.5%"></i></span></button><p hidden><b>née en 1964</b> · Piano, chant. Une voix de fumée, un piano qui ne dit pas un mot de trop. <a href="musiciens/diana-krall.html">Lire son histoire →</a></p></li><li data-g="recent" style="--c:#f2a7b8"><button type="button" aria-expanded="false"><span class="n">St Germain</span><span class="track-l"><i style="left:64.1%;width:33.5%"></i></span></button><p hidden><b>né en 1969</b> · Machines, production. Il a fait entrer la house au club de jazz. Ou l’inverse. <a href="musiciens/st-germain.html">Lire son histoire →</a></p></li><li data-g="recent" style="--c:#f2a7b8"><button type="button" aria-expanded="false"><span class="n">Lisa Ekdahl</span><span class="track-l"><i style="left:65.3%;width:32.4%"></i></span></button><p hidden><b>née en 1971</b> · Chant. Une voix de verre fin, posée sur un trio de jazz. <a href="musiciens/lisa-ekdahl.html">Lire son histoire →</a></p></li><li data-g="recent" style="--c:#f2a7b8"><button type="button" aria-expanded="false"><span class="n">Gregory Porter</span><span class="track-l"><i style="left:65.3%;width:32.4%"></i></span></button><p hidden><b>né en 1971</b> · Chant. Une cagoule, une casquette, et une voix qui prend dans ses bras. <a href="musiciens/gregory-porter.html">Lire son histoire →</a></p></li><li data-g="recent" style="--c:#f2a7b8"><button type="button" aria-expanded="false"><span class="n">Robert Glasper</span><span class="track-l"><i style="left:69.4%;width:28.2%"></i></span></button><p hidden><b>né en 1978</b> · Piano, claviers. Le chaînon manquant entre Herbie Hancock et le hip-hop. <a href="musiciens/robert-glasper.html">Lire son histoire →</a></p></li><li data-g="recent" style="--c:#f2a7b8"><button type="button" aria-expanded="false"><span class="n">Norah Jones</span><span class="track-l"><i style="left:70.0%;width:27.6%"></i></span></button><p hidden><b>née en 1979</b> · Piano, chant. Elle a murmuré, et le monde entier a baissé le son. <a href="musiciens/norah-jones.html">Lire son histoire →</a></p></li><li data-g="recent" style="--c:#f2a7b8"><button type="button" aria-expanded="false"><span class="n">Ibrahim Maalouf</span><span class="track-l"><i style="left:70.6%;width:27.1%"></i></span></button><p hidden><b>né en 1980</b> · Trompette. Une trompette à quatre pistons, entre Beyrouth et Paris. <a href="musiciens/ibrahim-maalouf.html">Lire son histoire →</a></p></li><li data-g="recent" style="--c:#f2a7b8"><button type="button" aria-expanded="false"><span class="n">Kamasi Washington</span><span class="track-l"><i style="left:71.2%;width:26.5%"></i></span></button><p hidden><b>né en 1981</b> · Saxophone ténor. Trois heures de musique, un chœur, des cordes. Pourquoi faire petit ? <a href="musiciens/kamasi-washington.html">Lire son histoire →</a></p></li><li data-g="recent" style="--c:#f2a7b8"><button type="button" aria-expanded="false"><span class="n">Esperanza Spalding</span><span class="track-l"><i style="left:72.9%;width:24.7%"></i></span></button><p hidden><b>née en 1984</b> · Contrebasse, chant. Chanter, jouer de la contrebasse, sourire : le tout en même temps. <a href="musiciens/esperanza-spalding.html">Lire son histoire →</a></p></li><li data-g="recent" style="--c:#f2a7b8"><button type="button" aria-expanded="false"><span class="n">Cécile McLorin Salvant</span><span class="track-l"><i style="left:75.9%;width:21.8%"></i></span></button><p hidden><b>née en 1989</b> · Chant. Une chanteuse, une conteuse, et parfois une sorcière. <a href="musiciens/cecile-mclorin-salvant.html">Lire son histoire →</a></p></li><li data-g="recent" style="--c:#f2a7b8"><button type="button" aria-expanded="false"><span class="n">Nubya Garcia</span><span class="track-l"><i style="left:77.1%;width:20.6%"></i></span></button><p hidden><b>née en 1991</b> · Saxophone ténor. Un son de ténor grand comme une rue en fête. <a href="musiciens/nubya-garcia.html">Lire son histoire →</a></p></li><li data-g="recent" style="--c:#f2a7b8"><button type="button" aria-expanded="false"><span class="n">Samara Joy</span><span class="track-l"><i style="left:81.8%;width:15.9%"></i></span></button><p hidden><b>née en 1999</b> · Chant. Née en 1999, et déjà l’air d’avoir chanté avec les légendes. <a href="musiciens/samara-joy.html">Lire son histoire →</a></p></li></ul></div>
 </section>
 </main>
+<div class="sommaire"><button type="button" id="ou" aria-expanded="false" aria-controls="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h7"/></svg><span>Sommaire</span></button>
+<div id="plan" role="navigation" aria-label="Sommaire" hidden><p><a href="#carte">La carte</a><a href="#musiciens">Les noms</a><a href="favoris.html">Favoris</a></p><ol><li><a href="#racines" style="--c:#d98a3a"><b>Racines</b><small>1880</small></a></li><li><a href="#ragtime" style="--c:#e8b12c"><b>Ragtime</b><small>1895</small></a></li><li><a href="#nouvelle-orleans" style="--c:#ff6b3d"><b>Nouvelle-Orléans</b><small>1900</small></a></li><li><a href="#annees-folles" style="--c:#e2467a"><b>Jazz Age</b><small>1920</small></a></li><li><a href="#swing" style="--c:#2fb39b"><b>Swing</b><small>1930</small></a></li><li><a href="#manouche" style="--c:#c58b55"><b>Manouche</b><small>1934</small></a></li><li><a href="#bebop" style="--c:#4d86ff"><b>Bebop</b><small>1940</small></a></li><li><a href="#cool" style="--c:#7cc4e8"><b>Cool</b><small>1949</small></a></li><li><a href="#hard-bop" style="--c:#ee6352"><b>Hard bop</b><small>1953</small></a></li><li><a href="#bossa" style="--c:#4fc46a"><b>Bossa nova</b><small>1958</small></a></li><li><a href="#modal" style="--c:#8c86ff"><b>Modal</b><small>1958</small></a></li><li><a href="#free" style="--c:#ff4d4d"><b>Free</b><small>1959</small></a></li><li><a href="#fusion" style="--c:#b866e8"><b>Fusion</b><small>1969</small></a></li><li><a href="#acoustique" style="--c:#d8b45a"><b>Retour acoustique</b><small>1980</small></a></li><li><a href="#hip-hop" style="--c:#ff7eb0"><b>Jazz & rap</b><small>1989</small></a></li><li><a href="#voix" style="--c:#f2a7b8"><b>Les voix</b><small>1993</small></a></li><li><a href="#europe" style="--c:#9fd3d9"><b>Europe & électro</b><small>1996</small></a></li><li><a href="#nouveau-groove" style="--c:#ffa14d"><b>Nouveau groove</b><small>2012</small></a></li><li><a href="#londres" style="--c:#ffd23e"><b>Londres</b><small>2015</small></a></li><li><a href="#aujourdhui" style="--c:#f4ecdc"><b>Aujourd’hui</b><small>2020</small></a></li></ol></div></div>
 <footer>
  <p><strong>Crédits et droits.</strong> Les enregistrements marqués « Domaine public (É.-U.) » datent de 1916 à 1925 et sont diffusés par Wikimedia Commons.</p>
  <p>Les morceaux plus récents restent protégés : ils sont écoutés via le lecteur officiel de Deezer, sans copie sur ce site. Vous y entendez des extraits de 30 secondes ; les titres entiers demandent un abonnement Deezer. Chaque lecteur se charge quand vous arrivez à son niveau, et Deezer peut alors déposer des cookies.</p>
@@ -442,7 +463,7 @@ svg a text{paint-order:stroke;stroke:#0e0d0c;stroke-width:5px;stroke-linejoin:ro
  <button type="button" class="mini" id="close" aria-label="Fermer le lecteur">✕</button>
  <div id="bar"></div>
 </div>
-<script src="assets/favoris.js?v=a75abf6f"></script>
+<script src="assets/commun.js?v=46d07719"></script>
 <script>
 const T={"maple": {"title": "Maple Leaf Rag", "who": "Scott Joplin, rouleau de piano · 1916", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e9/Maple_Leaf_Rag_-_played_by_Scott_Joplin_1916_sample.ogg/Maple_Leaf_Rag_-_played_by_Scott_Joplin_1916_sample.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/e/e9/Maple_Leaf_Rag_-_played_by_Scott_Joplin_1916_sample.ogg"], "page": "https://commons.wikimedia.org/wiki/File:Maple_Leaf_Rag_-_played_by_Scott_Joplin_1916_sample.ogg"}, "livery": {"title": "Livery Stable Blues", "who": "Original Dixieland Jass Band · 1917", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/1/19/Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_%281917%29_with_hiss_reduction.ogg/Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_%281917%29_with_hiss_reduction.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/1/19/Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_%281917%29_with_hiss_reduction.ogg"], "page": "https://commons.wikimedia.org/wiki/File:Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_%281917%29_with_hiss_reduction.ogg"}, "dipper": {"title": "Dippermouth Blues", "who": "King Oliver's Creole Jazz Band · 1923", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e6/Dippermouth_Blues_-_KING_OLIVER%27S_JAZZ_BAND.flac/Dippermouth_Blues_-_KING_OLIVER%27S_JAZZ_BAND.flac.mp3", "https://upload.wikimedia.org/wikipedia/commons/e/e6/Dippermouth_Blues_-_KING_OLIVER%27S_JAZZ_BAND.flac"], "page": "https://commons.wikimedia.org/wiki/File:Dippermouth_Blues_-_KING_OLIVER%27S_JAZZ_BAND.flac"}, "downhearted": {"title": "Downhearted Blues", "who": "Bessie Smith · 1923", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/2/27/Bessie_Smith_-_Downhearted_Blues_%281923%29.ogg/Bessie_Smith_-_Downhearted_Blues_%281923%29.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/2/27/Bessie_Smith_-_Downhearted_Blues_%281923%29.ogg"], "page": "https://commons.wikimedia.org/wiki/File:Bessie_Smith_-_Downhearted_Blues_%281923%29.ogg"}, "stlouis": {"title": "St. Louis Blues", "who": "Bessie Smith et Louis Armstrong · 1925", "src": ["https://upload.wikimedia.org/wikipedia/commons/b/b2/Bessie_Smith_and_Louis_Armstrong_-_The_St._Louis_Blues_%281925%29.mp3"], "page": "https://commons.wikimedia.org/wiki/File:Bessie_Smith_and_Louis_Armstrong_-_The_St._Louis_Blues_%281925%29.mp3"}, "rhapsody": {"title": "Rhapsody in Blue", "who": "George Gershwin, orchestre de Paul Whiteman · 1924", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d7/Gershwin_-_Rhapsody_in_Blue_%281924%29.ogg/Gershwin_-_Rhapsody_in_Blue_%281924%29.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/d/d7/Gershwin_-_Rhapsody_in_Blue_%281924%29.ogg"], "page": "https://commons.wikimedia.org/wiki/File:Gershwin_-_Rhapsody_in_Blue_%281924%29.ogg"}}, ORDER=['maple','livery','downhearted','dipper','rhapsody','stlouis'];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -470,7 +491,7 @@ function attempt(){
 }
 function play(k){
  key=k;const t=T[k];
- $('#t').textContent=t.title;say(t.who);dock.classList.add('open');$('#bar').style.transform='scaleX(0)';
+ $('#t').textContent=t.title;say(t.who);dock.classList.add('open');document.body.classList.add('lecture');$('#bar').style.transform='scaleX(0)';
  const live=matchMedia('(pointer:fine)').matches&&!!window.AudioContext;
  /* phones: plain playback, so the first try stays tied to the tap */
  tries=live?t.src.map(u=>({u,cors:true})):[];
@@ -507,15 +528,20 @@ const toggle=k=>{if(k===key&&au.src){au.paused?au.play():au.pause()}else play(k)
 $$('[data-play]').forEach(b=>b.addEventListener('click',()=>{tour=false;toggle(b.dataset.play)}));
 $('#pp').addEventListener('click',()=>toggle(key));
 $('#next').addEventListener('click',next);
-$('#close').addEventListener('click',()=>{tour=false;au.pause();dock.classList.remove('open')});
+$('#close').addEventListener('click',()=>{tour=false;au.pause();dock.classList.remove('open');document.body.classList.remove('lecture')});
 $('#tour').addEventListener('click',()=>{tour=true;au.volume=1;play(ORDER[0])});
 function showPlayer(btn){
  if(!btn.isConnected)return;
  const s=btn.closest('.spot'),f=document.createElement('iframe');
  f.src=s.dataset.src;
  f.title='Lecteur Deezer : '+s.dataset.title;f.allow='autoplay; encrypted-media; clipboard-write';
- btn.replaceWith(f);
+ btn.replaceWith(f);f.bouton=btn;loin.observe(f);
 }
+/* a player left far behind is taken away, unless it was used: twenty of them would weigh the page down */
+const loin=new IntersectionObserver(es=>es.forEach(({target:f,isIntersecting})=>{
+ if(isIntersecting||!f.isConnected||f.utilise)return;
+ loin.unobserve(f);f.replaceWith(f.bouton);near.observe(f.bouton);
+}),{rootMargin:'1600px 0px'});
 /* each player loads as it comes near the screen; the short wait skips those passed by a menu jump */
 const near=new IntersectionObserver(es=>es.forEach(({target:b,isIntersecting})=>{
  clearTimeout(b.wait);
@@ -523,7 +549,7 @@ const near=new IntersectionObserver(es=>es.forEach(({target:b,isIntersecting})=>
 }),{rootMargin:'250px 0px'});
 $$('.load').forEach(b=>{near.observe(b);b.addEventListener('click',()=>showPlayer(b))});
 /* using an outside player stops the site's own music */
-addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement?.tagName==='IFRAME'){tour=false;au.pause()}}));
+addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement?.tagName==='IFRAME'){document.activeElement.utilise=true;tour=false;au.pause()}}));
 /* some previews forbid outside players: say so and offer the direct link */
 document.addEventListener('securitypolicyviolation',e=>{
  if(!/frame|child|default/.test(e.effectiveDirective)||!e.blockedURI.includes('deezer'))return;
@@ -549,34 +575,36 @@ function draw(){
  };
  raf=requestAnimationFrame(step);
 }
-/* hero waves */
-const cv=$('#waves'),g=cv.getContext('2d');let W,H,mx=.5,my=.5,heroOn=true;
-const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);if(calm)waves(0)};
+/* hero: the waves and the characters share one canvas */
+const nc=$('#notes'),n2=nc.getContext('2d');let W,H,mx=.5,my=.5,heroOn=true;
 function waves(now){
- g.clearRect(0,0,W,H);
- const cols=['#ff6b3d','#ffb23e','#e2467a','#7d8cff','#2fb39b'];
+ n2.lineWidth=1.3;n2.globalAlpha=.34;
  for(let k=0;k<10;k++){
-  g.beginPath();g.strokeStyle=cols[k%5];g.globalAlpha=.34;g.lineWidth=1.3;
-  for(let x=0;x<=W+8;x+=8){
+  n2.beginPath();n2.strokeStyle=INKS[k%5];
+  for(let x=0;x<=W+10;x+=10){
    const near=Math.exp(-(((x/W)-mx)**2)*14);
    const y=H*(.52+k*.036)+Math.sin(x*.008+now*.0007+k*.55)*(22+near*70*(1.2-my))+Math.sin(x*.021-now*.0011+k)*9;
-   x?g.lineTo(x,y):g.moveTo(x,y);
+   x?n2.lineTo(x,y):n2.moveTo(x,y);
   }
-  g.stroke();
+  n2.stroke();
  }
- g.globalAlpha=1;
- if(!calm&&heroOn)requestAnimationFrame(waves);
 }
-addEventListener('resize',size);size();if(!calm)requestAnimationFrame(waves);
 $('.hero').addEventListener('pointermove',e=>{mx=e.clientX/W;my=e.clientY/innerHeight});
-new IntersectionObserver(([e])=>{const was=heroOn;heroOn=e.isIntersecting;if(heroOn&&!was&&!calm){requestAnimationFrame(waves);requestAnimationFrame(drawNotes)}}).observe($('.hero'));
+new IntersectionObserver(([e])=>{const was=heroOn;heroOn=e.isIntersecting;$('.hero').classList.toggle('off',!heroOn);if(heroOn&&!was&&!calm){requestAnimationFrame(drawNotes)}}).observe($('.hero'));
 /* characters radiating from the record: they light up as each wave passes, then fade away */
-const nc=$('#notes'),n2=nc.getContext('2d'),vinyl=$('.vinyl'),GLYPHS=['·','-','+','*','♩','♪','♫','♯'],INKS=['#ff6b3d','#ffb23e','#e2467a','#7d8cff','#2fb39b'];
-let cells=[],rec,lastNotes=0,burst=-9;
+const vinyl=$('.vinyl'),GLYPHS=['·','-','+','*','♩','♪','♫','♯'],INKS=['#ff6b3d','#ffb23e','#e2467a','#7d8cff','#2fb39b'];
+/* every character is painted once on a sheet, then copied: far cheaper than writing text each time */
+const COULEURS=[...INKS,'#f4ecdc'],planche=document.createElement('canvas');
+function peindrePlanche(d){
+ planche.width=18*d*GLYPHS.length;planche.height=18*d*COULEURS.length;const p=planche.getContext('2d');
+ p.scale(d,d);p.font='600 14px ui-monospace,Menlo,Consolas,monospace';p.textAlign='center';p.textBaseline='middle';
+ COULEURS.forEach((c,j)=>GLYPHS.forEach((t,i)=>{p.fillStyle=c;p.fillText(t,i*18+9,j*18+9)}));
+}
+let echelle=1,cells=[],rec,lastNotes=0,burst=-9;
 const hash=(x,y)=>{const v=Math.sin(x*127.1+y*311.7)*43758.5453;return v-Math.floor(v)};
 function layNotes(){
- const d=Math.min(2,devicePixelRatio||1),w=nc.clientWidth,h=nc.clientHeight,o=nc.getBoundingClientRect(),box=e=>{const r=e.getBoundingClientRect();return{l:r.left-o.left,t:r.top-o.top,r:r.right-o.left,b:r.bottom-o.top}};
- nc.width=w*d;nc.height=h*d;n2.setTransform(d,0,0,d,0,0);n2.font='600 14px ui-monospace,Menlo,Consolas,monospace';n2.textAlign='center';n2.textBaseline='middle';
+ const d=Math.min(1.5,devicePixelRatio||1),w=W=nc.clientWidth,h=H=nc.clientHeight,o=nc.getBoundingClientRect(),box=e=>{const r=e.getBoundingClientRect();return{l:r.left-o.left,t:r.top-o.top,r:r.right-o.left,b:r.bottom-o.top}};
+ nc.width=w*d;nc.height=h*d;n2.setTransform(d,0,0,d,0,0);echelle=d;peindrePlanche(d);
  /* on small screens the record takes exactly the room left above the first line */
  vinyl.style.width=w<900?Math.max(84,Math.min(w*.5,box($('.hero .kicker')).t-14))+'px':'';
  const v=box(vinyl);rec={x:(v.l+v.r)/2,y:(v.t+v.b)/2,r:(v.r-v.l)/2};
@@ -587,14 +615,14 @@ function layNotes(){
   const dx=x-rec.x,dy=y-rec.y,dist=Math.hypot(dx,dy)-rec.r;
   if(dist<3||dist>reach)continue;
   const over=words.some(q=>x>q.l-10&&x<q.r+10&&y>q.t-6&&y<q.b+6),seed=hash(i,j);
-  cells.push({x,y,dist,seed,a:Math.atan2(dy,dx),over,fade:(1-dist/reach)**1.4*(over?.16:1),ink:seed>.55?INKS[Math.floor(seed*997)%5]:'#f4ecdc'});
+  cells.push({x,y,dist,seed,a:Math.atan2(dy,dx),over,fade:(1-dist/reach)**1.4*(over?.16:1),ink:seed>.55?Math.floor(seed*997)%5:5});
  }
  if(calm)drawNotes(1500);
 }
 function drawNotes(now){
- if(!calm){if(!heroOn)return;requestAnimationFrame(drawNotes);if(now-lastNotes<48)return;lastNotes=now}
+ if(!calm){if(!heroOn)return;requestAnimationFrame(drawNotes);if(now-lastNotes<40)return;lastNotes=now}
  const t=now/1000,live=au.paused?0:analyser?data[3]/255:.5;
- n2.clearRect(0,0,nc.width,nc.height);
+ n2.clearRect(0,0,W,H);waves(now);
  for(const c of cells){
   const bend=Math.sin(c.a*3+t*.35)*1.1+Math.sin(c.a*7-t*.5)*.6;
   const crest=Math.max(0,Math.sin(c.dist*.034-t*1.9+bend));
@@ -602,8 +630,8 @@ function drawNotes(now){
   const front=Math.exp(-(((c.dist-(t-burst)*1300)/70)**2))*(c.over?.25:.9);
   const p=Math.max(front,crest**1.3*(.6+.4*Math.sin(c.seed*40+t*3))*c.fade*(1+live*.7));
   if(p<.03)continue;
-  n2.globalAlpha=Math.min(.95,p*(c.ink==='#f4ecdc'?.8:1.8));n2.fillStyle=c.ink;
-  n2.fillText(GLYPHS[Math.min(7,Math.floor(p*10+c.seed*1.5))],c.x,c.y);
+  n2.globalAlpha=Math.min(.95,p*(c.ink===5?.8:1.8));
+  n2.drawImage(planche,Math.min(7,Math.floor(p*10+c.seed*1.5))*18*echelle,c.ink*18*echelle,18*echelle,18*echelle,c.x-9,c.y-9,18,18);
  }
 }
 addEventListener('resize',layNotes);layNotes();document.fonts?.ready.then(layNotes);if(!calm)requestAnimationFrame(drawNotes);
@@ -615,7 +643,10 @@ function goTo(id){
  let mine=true;const stop=()=>{mine=false};
  ['wheel','touchmove','keydown'].forEach(t=>addEventListener(t,stop,{passive:true,once:true}));
  if(location.hash!=='#'+id)try{history.pushState(null,'','#'+id)}catch{}
- el.scrollIntoView({behavior:'smooth',block:'start'});
+ /* a very long way: skip most of it, then glide */
+ const d=el.getBoundingClientRect().top,max=2.5*innerHeight;
+ if(Math.abs(d)>max)scrollBy({top:d-Math.sign(d)*innerHeight,behavior:'instant'});
+ el.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
  /* until arrival: finish the trip if the glide was cut. After arrival: only follow late layout shifts, never the reader */
  const place=()=>el.getBoundingClientRect().top+scrollY,jump=()=>el.scrollIntoView({behavior:'instant',block:'start'});
  let last=-1,still=performance.now(),arrived=0,spot=place(),shifted=-1e4;
@@ -642,16 +673,36 @@ $('#start').addEventListener('click',e=>{
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 $$('.rv,.scroller,.lives').forEach(el=>seen.observe(el));
 /* current chapter: colour, menu, progress, parallax */
-const links=$$('nav a'),row=$('nav div'),secs=$$('main>section');let cur,tick;
+const links=$$('nav a'),row=$('nav div'),secs=$$('main>section'),ghosts=new Map($$('.ghost').map(g=>[g.parentElement,g]));let cur,tick,tops=[],fin=1;const fonds=$$('.fond');
+/* positions are read once, then only when the page changes height */
+const mesurer=()=>{tops=secs.map(x=>x.getBoundingClientRect().top+scrollY);fin=Math.max(1,document.documentElement.scrollHeight-innerHeight)};
 function onScroll(){
- tick=0;
- $('#progress').style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)})`;
- let s=null;for(const x of secs)if(x.getBoundingClientRect().top<innerHeight*.45)s=x;
- if(!calm)$$('.ghost').forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)el.style.transform=`translateY(${-r.top*.18}px)`});
+ tick=0;const y=scrollY,h=innerHeight;
+ $('#progress').style.transform=`scaleX(${Math.min(1,y/fin)})`;
+ let n=-1;while(n+1<tops.length&&tops[n+1]-y<h*.45)n++;
+ if(!calm)for(const i of [n,n+1]){const el=ghosts.get(secs[i]);if(el)el.style.transform=`translateY(${(y-tops[i])*.18}px)`}
+ const s=n<0?null:secs[n];
  if(s===cur)return;cur=s;
- document.body.style.setProperty('--tint',(s&&s.dataset.c)||'#ff6b3d');
+ const c=(s&&s.dataset.c)||'#ff6b3d';document.body.style.setProperty('--tint',c);
+ const [avant,apres]=fonds;avant.style.setProperty('--tint',getComputedStyle(avant).getPropertyValue('--tint'));apres.style.setProperty('--tint',c);apres.classList.add('vu');avant.classList.remove('vu');fonds.reverse();
  links.forEach(l=>{const on=s&&l.hash==='#'+s.id;l.classList.toggle('on',!!on);if(on)row.scrollTo({left:l.offsetLeft-row.clientWidth/2+l.clientWidth/2})});
+ const ici=s&&$$('#plan a').find(a=>a.hash==='#'+s.id);
+ $$('#plan a').forEach(a=>a===ici?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+ $('#ou span').textContent=ici?(ici.querySelector('b')||ici).textContent:'Sommaire';
 }
+new ResizeObserver(()=>{mesurer();onScroll()}).observe(document.body);mesurer();
+/* light table of contents */
+const ouvrir=v=>{$('#plan').hidden=!v;$('#ou').setAttribute('aria-expanded',v);if(v)$('#plan [aria-current]')?.scrollIntoView({block:'nearest'})};
+$('#ou').addEventListener('click',()=>ouvrir($('#plan').hidden));
+addEventListener('pointerdown',e=>{if(!e.target.closest('.sommaire'))ouvrir(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#plan').hidden){ouvrir(false);$('#ou').focus()}});
+/* every link inside the page uses the same checked trip */
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');
+ if(!a||a.id==='start'||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;
+ const id=a.getAttribute('href').slice(1);if(!document.getElementById(id))return;
+ e.preventDefault();ouvrir(false);goTo(id);
+});
 addEventListener('scroll',()=>{tick=tick||requestAnimationFrame(onScroll)},{passive:true});onScroll();
 /* style map */
 const svg=$('.scroller svg');

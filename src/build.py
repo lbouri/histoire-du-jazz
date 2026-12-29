@@ -222,7 +222,7 @@ def ecrire(chemin,texte):
     if chemin.endswith('.html'): texte=re.sub(r'(assets/)([\w-]+\.(?:css|js))"',lambda m:f'{m[1]}{m[2]}?v={VERSIONS[m[2]]}"',texte)
     (ROOT/chemin).parent.mkdir(parents=True,exist_ok=True)
     (ROOT/chemin).write_text(texte,encoding='utf-8')
-ecrire('index.html',remplir('template.html',{'<!--NAV-->':nav,'<!--MAP-->':"".join(m),'<!--ERAS-->':sections,'<!--MUR-->':mur,'<!--FILTRES-->':filtres,'<!--NB-->':len(MUSICIENS),'<!--LIVES-->':lives,'/*TRACKS*/':json.dumps(TRACKS,ensure_ascii=False)}))
+ecrire('index.html',remplir('template.html',{'<!--NAV-->':nav,'<!--MAP-->':"".join(m),'<!--ERAS-->':sections,'<!--MUR-->':mur,'<!--FILTRES-->':filtres,'<!--PLAN-->':''.join(f'<li><a href="#{e[0]}" style="--c:{e[4]}"><b>{e[1]}</b><small>{e[2]}</small></a></li>' for e in E),'<!--NB-->':len(MUSICIENS),'<!--LIVES-->':lives,'/*TRACKS*/':json.dumps(TRACKS,ensure_ascii=False)}))
 # largeur des lettres du titre (en em) : la taille s'adapte au mot le plus long, qui n'est jamais coupé
 LARGEURS={c:w for w,cs in {0.35: '.', 0.4: 'ijl', 0.45: '()t', 0.5: 'If', 0.55: 'rsz', 0.6: 'cevé', 0.65: 'JSabgoxyôö', 0.7: 'EFLdhknpu', 0.75: 'CTY', 0.8: 'ABGNPV', 0.85: 'DOQR', 0.9: 'Kw', 0.95: 'H', 1.0: 'M', 1.05: '&m', 1.15: 'W'}.items() for c in cs}
 def mot(nom): return round(max(sum(LARGEURS.get(c,.9) for c in m) for m in nom.split()),2)

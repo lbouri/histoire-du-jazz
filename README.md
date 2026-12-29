@@ -25,6 +25,7 @@ L'histoire du jazz racontée comme un récit, de 1880 à aujourd'hui, avec la mu
 - **62 portraits**, de Scott Joplin à Samara Joy : un album en 3D à faire tourner, une histoire courte, et « En savoir plus » pour les curieux
 - **La discographie en 3D** : les albums passent de gauche à droite, on touche, on écoute
 - **Des favoris** gardés dans le navigateur, sans compte ni cookie
+- **Un sommaire flottant** sur l'accueil et une flèche pour remonter sur toutes les pages
 - **28 morceaux** au fil du récit, dont 6 enregistrements de 1916 à 1925 en écoute directe
 - Pensé d'abord pour le téléphone, utilisable au clavier, et calme si vous avez réduit les animations
 

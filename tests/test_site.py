@@ -411,3 +411,54 @@ def test_les_favoris_ignorent_une_adresse_douteuse(site):
     assert site.locator("#liste li a").count() == 1
     assert site.get_attribute("#liste li a", "href") == "index.html"
     assert site.inner_text("#liste li a") == "<img src=x>"
+
+
+@pytest.mark.parametrize("width,height", [(320, 480), (360, 560), (375, 553), (390, 664), (412, 732), (768, 1024), (1024, 600), (1280, 650), (1920, 960)])
+def test_l_ecran_d_accueil_tient_en_entier(browser, width, height):
+    page = browser.new_page(viewport={"width": width, "height": height})
+    page.goto(INDEX.as_uri())
+    page.evaluate("document.fonts.ready")
+    boxes = page.evaluate("['.kicker', '.start', '.acces'].map(s => { const r = document.querySelector('.hero ' + s).getBoundingClientRect(); return [r.top, r.bottom]; })")
+    page.close()
+    assert boxes[0][0] >= 0 and boxes[-1][1] <= height - 8, boxes
+
+
+def test_la_fleche_ramene_en_haut(site):
+    assert not site.is_visible(".haut")
+    for cible in (INDEX, PAGES["miles-davis"], STYLES["bebop"]):
+        site.goto(cible.as_uri())
+        site.evaluate("scrollTo({top: document.documentElement.scrollHeight, behavior: 'instant'})")
+        site.wait_for_selector(".haut", state="visible")
+        site.wait_for_timeout(300)
+        site.click(".haut")
+        site.wait_for_function("scrollY === 0", timeout=6000)
+
+
+def test_le_sommaire(site):
+    assert not site.is_visible("#ou")
+    site.evaluate("goTo('swing')")
+    site.wait_for_function("document.querySelector('#ou span').textContent === 'Swing'", timeout=6000)
+    site.click("#ou")
+    assert site.locator("#plan li").count() == 20
+    site.click('#plan a[href="#londres"]')
+    site.wait_for_function("Math.abs(document.querySelector('#londres').getBoundingClientRect().top - 56) < 6", timeout=6000)
+    assert not site.is_visible("#plan")
+    site.click("#ou")
+    site.keyboard.press("Escape")
+    assert not site.is_visible("#plan")
+
+
+def test_les_lecteurs_lointains_sont_decharges(site):
+    vers = "document.querySelector('#europe .frame').scrollIntoView({block: 'center', behavior: 'instant'})"
+    loin = "scrollTo({top: 0, behavior: 'instant'})"
+    site.evaluate(vers)
+    site.wait_for_selector("#europe iframe")
+    site.evaluate(loin)
+    site.wait_for_function("!document.querySelector('#europe iframe')", timeout=6000)
+    site.evaluate(vers)
+    site.wait_for_selector("#europe iframe")
+    # un lecteur dont on s'est servi reste en place
+    site.evaluate("document.querySelector('#europe iframe').utilise = true")
+    site.evaluate(loin)
+    site.wait_for_timeout(700)
+    assert site.locator("#europe iframe").count() == 1
