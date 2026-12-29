@@ -21,8 +21,8 @@ SORTIE = pathlib.Path(__file__).with_name("discographies.json")
 
 def lire(chemin, **params):
     url = API + chemin + "?" + urllib.parse.urlencode(params | {"fmt": "json"})
-    for essai in range(5):
-        time.sleep(1.1 + 5 * essai)
+    for essai in range(10):
+        time.sleep(1.3 + 12 * essai)
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENT}), timeout=60) as r:
                 return json.load(r)
@@ -43,10 +43,13 @@ def tout(chemin, cle, **params):
 
 
 def deezer(rels, genre):
+    trouves = []
     for r in rels or []:
         m = re.search(rf"deezer\.com/(?:\w\w/)?{genre}/(\d+)", r.get("url", {}).get("resource", ""))
         if m:
-            return int(m[1])
+            trouves.append(int(m[1]))
+    # le plus petit numéro est en général la page principale
+    return min(trouves, default=None)
 
 
 def artiste(nom, annee):

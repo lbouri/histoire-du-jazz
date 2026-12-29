@@ -17,13 +17,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lot: [0, 1, 2, 3, 4, 5]
+        lot: [0, 1, 2]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: python -u src/discographies.py "$NOMS" ${{ matrix.lot }} 6
+      - run: python -u src/discographies.py "$NOMS" ${{ matrix.lot }} 3
         env:
           NOMS: ${{ inputs.noms }}
       - name: Résultat compressé, à recopier dans src/discographies.json
