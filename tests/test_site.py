@@ -14,10 +14,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 INDEX = ROOT / "index.html"
 HTML = INDEX.read_text(encoding="utf-8")
 sys.path.insert(0, str(ROOT / "src"))
+from courants import COURANTS  # noqa: E402
+from dates import EXPLICATIONS  # noqa: E402
 from details import DETAILS  # noqa: E402
 from musiciens import ALIAS, MUSICIENS, PAR_SLUG  # noqa: E402
 
 PAGES = {m["slug"]: ROOT / "musiciens" / f"{m['slug']}.html" for m in MUSICIENS}
+STYLES = {k: ROOT / "courants" / f"{k}.html" for k in COURANTS}
 BLOCKED = "default-src 'self' data: blob: 'unsafe-inline'; frame-src 'none'"
 
 
@@ -68,11 +71,12 @@ def site(request, browser):
 
 
 def test_pages_generees_a_jour():
-    files = [INDEX, *PAGES.values(), *(ROOT / "assets/pochettes").glob("*.svg")]
+    files = [INDEX, *PAGES.values(), *STYLES.values(), *(ROOT / "assets/pochettes").glob("*.svg")]
     before = {f: f.read_bytes() for f in files}
     subprocess.run([sys.executable, str(ROOT / "src" / "build.py")], check=True)
     assert [f.name for f in files if f.read_bytes() != before[f]] == [], "Lancez python src/build.py puis committez"
     assert {p.stem for p in (ROOT / "musiciens").iterdir()} == set(PAGES), "Page en trop ou manquante"
+    assert {p.stem for p in (ROOT / "courants").iterdir()} == set(STYLES)
 
 
 def test_contenu_complet():
@@ -210,10 +214,12 @@ def test_le_lecteur_met_le_site_en_pause(site):
 
 def test_filtre_des_musiciens(site):
     groups = [m["groupe"] for m in MUSICIENS]
-    for name in ("swing", "recent", "groupe"):
+    for name in ("bebop", "voix", "londres"):
         site.click(f'[data-f="{name}"]')
-        assert site.locator(".wall li:visible").count() == groups.count(name)
-    assert not site.is_visible("#croisements"), "La frise des vies ne concerne pas les groupes"
+        attendus = re.findall(rf'<li data-g="\w+" data-k="[^"]*\b{name}\b', HTML)
+        assert site.locator(".wall li:visible").count() == len(attendus) >= 1
+    site.click('[data-f="groupe"]')
+    assert site.locator(".wall li:visible").count() == groups.count("groupe")
     site.click('[data-f="all"]')
     assert site.locator(".wall li:visible").count() == len(MUSICIENS)
     assert site.locator(".lives li:visible").count() == len(MUSICIENS) - groups.count("groupe")
@@ -246,8 +252,66 @@ def test_page_musicien(slug):
     words = len(re.sub(r"<.*?>", " ", " ".join(m["histoire"] + [b for _, b in m["anecdotes"]])).split())
     assert set(DETAILS) == set(PAGES) and page.count("<details") == 1
     dates = [a for a, _ in DETAILS[slug][2]]
-    assert len(dates) == 4 and dates == sorted(dates)
+    assert len(dates) == len(EXPLICATIONS[slug]) == 4 and dates == sorted(dates)
     assert 60 <= words <= 170, f"{words} mots : la page doit rester courte"
+
+
+@pytest.mark.parametrize("nom", STYLES)
+def test_page_courant(nom):
+    page = STYLES[nom].read_text(encoding="utf-8")
+    assert "{{" not in page and "None" not in page
+    for link in re.findall(r'(?:href|src)="(?!https?:|#)([^"#]+)', page):
+        assert (STYLES[nom].parent / link).is_file(), link
+    dates = [d[0] for d in COURANTS[nom][2]]
+    assert len(dates) == 4 and dates == sorted(dates)
+    assert f'href="courants/{nom}.html"' in HTML
+
+
+def test_les_lecteurs_d_un_courant(site):
+    site.goto(STYLES["hard-bop"].as_uri())
+    assert site.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    site.locator(".frame").first.scroll_into_view_if_needed()
+    site.wait_for_selector('.frame iframe[src*="widget.deezer.com"]')
+    site.goto(STYLES["ragtime"].as_uri())
+    assert site.locator("audio source").count() >= 1
+
+
+def test_acces_direct_aux_grands_noms(site):
+    link = site.locator('.hero a[href="#musiciens"]')
+    assert link.bounding_box()["y"] < site.viewport_size["height"], "Le lien doit être visible sans défiler"
+    link.click()
+    site.wait_for_function("Math.abs(document.querySelector('#musiciens').getBoundingClientRect().top) < 120", timeout=6000)
+
+
+def test_la_discographie_defile(site):
+    site.goto(PAGES["miles-davis"].as_uri())
+    flux = site.locator("#flux")
+    flux.scroll_into_view_if_needed()
+    albums = site.evaluate("albums")
+    assert len(albums) > 20 and [a["a"] for a in albums] == sorted(a["a"] for a in albums)
+    start = site.evaluate("but")
+    assert albums[start].get("p"), "On commence par l'album phare"
+    box = flux.bounding_box()
+    x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] * .4
+    site.mouse.move(x + 60, y)
+    site.mouse.down()
+    site.mouse.move(x - 90, y, steps=6)
+    site.mouse.up()
+    site.wait_for_function("but > %d && Math.abs(pos - but) < .01" % start)
+    assert site.inner_text("#d-titre") == albums[site.evaluate("but")]["t"]
+    assert site.locator(".pochette").count() <= 13, "Seules les pochettes proches sont dessinées"
+    site.click("#d-prec")
+    site.wait_for_function("Math.abs(pos - but) < .01")
+
+
+def test_ecouter_un_album_de_la_discographie(site):
+    site.goto(PAGES["miles-davis"].as_uri())
+    i = site.evaluate("albums.findIndex(a => a.d && !a.p)")
+    site.evaluate(f"aller({i})")
+    site.wait_for_function(f"pos === {i}")
+    site.click("#d-ecouter")
+    site.wait_for_function(f"document.querySelector('#lecteur iframe')?.src.endsWith('/album/' + albums[{i}].d)")
+    assert site.evaluate(f"document.querySelector('#e-titre').textContent.startsWith(albums[{i}].t)")
 
 
 def test_liens_vers_les_musiciens():
@@ -305,3 +369,26 @@ def test_les_noms_longs_ne_debordent_pas(browser, width):
         page.evaluate("document.fonts.ready")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth && document.querySelector('h1').scrollWidth <= document.querySelector('h1').clientWidth"), slug
     page.close()
+
+
+def test_les_favoris(site):
+    site.goto(PAGES["miles-davis"].as_uri())
+    site.click(".who .coeur")
+    site.click("#d-coeur")
+    assert site.locator('.coeur[aria-pressed="true"]').count() == 2
+    site.goto((ROOT / "favoris.html").as_uri())
+    assert site.locator("#liste li").count() == 2
+    assert site.locator('#liste a[href="https://www.deezer.com/album/262078"]').count() == 1
+    assert site.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    site.locator("#liste .coeur").first.click()
+    site.locator("#liste .coeur").first.click()
+    assert site.is_visible("#rien")
+
+
+def test_les_favoris_ignorent_une_adresse_douteuse(site):
+    site.goto((ROOT / "favoris.html").as_uri())
+    site.evaluate("""localStorage.setItem('jazz-favoris', JSON.stringify([{k: 'album', id: 'x', t: '<img src=x>', u: 'javascript:alert(1)', d: 'https://exemple.test/'}]))""")
+    site.reload()
+    assert site.locator("#liste li a").count() == 1
+    assert site.get_attribute("#liste li a", "href") == "index.html"
+    assert site.inner_text("#liste li a") == "<img src=x>"

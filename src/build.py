@@ -2,14 +2,22 @@
 
 Usage : python src/build.py
 """
-import html, json, pathlib
+import html, json, pathlib, re, unicodedata
+from urllib.parse import quote
 
+from courants import COURANTS
+from dates import EXPLICATIONS
 from details import DETAILS
 from musiciens import ALIAS, MUSICIENS, PAR_SLUG
 from pochettes import pochette
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
+DISCO = json.loads((HERE / 'discographies.json').read_text(encoding='utf-8'))
+ORDRE = ['debuts', 'swing', 'moderne', 'libre', 'recent', 'groupe']
+annees = lambda mu: [int(v) for v in re.findall(r'\d{4}', mu['dates'])]
+MUSICIENS.sort(key=lambda mu: (ORDRE.index(mu['groupe']), annees(mu)[0]))
+cherche = lambda nom, titre: 'https://www.deezer.com/search/' + quote(f'{nom} {titre}')
 U='https://upload.wikimedia.org/wikipedia/commons/'
 C='https://commons.wikimedia.org/wiki/File:'
 def t(path,name,ext='ogg'):
@@ -18,18 +26,23 @@ def t(path,name,ext='ogg'):
     else: src=[(U+'transcoded/'+path+'/'+name+'/'+name+'.mp3','audio/mpeg'),(U+path+'/'+name,'audio/'+ext)]
     return src, C+name
 
+def coeur(k,id_,t,s,u,d,img=''):
+    """Bouton favori : type, identifiant, titre, sous-titre, page du site, lien d'écoute, pochette."""
+    f=dict(k=k,id=f'{k}:{id_}',t=html.unescape(t),s=html.unescape(s),u=u,d=d,img=img)
+    return f'<button type="button" class="coeur" aria-pressed="false" data-fav="{html.escape(json.dumps(f,ensure_ascii=False))}"></button>'
 def free(key,title,who,year,listen,spec):
     src,page=spec
     TRACKS[key]=dict(title=title,who=f'{who} · {year}',src=[u for u,m in src],page=page)
     return f"""<article class="track" data-k="{key}"><button class="play" type="button" data-play="{key}" aria-label="Écouter {html.escape(title)}"><span></span></button>
 <div><h4>{title}</h4><p class="who">{who} · {year}</p></div><p class="tip">{listen}</p>
-<p class="src"><span class="tag">Domaine public (É.-U.)</span><a href="{page}" target="_blank" rel="noopener">Wikimedia Commons</a></p></article>"""
+<p class="src"><span class="tag">Domaine public (É.-U.)</span><a href="{page}" target="_blank" rel="noopener">Wikimedia Commons</a>{coeur("titre",key,title,f"{who}, {year}","index.html",page)}</p></article>"""
 def deez(title,who,year,listen,tid):
     link=f'https://www.deezer.com/track/{tid}'
     return f"""<article class="track spot" data-src="https://widget.deezer.com/widget/dark/track/{tid}" data-link="{link}" data-title="{html.escape(title)}"><div class="wide"><h4>{title}</h4><p class="who">{who} · {year}</p></div><p class="tip">{listen}</p>
 <div class="frame"><button type="button" class="load">▶ Afficher le lecteur Deezer</button></div>
-<p class="src"><span class="tag alt">Lecteur officiel</span><a href="{link}" target="_blank" rel="noopener">écouter en entier sur Deezer</a></p></article>"""
+<p class="src"><span class="tag alt">Lecteur officiel</span><a href="{link}" target="_blank" rel="noopener">écouter en entier sur Deezer</a>{coeur("titre",tid,title,f"{who}, {year}","index.html",link)}</p></article>"""
 TRACKS={}
+COURS=''
 # identifiant, nom court, début, fin, couleur, lieu, titre, scène, récit, à l'oreille,
 # (tempo, complexité, envie de danser), musiciens, morceaux
 E=[
@@ -58,7 +71,7 @@ E=[
 ('swing','Swing',1930,1945,'#2fb39b','Harlem · Savoy Ballroom','L’Amérique danse',
  "La piste du Savoy tremble. Sur l’estrade, quinze musiciens jouent comme un seul.",
  ["En pleine crise économique, les big bands offrent de l’élan. Les sections de cuivres et d’anches se relancent ; entre deux vagues surgit un soliste.","En 1938, Benny Goodman joue à Carnegie Hall : la musique de danse gagne ses lettres de noblesse."],
- ['La contrebasse marque les quatre temps','Des riffs : de courtes phrases répétées'],(4,3,5),['Duke Ellington','Count Basie','Benny Goodman','Billie Holiday','Ella Fitzgerald','Glenn Miller'],
+ ['La contrebasse marque les quatre temps','Des riffs : de courtes phrases répétées'],(4,3,5),['Duke Ellington','Count Basie','Benny Goodman','Billie Holiday','Ella Fitzgerald','Coleman Hawkins','Lester Young','Art Tatum','Glenn Miller'],
  [deez('Take the “A” Train','Duke Ellington',1941,'L’indicatif de l’orchestre, composé par Billy Strayhorn.',560721)]),
 ('manouche','Manouche',1934,1953,'#c58b55','Paris','Trois doigts et des cordes',
  "Un guitariste à la main gauche brûlée invente une autre façon de swinguer.",
@@ -68,7 +81,7 @@ E=[
 ('bebop','Bebop',1940,1955,'#4d86ff','Harlem · Minton’s Playhouse','La révolution de nuit',
  "Après les concerts, de jeunes musiciens se retrouvent et jouent si vite que les curieux renoncent.",
  ["Au Minton’s, on complique les accords et on accélère. Une grève des enregistrements (1942-1944) fait que cette mue se joue en grande partie loin des micros.","Quand le bebop arrive sur disque, le choc est total. Le jazz n’est plus d’abord une musique de danse : il demande qu’on l’écoute."],
- ['Tempo très rapide','Des phrases longues et imprévisibles','La batterie ponctue par surprise'],(5,5,2),['Charlie Parker','Dizzy Gillespie','Thelonious Monk','Bud Powell','Max Roach','Mary Lou Williams'],
+ ['Tempo très rapide','Des phrases longues et imprévisibles','La batterie ponctue par surprise'],(5,5,2),['Charlie Parker','Dizzy Gillespie','Thelonious Monk','Bud Powell','Max Roach','Mary Lou Williams','Sarah Vaughan'],
  [deez('Ko-Ko','Charlie Parker',1945,'Le manifeste du bebop.',1928598767)]),
 ('cool','Cool',1949,1960,'#7cc4e8','New York · côte Ouest','Baisser la voix',
  "Et si l’on jouait moins fort, moins vite, avec plus d’air entre les notes ?",
@@ -78,7 +91,7 @@ E=[
 ('hard-bop','Hard bop',1953,1965,'#ee6352','New York · label Blue Note','Retour à l’église et au blues',
  "Le piano appelle, les cuivres répondent « amen ».",
  ["Une nouvelle génération garde la virtuosité du bop mais veut un son plus chaud, plus physique : blues et gospel reviennent au premier plan.","Les Jazz Messengers d’Art Blakey deviennent une école où passent des générations de jeunes talents."],
- ['Un rythme appuyé','Des thèmes que l’on peut chanter'],(3,4,4),['Art Blakey','Horace Silver','Clifford Brown','Sonny Rollins','Charles Mingus'],
+ ['Un rythme appuyé','Des thèmes que l’on peut chanter'],(3,4,4),['Art Blakey','Horace Silver','Clifford Brown','Sonny Rollins','Charles Mingus','Cannonball Adderley','Wes Montgomery','Oscar Peterson'],
  [deez('Moanin’','Art Blakey & The Jazz Messengers',1958,'Appel du piano, réponse de l’orchestre.',3105360)]),
 ('bossa','Bossa nova',1958,1968,'#4fc46a','La Havane · Rio · New York','Le jazz prend le soleil',
  "Une voix presque murmurée, une guitare, et le monde découvre Ipanema.",
@@ -88,7 +101,7 @@ E=[
 ('modal','Modal',1958,1967,'#8c86ff','New York · studio Columbia','Moins d’accords, plus d’espace',
  "Au printemps 1959, Miles Davis arrive en studio avec de simples esquisses.",
  ["Plutôt que de courir après les accords, les musiciens improvisent longuement sur quelques modes. Le temps semble s’étirer.","<em>Kind of Blue</em> devient l’un des albums de jazz les plus vendus. John Coltrane poussera ensuite cette liberté très loin."],
- ['L’introduction piano et contrebasse','Chaque soliste prend son temps'],(2,3,1),['Miles Davis','John Coltrane','Bill Evans'],
+ ['L’introduction piano et contrebasse','Chaque soliste prend son temps'],(2,3,1),['Miles Davis','John Coltrane','Bill Evans','Wayne Shorter'],
  [deez('So What','Miles Davis',1959,'Deux modes seulement.',2711778)]),
 ('free','Free',1959,1975,'#ff4d4d','New York · Five Spot','Sans filet',
  "Novembre 1959 : un saxophone en plastique divise le public d’un club new-yorkais.",
@@ -98,7 +111,7 @@ E=[
 ('fusion','Fusion',1969,1985,'#b866e8','Studios électriques','Le jazz se branche',
  "Claviers électriques, basse qui gronde, bandes magnétiques découpées au montage.",
  ["Avec <em>Bitches Brew</em> (enregistré en 1969), Miles Davis assume le choc du rock et du funk.","Ses anciens partenaires fondent les groupes phares du genre. Herbie Hancock fait danser une nouvelle génération."],
- ['La ligne de basse obsédante','Les couleurs du synthétiseur'],(3,4,4),['Herbie Hancock','Weather Report','Chick Corea','Mahavishnu Orchestra'],
+ ['La ligne de basse obsédante','Les couleurs du synthétiseur'],(3,4,4),['Herbie Hancock','Weather Report','Chick Corea','Mahavishnu Orchestra','Pat Metheny','Wayne Shorter'],
  [deez('Chameleon','Herbie Hancock',1973,'Un classique du jazz-funk.',1015296)]),
 ('acoustique','Retour acoustique',1980,1995,'#d8b45a','New York · Orange · Paris','Débranchez tout',
  "1980 : un trompettiste de 18 ans rejoint les Jazz Messengers. Il porte un costume, et il joue comme un maître.",
@@ -142,6 +155,12 @@ E=[
  [],(3,4,3),['Samara Joy','Tigran Hamasyan','Nduduzo Makhathini','Immanuel Wilkins','DOMi & JD BECK'],
  [deez('Guess Who I Saw Today','Samara Joy',2022,'Une histoire en trois minutes. Écoutez bien la dernière phrase.',1910065527)]),
 ]
+MU_COURANTS={mu['slug']:[mu['chapitre']] for mu in MUSICIENS}
+for e in E:
+    for nom in e[11]:
+        if ALIAS.get(nom) and e[0] not in MU_COURANTS[ALIAS[nom]]: MU_COURANTS[ALIAS[nom]].append(e[0])
+NUM={e[0]:i for i,e in enumerate(E)}
+for v in MU_COURANTS.values(): v.sort(key=NUM.get)
 def lien(nom):
     slug=ALIAS.get(nom)
     return f'<li><a href="musiciens/{slug}.html">{nom}</a></li>' if slug else f'<li>{nom}</li>'
@@ -158,7 +177,8 @@ for n,(sid,short,a,b,col,place,title,scene,story,ears,(te,cx,da),names,players) 
 <div class="in"><header class="rv"><p class="place">Chapitre {n} · {place}</p><h2>{title}</h2><p class="scene">{scene}</p></header>
 <div class="story rv">{"".join(f"<p>{p}</p>" for p in story)}{el}
 <div class="gauges">{gauge('Tempo',te)}{gauge('Complexité',cx)}{gauge('Envie de danser',da)}<small>Repères indicatifs, propres à ce site</small></div>
-<ul class="chips">{"".join(map(lien,names))}</ul></div>
+<ul class="chips">{"".join(map(lien,names))}</ul>
+<a class="plus-loin" href="courants/{sid}.html">Tout sur ce courant →</a></div>
 <div class="side rv">{ps}</div></div></section>\n"""
 # carte des courants
 LINKS=[('racines','ragtime'),('racines','nouvelle-orleans'),('ragtime','nouvelle-orleans'),('nouvelle-orleans','annees-folles'),('annees-folles','swing'),('swing','manouche'),('swing','bebop'),('bebop','cool'),('bebop','hard-bop'),('bebop','bossa'),('cool','modal'),('hard-bop','modal'),('modal','free'),('modal','fusion'),('hard-bop','acoustique'),('fusion','hip-hop'),('acoustique','europe'),('fusion','nouveau-groove'),('hip-hop','nouveau-groove'),('nouveau-groove','londres'),('voix','aujourdhui'),('europe','aujourdhui'),('londres','aujourdhui')]
@@ -186,9 +206,11 @@ for mu in MUSICIENS:
     yrs=[int(v) for v in ''.join(c if c.isdigit() else ' ' for c in mu['dates']).split()]
     b0,b1=yrs[0],(yrs[1] if len(yrs)>1 else 2026)
     lives+=f"""<li data-g="{mu['groupe']}" style="--c:{COL[mu['groupe']]}"><button type="button" aria-expanded="false"><span class="n">{mu['nom']}</span><span class="track-l"><i style="left:{P(b0):.1f}%;width:{P(b1)-P(b0):.1f}%"></i></span></button><p hidden><b>{mu['dates']}</b> · {mu['role']}. {mu['accroche']} <a href="musiciens/{mu['slug']}.html">Lire son histoire →</a></p></li>"""
-def carte(mu,base):
-    return f"""<li data-g="{mu['groupe']}"><a href="{base}{mu['slug']}.html" style="--c:{mu['couleur']}"><img src="{'../' if not base else ''}assets/pochettes/{mu['slug']}.svg" alt="" width="400" height="400" loading="lazy"><b>{mu['nom']}</b><span>{mu['role']}</span></a></li>"""
+def carte(mu,vers,racine=''):
+    return f"""<li data-g="{mu['groupe']}" data-k="{' '.join(MU_COURANTS[mu['slug']])}"><a href="{vers}{mu['slug']}.html" style="--c:{mu['couleur']}"><img src="{racine}assets/pochettes/{mu['slug']}.svg" alt="" width="400" height="400" loading="lazy"><b>{mu['nom']}</b><span>{mu['role']}</span></a></li>"""
 mur="".join(carte(mu,'musiciens/') for mu in MUSICIENS)
+presents={k for v in MU_COURANTS.values() for k in v}
+filtres="".join(f'<button type="button" data-f="{e[0]}" aria-pressed="false" style="--c:{e[4]}">{e[1]}</button>' for e in E if e[0] in presents)
 nav="".join(f'<a href="#{e[0]}">{e[1]}</a>' for e in E)+'<a href="#musiciens">Musiciens</a>'
 def remplir(modele,valeurs):
     out=(HERE/modele).read_text(encoding='utf-8')
@@ -197,13 +219,36 @@ def remplir(modele,valeurs):
 def ecrire(chemin,texte):
     (ROOT/chemin).parent.mkdir(parents=True,exist_ok=True)
     (ROOT/chemin).write_text(texte,encoding='utf-8')
-ecrire('index.html',remplir('template.html',{'<!--NAV-->':nav,'<!--MAP-->':"".join(m),'<!--ERAS-->':sections,'<!--MUR-->':mur,'<!--LIVES-->':lives,'/*TRACKS*/':json.dumps(TRACKS,ensure_ascii=False)}))
+ecrire('index.html',remplir('template.html',{'<!--NAV-->':nav,'<!--MAP-->':"".join(m),'<!--ERAS-->':sections,'<!--MUR-->':mur,'<!--FILTRES-->':filtres,'<!--NB-->':len(MUSICIENS),'<!--LIVES-->':lives,'/*TRACKS*/':json.dumps(TRACKS,ensure_ascii=False)}))
 # une page par musicien ou groupe
 CHAP={e[0]:(i,e[1],e[6]) for i,e in enumerate(E,1)}
+def cle(t):
+    t=unicodedata.normalize('NFKD',re.sub(r'\(.*?\)','',t)).encode('ascii','ignore').decode().lower()
+    return re.sub(r'^the','',re.sub(r'[^a-z0-9]','',t))
+RECUEIL=re.compile(r'essential|best of|the best|greatest|\bhits\b|collection|remaster|complete|classics|anthology|vol(\.|ume) ?\d\d|\blive\b',re.I)
+def discographie(mu):
+    """Albums du plus ancien au plus récent, avec l'album phare marqué (p)."""
+    titre,annee,did,_=mu['album']
+    vus,liste={},[]
+    source=[a for a in DISCO.get(mu['nom'],{}).get('albums',[]) if not RECUEIL.search(a['t'])]
+    # après la mort d'un musicien, ce sont surtout des compilations
+    if len(annees(mu))>1:
+        anthumes=[a for a in source if a['a']<=annees(mu)[1]+5]
+        if len(anthumes)>=4: source=anthumes
+    for a in source:
+        if cle(a['t']) in vus: continue
+        vus[cle(a['t'])]=1; liste.append(dict(a))
+    phare=next((a for a in liste if (did and a.get('d')==did) or cle(a['t'])==cle(titre)),None)
+    if phare is None:
+        phare={'t':titre,'a':annee}; liste.append(phare)
+    phare.update(t=titre,a=annee,p=1)
+    if did: phare['d']=did
+    return sorted(liste,key=lambda a:a['a'])
 for i,mu in enumerate(MUSICIENS):
     prev,suiv=MUSICIENS[i-1],MUSICIENS[(i+1)%len(MUSICIENS)]
     titre,annee,did,pourquoi=mu['album']; num,court,_=CHAP[mu['chapitre']]
     artiste,suite,reperes,encore=DETAILS[mu['slug']]
+    disco=discographie(mu)
     ecrire(f"assets/pochettes/{mu['slug']}.svg",pochette(mu))
     ecrire(f"musiciens/{mu['slug']}.html",remplir('musicien.html',{
      '{{nom}}':mu['nom'],'{{slug}}':mu['slug'],'{{couleur}}':mu['couleur'],'{{dates}}':mu['dates'],'{{role}}':mu['role'],'{{accroche}}':mu['accroche'],
@@ -211,10 +256,43 @@ for i,mu in enumerate(MUSICIENS):
      '{{carte}}':"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k,v in mu['carte']),
      '{{histoire}}':"".join(f"<p>{p}</p>" for p in mu['histoire']),
      '{{anecdotes}}':"".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a,b in mu['anecdotes']),
-     '{{album}}':titre,'{{album_attr}}':html.escape(titre),'{{annee}}':annee,'{{deezer}}':did,'{{pourquoi}}':pourquoi,
-     '{{artiste}}':artiste,'{{suite}}':suite,'{{ses}}':'Leurs' if mu['groupe']=='groupe' else 'Ses',
-     '{{reperes}}':"".join(f"<li><b>{a}</b><span>{b}</span></li>" for a,b in reperes),
+     '{{album}}':titre,'{{album_attr}}':html.escape(titre),'{{annee}}':annee,'{{lien_album}}':f'https://www.deezer.com/album/{did}' if did else html.escape(cherche(mu['nom'],titre)),'{{pourquoi}}':pourquoi,
+     '{{lien_artiste}}':f'<a class="btn vide" href="https://www.deezer.com/artist/{artiste}" target="_blank" rel="noopener">Sa page sur Deezer</a>' if artiste else '',
+     '{{onglets}}':'<div class="onglets" role="group" aria-label="Choix du lecteur">'+(f'<button type="button" id="o-album" aria-pressed="true" data-src="https://widget.deezer.com/widget/dark/album/{did}" data-link="https://www.deezer.com/album/{did}">L’album phare</button>' if did else '')+(f'<button type="button" aria-pressed="false" data-src="https://widget.deezer.com/widget/dark/artist/{artiste}/top_tracks" data-link="https://www.deezer.com/artist/{artiste}">{"Leurs" if mu["groupe"]=="groupe" else "Ses"} titres les plus connus</button>' if artiste else '')+'</div>',
+     '{{nb}}':len(disco),'{{disco}}':json.dumps(disco,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c'),
+     '{{coeur}}':coeur('artiste',mu['slug'],mu['nom'],f"{mu['role']}, {mu['dates']}",f"musiciens/{mu['slug']}.html",f'https://www.deezer.com/artist/{artiste}' if artiste else cherche(mu['nom'],''),mu['slug']),
+     '{{courants}}':"".join(f'<a href="../courants/{k}.html" style="--k:{E[NUM[k]][4]}">{E[NUM[k]][1]}</a>' for k in MU_COURANTS[mu['slug']]),'{{suite}}':suite,
+     '{{reperes}}':"".join(f"<li><b>{a}</b><div><h3>{b}</h3><p>{x}</p></div></li>" for (a,b),x in zip(reperes,EXPLICATIONS[mu['slug']])),
      '{{encore}}':"".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a,b in encore),
      '{{chapitre}}':mu['chapitre'],'{{chapitre_nom}}':f'Chapitre {num} · {court}',
-     '{{voisins}}':"".join(carte(PAR_SLUG[v],'') for v in mu['voisins']),
+     '{{voisins}}':"".join(carte(PAR_SLUG[v],'','../') for v in mu['voisins']),
      '{{prev}}':prev['slug'],'{{prev_nom}}':prev['nom'],'{{suiv}}':suiv['slug'],'{{suiv_nom}}':suiv['nom']}))
+ecrire('favoris.html',remplir('favoris.html',{'<!--NB-->':len(MUSICIENS)}))
+# une page par courant
+def lecteur(p):
+    """Même carte que sur l'accueil, avec un lecteur simple pour les enregistrements libres."""
+    k=re.search(r'data-play="(\w+)"',p)
+    if not k: return p
+    sources="".join(f'<source src="{u}">' for u in TRACKS[k[1]]['src'])
+    p=re.sub(r'<button class="play".*?</button>\n?','',p,flags=re.S)
+    return p.replace('<p class="src">',f'<audio controls preload="none">{sources}</audio><p class="src">',1)
+for i,e in enumerate(E):
+    sid,short,a,b,col,place,title,scene,story,ears,(te,cx,da),names,players=e
+    contexte,reperes,dates,disques,anecdotes=COURANTS[sid]
+    prev,suiv=E[i-1],E[(i+1)%len(E)]
+    noms=[mu for mu in MUSICIENS if sid in MU_COURANTS[mu['slug']]]
+    autres=[n for n in names if n not in ALIAS]
+    vers=lambda ids: "".join(f'<a href="{k}.html" style="--k:{E[NUM[k]][4]}">{E[NUM[k]][1]}</a>' for k in ids)
+    avant,apres=vers([p for p,c in LINKS if c==sid]),vers([c for p,c in LINKS if p==sid])
+    ecrire(f'courants/{sid}.html',remplir('courant.html',{
+     '{{id}}':sid,'{{nom}}':short,'{{couleur}}':col,'{{debut}}':a,'{{periode}}':f"{a} – {'aujourd’hui' if b==2026 else b}",'{{lieu}}':place,'{{titre}}':title,'{{scene}}':scene,'{{num}}':i+1,
+     '{{contexte}}':"".join(f"<p>{p}</p>" for p in contexte),
+     '{{reperes}}':"".join(f"<li><h3>{x}</h3><p>{y}</p></li>" for x,y in reperes),
+     '{{jauges}}':gauge('Tempo',te)+gauge('Complexité',cx)+gauge('Envie de danser',da),
+     '{{dates}}':"".join(f"<li><b>{y}</b><div><h3>{x}</h3><p>{z}</p></div></li>" for y,x,z in dates),
+     '{{ecoute}}':'<section class="morceaux"><h2>À écouter</h2><div>'+"".join(map(lecteur,players))+'</div></section>' if players else '',
+     '{{noms}}':(f'<section class="suite noms"><h2>Les grands noms</h2><ul>{"".join(carte(mu,"../musiciens/","../") for mu in noms)}</ul>' if noms else '<section class="suite noms"><h2>Les grands noms</h2>')+(f'<p class="note">Et aussi : {", ".join(autres)}.</p>' if autres else '')+'</section>',
+     '{{disques}}':"".join(f"""<li><b>{t}</b><span>{q}, {y}</span><p>{w}</p>{f'<a href="../musiciens/{m}.html">Voir la page →</a>' if m else f'<a href="{html.escape(cherche(q,t))}" target="_blank" rel="noopener">Chercher sur Deezer ↗</a>'}</li>""" for t,q,y,w,m in disques),
+     '{{anecdotes}}':"".join(f"<li><h3>{x}</h3><p>{y}</p></li>" for x,y in anecdotes),
+     '{{filiation}}':(f'<p><span>D’où ça vient</span>{avant}</p>' if avant else '')+(f'<p><span>Où ça mène</span>{apres}</p>' if apres else ''),
+     '{{prev}}':prev[0],'{{prev_nom}}':prev[1],'{{suiv}}':suiv[0],'{{suiv_nom}}':suiv[1]}))

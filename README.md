@@ -6,7 +6,7 @@
   <a href="https://github.com/lbouri/histoire-du-jazz/actions/workflows/ci.yml"><img src="https://github.com/lbouri/histoire-du-jazz/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/lbouri/histoire-du-jazz/actions/workflows/liens.yml"><img src="https://github.com/lbouri/histoire-du-jazz/actions/workflows/liens.yml/badge.svg" alt="Liens"></a>
   <img src="https://img.shields.io/badge/chapitres-20-ff6b3d" alt="20 chapitres">
-  <img src="https://img.shields.io/badge/portraits-41-ffb23e" alt="41 portraits">
+  <img src="https://img.shields.io/badge/portraits-62-ffb23e" alt="62 portraits">
   <img src="https://img.shields.io/badge/langue-fran%C3%A7ais-7d8cff" alt="Langue : français">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-tous%20droits%20r%C3%A9serv%C3%A9s-e2467a" alt="Licence : tous droits réservés"></a>
 </p>
@@ -21,31 +21,34 @@ L'histoire du jazz racontée comme un récit, de 1880 à aujourd'hui, avec la mu
 
 ## Au programme
 
-- **20 chapitres**, des chants de travail à la scène londonienne, et une carte des courants
-- **41 portraits**, de Scott Joplin à Samara Joy : un album en 3D à faire tourner, l'essentiel sur une carte, une histoire courte, des anecdotes, et plus de détails pour les curieux
-- **De quoi écouter partout** : l'album phare et les titres les plus connus de chacun, en extraits, avec un lien vers toute la discographie
+- **20 chapitres** à lire d'une traite, puis **une page par courant** : contexte, comment le reconnaître, dates, disques, anecdotes
+- **62 portraits**, de Scott Joplin à Samara Joy : un album en 3D à faire tourner, une histoire courte, et « En savoir plus » pour les curieux
+- **La discographie en 3D** : les albums passent de gauche à droite, on touche, on écoute
+- **Des favoris** gardés dans le navigateur, sans compte ni cookie
 - **28 morceaux** au fil du récit, dont 6 enregistrements de 1916 à 1925 en écoute directe
 - Pensé d'abord pour le téléphone, utilisable au clavier, et calme si vous avez réduit les animations
 
 ## Modifier le site
 
-`index.html`, `musiciens/` et `assets/pochettes/` sont générés : ne les modifiez pas à la main.
+`index.html`, `favoris.html`, `musiciens/`, `courants/` et `assets/pochettes/` sont générés : ne les modifiez pas à la main.
 
 | Fichier | Contenu |
 | --- | --- |
 | `src/build.py` | Chapitres, dates et morceaux |
 | `src/musiciens.py` | Portraits, albums et anecdotes |
-| `src/details.py` | « En savoir plus » : suite de l'histoire, dates, artiste sur Deezer |
+| `src/details.py`, `src/dates.py` | « En savoir plus » : suite de l'histoire, dates expliquées, artiste sur Deezer |
+| `src/courants.py` | Pages des courants |
+| `src/discographies.json` | Discographies, récupérées sur MusicBrainz par `src/discographies.py` |
 | `src/pochettes.py` | Dessin des pochettes |
 | `src/template.html` | Page d'accueil |
-| `src/musicien.html` | Modèle d'une page de musicien |
+| `src/musicien.html`, `src/courant.html`, `src/favoris.html` | Modèles des autres pages |
 | `assets/` | Logo, polices, style et script des pages de musiciens |
 
 ```sh
 python src/build.py
 ```
 
-Pour ajouter un musicien, copiez une entrée de `src/musiciens.py` et une de `src/details.py`, changez-les, puis relancez la commande. Les identifiants de l'album et de l'artiste sont les nombres à la fin de leur adresse sur deezer.com.
+Pour ajouter un musicien, copiez une entrée dans `src/musiciens.py`, `src/details.py` et `src/dates.py`, changez-les, puis relancez la commande. Les identifiants de l'album et de l'artiste sont les nombres à la fin de leur adresse sur deezer.com.
 
 ## Tester
 
@@ -65,6 +68,7 @@ Dans **Settings → Pages**, choisir **Deploy from a branch**, puis `main` et `/
 
 - **Code, textes et dessins : © 2026 Laurent Bouri, tous droits réservés.** Vous pouvez consulter le dépôt et partager le site, mais pas réutiliser son contenu sans accord. Détails dans [LICENSE](LICENSE).
 - Les 6 enregistrements anciens sont signalés comme étant dans le domaine public aux États-Unis et sont diffusés par Wikimedia Commons, dont la page est liée sous chaque morceau. Les règles peuvent différer dans d'autres pays.
+- Les discographies viennent de [MusicBrainz](https://musicbrainz.org) (données CC0). Elles montrent surtout les albums studio parus du vivant des musiciens.
 - Les autres morceaux restent protégés. Aucun n'est copié dans ce dépôt : ils passent par le lecteur officiel de Deezer.
 - Les pochettes du site sont des dessins originaux. Les vraies n'apparaissent que dans ce lecteur.
 - Polices Fraunces et Inter, sous licence SIL Open Font (textes dans `assets/polices/`).

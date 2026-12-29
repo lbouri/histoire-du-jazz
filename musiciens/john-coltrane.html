@@ -13,16 +13,18 @@
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/polices/polices.css">
 <link rel="stylesheet" href="../assets/musicien.css">
+<link rel="stylesheet" href="../assets/favoris.css">
 </head>
 <body style="--c:#8c86ff">
-<nav aria-label="Navigation"><a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="" width="34" height="34">Jazz</a><a href="../index.html#musiciens">Tous les noms</a><a href="../index.html#modal">Chapitre 11 · Modal</a></nav>
+<nav aria-label="Navigation"><a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="" width="34" height="34">Jazz</a><a href="../index.html#musiciens">Tous les noms</a><a href="../favoris.html">♥<span class="nb-fav"></span><span class="sr"> Mes favoris</span></a><a href="../index.html#modal">Chapitre 11 · Modal</a></nav>
 <main>
 <header class="top">
  <div class="who">
   <p class="meta">Saxophone · 1926–1967</p>
   <h1 class="court">John Coltrane</h1>
   <p class="hook">Un homme, un saxophone, et la recherche de l’absolu.</p>
-  <a class="btn" href="#album">▶ Écouter l’album</a>
+  <a class="btn" href="#album">▶ Écouter l’album</a> <button type="button" class="coeur" aria-pressed="false" data-fav="{&quot;k&quot;: &quot;artiste&quot;, &quot;id&quot;: &quot;artiste:john-coltrane&quot;, &quot;t&quot;: &quot;John Coltrane&quot;, &quot;s&quot;: &quot;Saxophone, 1926–1967&quot;, &quot;u&quot;: &quot;musiciens/john-coltrane.html&quot;, &quot;d&quot;: &quot;https://www.deezer.com/artist/2449&quot;, &quot;img&quot;: &quot;john-coltrane&quot;}"></button>
+  <p class="courants"><a href="../courants/modal.html" style="--k:#8c86ff">Modal</a><a href="../courants/free.html" style="--k:#ff4d4d">Free</a></p>
  </div>
  <figure>
   <div class="scene" id="scene" tabindex="0" role="img" aria-label="Pochette originale de l’album A Love Supreme en trois dimensions. Flèches gauche et droite pour la faire tourner.">
@@ -43,22 +45,28 @@
 <section class="anecdotes"><h2>Le saviez-vous ?</h2><ul><li><h3>Saint Coltrane</h3><p>À San Francisco, une église l’a adopté comme saint. On y célèbre l’office au son de <em>A Love Supreme</em>.</p></li><li><h3>Le bourreau de travail</h3><p>Il s’exerçait partout, tout le temps, et s’endormait parfois le saxophone encore à la bouche.</p></li></ul></section>
 <details class="plus"><summary><span>En savoir plus</span></summary>
  <div class="cols"><section class="histoire"><h2>La suite de l’histoire</h2><p>Il a déjà 30 ans quand on commence à parler de lui. Miles Davis l’engage, le renvoie, le reprend ; Monk lui apprend le reste. En 1960, <em>Giant Steps</em> pousse les accords au maximum de la vitesse. Puis il fait le chemin inverse et s’installe sur un seul accord, pendant de longues minutes, avec son quartet de rêve : McCoy Tyner, Jimmy Garrison et Elvin Jones.</p></section>
- <section><h2>En quatre dates</h2><ol><li><b>1957</b><span><em>Blue Train</em></span></li><li><b>1960</b><span><em>Giant Steps</em></span></li><li><b>1961</b><span><em>My Favorite Things</em>, joué au soprano</span></li><li><b>1965</b><span><em>A Love Supreme</em></span></li></ol></section></div>
+ <section><h2>Quatre dates qui comptent</h2><ol><li><b>1957</b><div><h3><em>Blue Train</em></h3><p>Son unique disque de chef pour Blue Note. Un blues, cinq amis, et un thème que tous les saxophonistes apprennent un jour.</p></div></li><li><b>1960</b><div><h3><em>Giant Steps</em></h3><p>Les accords changent si vite que le pianiste perd pied sur le disque. C’est devenu l’examen d’entrée des jazzmen.</p></div></li><li><b>1961</b><div><h3><em>My Favorite Things</em>, joué au soprano</h3><p>Une valse de comédie musicale, étirée sur près de quatorze minutes. À la surprise générale, elle passe à la radio.</p></div></li><li><b>1965</b><div><h3><em>A Love Supreme</em></h3><p>Quatre parties, un seul motif de quatre notes, répété jusqu’à devenir une prière. Il se vend bien plus que ses autres disques.</p></div></li></ol></section></div>
  <section class="anecdotes"><h2>Encore deux anecdotes</h2><ul><li><h3>Retire-le de ta bouche</h3><p>Un jour, il avoue à Miles ne pas savoir comment terminer ses solos. Réponse de Miles : « Enlève le saxophone de ta bouche. »</p></li><li><h3>Alabama</h3><p>Après l’attentat qui tua quatre fillettes dans une église en 1963, il composa <em>Alabama</em>, une plainte sans paroles.</p></li></ul></section>
 </details>
-<section class="ecoute" id="album">
- <div><h2>À écouter</h2><p class="titre">A Love Supreme <span>1965</span></p><p>Une prière en quatre mouvements, enregistrée en une seule séance. Même sans croire à rien, on en ressort changé.</p>
- <p class="liens"><a class="btn" href="https://www.deezer.com/album/215745" target="_blank" rel="noopener">Album entier sur Deezer</a><a class="btn vide" href="https://www.deezer.com/artist/2449" target="_blank" rel="noopener">Toute la discographie</a></p>
- <p class="note">Le lecteur joue des extraits de 30 secondes, souvent même si vous êtes connecté à Deezer : beaucoup de navigateurs lui cachent votre session. Pour les titres entiers, passez par les boutons ci-dessus.</p></div>
- <div><div class="onglets" role="group" aria-label="Choix du lecteur">
-  <button type="button" aria-pressed="true" data-src="https://widget.deezer.com/widget/dark/album/215745" data-link="https://www.deezer.com/album/215745">L’album phare</button>
-  <button type="button" aria-pressed="false" data-src="https://widget.deezer.com/widget/dark/artist/2449/top_tracks" data-link="https://www.deezer.com/artist/2449">Ses titres les plus connus</button></div>
- <div class="lecteur" id="lecteur"></div></div>
+<section class="disco" id="discographie"><h2>La discographie <span>49</span></h2>
+ <p class="note">Glissez de gauche à droite, touchez une pochette, écoutez.</p>
+ <div class="flux" id="flux" tabindex="0" role="listbox" aria-label="Albums de John Coltrane, du plus ancien au plus récent" style="--img:url(../assets/pochettes/john-coltrane.svg)"></div>
+ <div class="choisi" aria-live="polite"><b id="d-titre"></b><span id="d-annee"></span></div>
+ <div class="pilote"><button type="button" id="d-prec" aria-label="Album précédent">←</button><input type="range" id="d-curseur" min="0" value="0" aria-label="Se déplacer dans la discographie"><button type="button" id="d-suiv" aria-label="Album suivant">→</button></div>
+ <p class="action"><button type="button" class="btn" id="d-ecouter">▶ Écouter cet album</button> <button type="button" class="coeur" id="d-coeur" aria-pressed="false" data-fav="{&quot;id&quot;:&quot;&quot;,&quot;t&quot;:&quot;&quot;}"></button></p>
+ <script type="application/json" id="albums">[{"t":"Coltrane","a":1957,"d":383862},{"t":"Interplay for 2 Trumpets and 2 Tenors","a":1957},{"t":"Mal/2","a":1957},{"t":"Mating Call","a":1957,"d":123737},{"t":"Tenor Conclave","a":1957,"d":65885932},{"t":"Blue Train","a":1958,"d":7361859},{"t":"John Coltrane with the Red Garland Trio","a":1958,"d":125074},{"t":"Soultrane","a":1958,"d":10564351},{"t":"Wheelin’ & Dealin’","a":1958,"d":805214591},{"t":"Cattin’ with Coltrane and Quinichette","a":1959},{"t":"The Cats","a":1959,"d":384302},{"t":"The Ray Draper Quintet featuring John Coltrane","a":1959,"d":255914},{"t":"Giant Steps","a":1960,"d":173465852},{"t":"Soul Junction","a":1960},{"t":"Bags & Trane","a":1961},{"t":"Coltrane Jazz","a":1961,"d":90422},{"t":"High Pressure","a":1961,"d":316434397},{"t":"Lush Life","a":1961},{"t":"My Favorite Things","a":1961,"d":316814747},{"t":"Olé Coltrane","a":1961,"d":90488},{"t":"Settin’ the Pace","a":1961,"d":104888},{"t":"Thelonious Monk with John Coltrane","a":1961},{"t":"Coltrane Plays the Blues","a":1962,"d":15222467},{"t":"Dig It!","a":1962},{"t":"Standard Coltrane","a":1962,"d":284162},{"t":"Dakar","a":1963,"d":105002},{"t":"Duke Ellington & John Coltrane","a":1963,"d":102689},{"t":"Impressions","a":1963,"d":80672792},{"t":"John Coltrane and Johnny Hartman","a":1963,"d":117187},{"t":"Kenny Burrell & John Coltrane","a":1963,"d":12449448},{"t":"Stardust","a":1963,"d":126052},{"t":"Black Pearls","a":1964,"d":118545},{"t":"Coltrane’s Sound","a":1964,"d":80981},{"t":"The Believer","a":1964,"d":125583},{"t":"A Love Supreme","a":1965,"d":215745,"p":1},{"t":"Ascension","a":1965},{"t":"Bahia","a":1965,"d":118550},{"t":"The Dealers","a":1965},{"t":"The Last Trane","a":1965,"d":125563},{"t":"Meditations","a":1966,"d":286400},{"t":"The Avant-Garde","a":1966,"d":86681},{"t":"Expression","a":1967,"d":1681813},{"t":"Kulu Sé Mama","a":1967,"d":123120},{"t":"Om","a":1967,"d":1681815},{"t":"Cosmic Music","a":1968,"d":1631499},{"t":"Selflessness, Featuring My Favorite Things","a":1968,"d":1681817},{"t":"Transition","a":1970,"d":6118305},{"t":"Sun Ship","a":1971,"d":1681820},{"t":"Infinity","a":1972,"d":1681821}]</script>
 </section>
-<section class="suite"><h2>Dans la même veine</h2><ul><li data-g="moderne"><a href="miles-davis.html" style="--c:#5b7cff"><img src="../assets/pochettes/miles-davis.svg" alt="" width="400" height="400" loading="lazy"><b>Miles Davis</b><span>Trompette</span></a></li><li data-g="moderne"><a href="thelonious-monk.html" style="--c:#7cc4e8"><img src="../assets/pochettes/thelonious-monk.svg" alt="" width="400" height="400" loading="lazy"><b>Thelonious Monk</b><span>Piano</span></a></li><li data-g="recent"><a href="kamasi-washington.html" style="--c:#ffb23e"><img src="../assets/pochettes/kamasi-washington.svg" alt="" width="400" height="400" loading="lazy"><b>Kamasi Washington</b><span>Saxophone ténor</span></a></li></ul></section>
+<section class="ecoute" id="album">
+ <div><h2>À écouter</h2><p class="titre" id="e-titre">A Love Supreme <span>1965</span></p><p id="e-pourquoi">Une prière en quatre mouvements, enregistrée en une seule séance. Même sans croire à rien, on en ressort changé.</p>
+ <p class="liens"><a class="btn" id="e-lien" href="https://www.deezer.com/album/215745" target="_blank" rel="noopener">Album entier sur Deezer</a><a class="btn vide" href="https://www.deezer.com/artist/2449" target="_blank" rel="noopener">Sa page sur Deezer</a></p>
+ <p class="note">Le lecteur joue des extraits de 30 secondes, souvent même si vous êtes connecté à Deezer : beaucoup de navigateurs lui cachent votre session. Pour les titres entiers, passez par les boutons ci-dessus.</p></div>
+ <div><div class="onglets" role="group" aria-label="Choix du lecteur"><button type="button" id="o-album" aria-pressed="true" data-src="https://widget.deezer.com/widget/dark/album/215745" data-link="https://www.deezer.com/album/215745">L’album phare</button><button type="button" aria-pressed="false" data-src="https://widget.deezer.com/widget/dark/artist/2449/top_tracks" data-link="https://www.deezer.com/artist/2449">Ses titres les plus connus</button></div><div class="lecteur" id="lecteur"></div></div>
+</section>
+<section class="suite"><h2>Dans la même veine</h2><ul><li data-g="moderne" data-k="cool modal"><a href="miles-davis.html" style="--c:#5b7cff"><img src="../assets/pochettes/miles-davis.svg" alt="" width="400" height="400" loading="lazy"><b>Miles Davis</b><span>Trompette</span></a></li><li data-g="moderne" data-k="bebop"><a href="thelonious-monk.html" style="--c:#7cc4e8"><img src="../assets/pochettes/thelonious-monk.svg" alt="" width="400" height="400" loading="lazy"><b>Thelonious Monk</b><span>Piano</span></a></li><li data-g="recent" data-k="nouveau-groove"><a href="kamasi-washington.html" style="--c:#ffb23e"><img src="../assets/pochettes/kamasi-washington.svg" alt="" width="400" height="400" loading="lazy"><b>Kamasi Washington</b><span>Saxophone ténor</span></a></li></ul></section>
 </main>
-<footer><a href="miles-davis.html">← Miles Davis</a><a href="charles-mingus.html">Charles Mingus →</a>
-<p>© 2026 Laurent Bouri, textes et pochettes originaux. La musique est diffusée par le lecteur officiel de Deezer, qui peut déposer des cookies.</p></footer>
+<footer><a href="miles-davis.html">← Miles Davis</a><a href="stan-getz.html">Stan Getz →</a>
+<p>© 2026 Laurent Bouri, textes et pochettes originaux. Discographie : MusicBrainz (CC0), albums studio. La musique est diffusée par le lecteur officiel de Deezer, qui peut déposer des cookies.</p></footer>
+<script src="../assets/favoris.js"></script>
 <script src="../assets/musicien.js"></script>
 </body>
 </html>

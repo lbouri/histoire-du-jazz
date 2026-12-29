@@ -13,16 +13,18 @@
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/polices/polices.css">
 <link rel="stylesheet" href="../assets/musicien.css">
+<link rel="stylesheet" href="../assets/favoris.css">
 </head>
 <body style="--c:#ff6b3d">
-<nav aria-label="Navigation"><a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="" width="34" height="34">Jazz</a><a href="../index.html#musiciens">Tous les noms</a><a href="../index.html#nouvelle-orleans">Chapitre 3 · Nouvelle-Orléans</a></nav>
+<nav aria-label="Navigation"><a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="" width="34" height="34">Jazz</a><a href="../index.html#musiciens">Tous les noms</a><a href="../favoris.html">♥<span class="nb-fav"></span><span class="sr"> Mes favoris</span></a><a href="../index.html#nouvelle-orleans">Chapitre 3 · Nouvelle-Orléans</a></nav>
 <main>
 <header class="top">
  <div class="who">
   <p class="meta">Piano · 1890–1941</p>
   <h1 class="moyen">Jelly Roll Morton</h1>
   <p class="hook">Il jurait avoir inventé le jazz. Il exagérait à peine.</p>
-  <a class="btn" href="#album">▶ Écouter l’album</a>
+  <a class="btn" href="#album">▶ Écouter l’album</a> <button type="button" class="coeur" aria-pressed="false" data-fav="{&quot;k&quot;: &quot;artiste&quot;, &quot;id&quot;: &quot;artiste:jelly-roll-morton&quot;, &quot;t&quot;: &quot;Jelly Roll Morton&quot;, &quot;s&quot;: &quot;Piano, 1890–1941&quot;, &quot;u&quot;: &quot;musiciens/jelly-roll-morton.html&quot;, &quot;d&quot;: &quot;https://www.deezer.com/artist/57544&quot;, &quot;img&quot;: &quot;jelly-roll-morton&quot;}"></button>
+  <p class="courants"><a href="../courants/nouvelle-orleans.html" style="--k:#ff6b3d">Nouvelle-Orléans</a></p>
  </div>
  <figure>
   <div class="scene" id="scene" tabindex="0" role="img" aria-label="Pochette originale de l’album Dr Jazz (enregistrements Victor) en trois dimensions. Flèches gauche et droite pour la faire tourner.">
@@ -43,22 +45,28 @@
 <section class="anecdotes"><h2>Le saviez-vous ?</h2><ul><li><h3>Le sourire qui brille</h3><p>Il portait un diamant incrusté dans une dent, et ne manquait pas une occasion de sourire.</p></li><li><h3>Mémoire vive</h3><p>En 1938, il raconte sa vie au piano pendant des heures pour la Bibliothèque du Congrès : un trésor pour les historiens.</p></li></ul></section>
 <details class="plus"><summary><span>En savoir plus</span></summary>
  <div class="cols"><section class="histoire"><h2>La suite de l’histoire</h2><p>Morton aimait expliquer sa recette : du blues, du ragtime, et ce qu’il appelait la « teinte espagnole », un balancement venu des Caraïbes. La crise de 1929 le balaie. Sa maison de disques ne renouvelle pas son contrat, le swing passe devant lui, et il finit par tenir un petit bar à Washington. C’est là que le collecteur Alan Lomax vient le chercher, en 1938, pour enregistrer sa mémoire.</p></section>
- <section><h2>En quatre dates</h2><ol><li><b>1915</b><span><em>Jelly Roll Blues</em>, l’une des premières partitions de jazz publiées</span></li><li><b>1923</b><span>Premiers disques à Chicago</span></li><li><b>1926</b><span>Les Red Hot Peppers</span></li><li><b>1938</b><span>Ses souvenirs pour la Bibliothèque du Congrès</span></li></ol></section></div>
+ <section><h2>Quatre dates qui comptent</h2><ol><li><b>1915</b><div><h3><em>Jelly Roll Blues</em>, l’une des premières partitions de jazz publiées</h3><p>Noter le jazz sur du papier ? Beaucoup jugent cela impossible. Morton le fait, et prouve qu’il s’agit bien de composition.</p></div></li><li><b>1923</b><div><h3>Premiers disques à Chicago</h3><p>Il enregistre avec un orchestre blanc, les New Orleans Rhythm Kings : l’une des premières séances mixtes de l’histoire du jazz.</p></div></li><li><b>1926</b><div><h3>Les Red Hot Peppers</h3><p>À Chicago, il choisit ses musiciens, écrit chaque détail et paie les répétitions. Rare à l’époque. Le résultat n’a pas pris une ride.</p></div></li><li><b>1938</b><div><h3>Ses souvenirs pour la Bibliothèque du Congrès</h3><p>Huit heures de souvenirs, de chansons et de vantardises, micro ouvert. Le premier grand témoignage oral de l’histoire du jazz.</p></div></li></ol></section></div>
  <section class="anecdotes"><h2>Encore deux anecdotes</h2><ul><li><h3>La lettre furieuse</h3><p>En 1938, une émission présente W. C. Handy comme le père du jazz. Morton écrit à la presse pour rétablir la vérité : l’inventeur, c’est lui, en 1902.</p></li><li><h3>Sur Broadway</h3><p>Sa vie est devenue une comédie musicale à succès en 1992, <em>Jelly’s Last Jam</em>.</p></li></ul></section>
 </details>
-<section class="ecoute" id="album">
- <div><h2>À écouter</h2><p class="titre">Dr Jazz (enregistrements Victor) <span>1926</span></p><p>Avec ses Red Hot Peppers, Morton prouve que l’on peut tout écrire et donner l’impression que tout s’improvise.</p>
- <p class="liens"><a class="btn" href="https://www.deezer.com/album/9453942" target="_blank" rel="noopener">Album entier sur Deezer</a><a class="btn vide" href="https://www.deezer.com/artist/57544" target="_blank" rel="noopener">Toute la discographie</a></p>
- <p class="note">Le lecteur joue des extraits de 30 secondes, souvent même si vous êtes connecté à Deezer : beaucoup de navigateurs lui cachent votre session. Pour les titres entiers, passez par les boutons ci-dessus.</p></div>
- <div><div class="onglets" role="group" aria-label="Choix du lecteur">
-  <button type="button" aria-pressed="true" data-src="https://widget.deezer.com/widget/dark/album/9453942" data-link="https://www.deezer.com/album/9453942">L’album phare</button>
-  <button type="button" aria-pressed="false" data-src="https://widget.deezer.com/widget/dark/artist/57544/top_tracks" data-link="https://www.deezer.com/artist/57544">Ses titres les plus connus</button></div>
- <div class="lecteur" id="lecteur"></div></div>
+<section class="disco" id="discographie"><h2>La discographie <span>9</span></h2>
+ <p class="note">Glissez de gauche à droite, touchez une pochette, écoutez.</p>
+ <div class="flux" id="flux" tabindex="0" role="listbox" aria-label="Albums de Jelly Roll Morton, du plus ancien au plus récent" style="--img:url(../assets/pochettes/jelly-roll-morton.svg)"></div>
+ <div class="choisi" aria-live="polite"><b id="d-titre"></b><span id="d-annee"></span></div>
+ <div class="pilote"><button type="button" id="d-prec" aria-label="Album précédent">←</button><input type="range" id="d-curseur" min="0" value="0" aria-label="Se déplacer dans la discographie"><button type="button" id="d-suiv" aria-label="Album suivant">→</button></div>
+ <p class="action"><button type="button" class="btn" id="d-ecouter">▶ Écouter cet album</button> <button type="button" class="coeur" id="d-coeur" aria-pressed="false" data-fav="{&quot;id&quot;:&quot;&quot;,&quot;t&quot;:&quot;&quot;}"></button></p>
+ <script type="application/json" id="albums">[{"t":"Dr Jazz (enregistrements Victor)","a":1926,"p":1,"d":9453942},{"t":"The Saga Of Mr. Jelly Lord Vol. III - Jazz Is . . . Strictly Music","a":1947},{"t":"Mr. Jelly Lord","a":1967},{"t":"Transcriptions For Orchestra","a":1974},{"t":"New York, Washington and the Rediscovery - Volume 3","a":1991},{"t":"The Pianist and Composer - Volume 1","a":1991},{"t":"Jelly Roll Morton Plays Jelly Roll Morton and Other Favorites","a":1999},{"t":"The Library of Congress Recordings by Alan Lomax","a":2006},{"t":"Volume 1 (1923-1929)","a":2010}]</script>
 </section>
-<section class="suite"><h2>Dans la même veine</h2><ul><li data-g="debuts"><a href="scott-joplin.html" style="--c:#e8b12c"><img src="../assets/pochettes/scott-joplin.svg" alt="" width="400" height="400" loading="lazy"><b>Scott Joplin</b><span>Piano</span></a></li><li data-g="debuts"><a href="sidney-bechet.html" style="--c:#d98a3a"><img src="../assets/pochettes/sidney-bechet.svg" alt="" width="400" height="400" loading="lazy"><b>Sidney Bechet</b><span>Saxophone soprano</span></a></li><li data-g="debuts"><a href="louis-armstrong.html" style="--c:#ffb23e"><img src="../assets/pochettes/louis-armstrong.svg" alt="" width="400" height="400" loading="lazy"><b>Louis Armstrong</b><span>Trompette, chant</span></a></li></ul></section>
+<section class="ecoute" id="album">
+ <div><h2>À écouter</h2><p class="titre" id="e-titre">Dr Jazz (enregistrements Victor) <span>1926</span></p><p id="e-pourquoi">Avec ses Red Hot Peppers, Morton prouve que l’on peut tout écrire et donner l’impression que tout s’improvise.</p>
+ <p class="liens"><a class="btn" id="e-lien" href="https://www.deezer.com/album/9453942" target="_blank" rel="noopener">Album entier sur Deezer</a><a class="btn vide" href="https://www.deezer.com/artist/57544" target="_blank" rel="noopener">Sa page sur Deezer</a></p>
+ <p class="note">Le lecteur joue des extraits de 30 secondes, souvent même si vous êtes connecté à Deezer : beaucoup de navigateurs lui cachent votre session. Pour les titres entiers, passez par les boutons ci-dessus.</p></div>
+ <div><div class="onglets" role="group" aria-label="Choix du lecteur"><button type="button" id="o-album" aria-pressed="true" data-src="https://widget.deezer.com/widget/dark/album/9453942" data-link="https://www.deezer.com/album/9453942">L’album phare</button><button type="button" aria-pressed="false" data-src="https://widget.deezer.com/widget/dark/artist/57544/top_tracks" data-link="https://www.deezer.com/artist/57544">Ses titres les plus connus</button></div><div class="lecteur" id="lecteur"></div></div>
+</section>
+<section class="suite"><h2>Dans la même veine</h2><ul><li data-g="debuts" data-k="ragtime"><a href="scott-joplin.html" style="--c:#e8b12c"><img src="../assets/pochettes/scott-joplin.svg" alt="" width="400" height="400" loading="lazy"><b>Scott Joplin</b><span>Piano</span></a></li><li data-g="debuts" data-k="nouvelle-orleans"><a href="sidney-bechet.html" style="--c:#d98a3a"><img src="../assets/pochettes/sidney-bechet.svg" alt="" width="400" height="400" loading="lazy"><b>Sidney Bechet</b><span>Saxophone soprano</span></a></li><li data-g="debuts" data-k="annees-folles"><a href="louis-armstrong.html" style="--c:#ffb23e"><img src="../assets/pochettes/louis-armstrong.svg" alt="" width="400" height="400" loading="lazy"><b>Louis Armstrong</b><span>Trompette, chant</span></a></li></ul></section>
 </main>
-<footer><a href="scott-joplin.html">← Scott Joplin</a><a href="sidney-bechet.html">Sidney Bechet →</a>
-<p>© 2026 Laurent Bouri, textes et pochettes originaux. La musique est diffusée par le lecteur officiel de Deezer, qui peut déposer des cookies.</p></footer>
+<footer><a href="scott-joplin.html">← Scott Joplin</a><a href="bessie-smith.html">Bessie Smith →</a>
+<p>© 2026 Laurent Bouri, textes et pochettes originaux. Discographie : MusicBrainz (CC0), albums studio. La musique est diffusée par le lecteur officiel de Deezer, qui peut déposer des cookies.</p></footer>
+<script src="../assets/favoris.js"></script>
 <script src="../assets/musicien.js"></script>
 </body>
 </html>

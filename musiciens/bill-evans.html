@@ -13,16 +13,18 @@
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/polices/polices.css">
 <link rel="stylesheet" href="../assets/musicien.css">
+<link rel="stylesheet" href="../assets/favoris.css">
 </head>
 <body style="--c:#a9b8e8">
-<nav aria-label="Navigation"><a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="" width="34" height="34">Jazz</a><a href="../index.html#musiciens">Tous les noms</a><a href="../index.html#modal">Chapitre 11 · Modal</a></nav>
+<nav aria-label="Navigation"><a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="" width="34" height="34">Jazz</a><a href="../index.html#musiciens">Tous les noms</a><a href="../favoris.html">♥<span class="nb-fav"></span><span class="sr"> Mes favoris</span></a><a href="../index.html#modal">Chapitre 11 · Modal</a></nav>
 <main>
 <header class="top">
  <div class="who">
   <p class="meta">Piano · 1929–1980</p>
   <h1 class="court">Bill Evans</h1>
   <p class="hook">Le piano comme une confidence, tard le soir.</p>
-  <a class="btn" href="#album">▶ Écouter l’album</a>
+  <a class="btn" href="#album">▶ Écouter l’album</a> <button type="button" class="coeur" aria-pressed="false" data-fav="{&quot;k&quot;: &quot;artiste&quot;, &quot;id&quot;: &quot;artiste:bill-evans&quot;, &quot;t&quot;: &quot;Bill Evans&quot;, &quot;s&quot;: &quot;Piano, 1929–1980&quot;, &quot;u&quot;: &quot;musiciens/bill-evans.html&quot;, &quot;d&quot;: &quot;https://www.deezer.com/artist/2060&quot;, &quot;img&quot;: &quot;bill-evans&quot;}"></button>
+  <p class="courants"><a href="../courants/modal.html" style="--k:#8c86ff">Modal</a></p>
  </div>
  <figure>
   <div class="scene" id="scene" tabindex="0" role="img" aria-label="Pochette originale de l’album Waltz for Debby en trois dimensions. Flèches gauche et droite pour la faire tourner.">
@@ -43,22 +45,28 @@
 <section class="anecdotes"><h2>Le saviez-vous ?</h2><ul><li><h3>Qui est Debby ?</h3><p>C’était sa nièce, alors toute petite. La valse lui est restée.</p></li><li><h3>Tout seul à trois</h3><p>En 1963, il enregistre trois pistes de piano superposées et dialogue avec lui-même. Le disque reçoit un Grammy.</p></li></ul></section>
 <details class="plus"><summary><span>En savoir plus</span></summary>
  <div class="cols"><section class="histoire"><h2>La suite de l’histoire</h2><p>Après la mort de Scott LaFaro, il ne touche plus un piano en public pendant des mois. Puis il reprend la formule du trio, encore et encore, avec la même exigence. Sa sonorité a marqué à peu près tous les pianistes venus après lui. Sa vie, elle, est rongée par la drogue ; un proche parlera du plus long suicide de l’histoire du jazz. Ses derniers concerts comptent parmi ses plus intenses.</p></section>
- <section><h2>En quatre dates</h2><ol><li><b>1959</b><span><em>Kind of Blue</em>, avec Miles Davis</span></li><li><b>1961</b><span>Le Village Vanguard</span></li><li><b>1968</b><span>En concert au festival de Montreux</span></li><li><b>1975</b><span>Un disque en duo avec Tony Bennett</span></li></ol></section></div>
+ <section><h2>Quatre dates qui comptent</h2><ol><li><b>1959</b><div><h3><em>Kind of Blue</em>, avec Miles Davis</h3><p>Il avait déjà quitté le groupe quand Miles le rappelle. C’est autour de son piano que tout l’album est pensé.</p></div></li><li><b>1961</b><div><h3>Le Village Vanguard</h3><p>Cinq passages dans la même journée, devant quelques dizaines de personnes qui discutent. Deux des plus beaux disques du jazz en sortiront.</p></div></li><li><b>1968</b><div><h3>En concert au festival de Montreux</h3><p>Avec Eddie Gomez et Jack DeJohnette, un trio éphémère et ardent. Le public suisse l’adore.</p></div></li><li><b>1975</b><div><h3>Un disque en duo avec Tony Bennett</h3><p>Une voix, un piano, aucun filet. Bennett dira que c’est l’un des disques dont il est le plus fier.</p></div></li></ol></section></div>
  <section class="anecdotes"><h2>Encore deux anecdotes</h2><ul><li><h3>Calligraphie</h3><p>C’est lui qui a écrit le texte de pochette de <em>Kind of Blue</em>. Il y compare l’improvisation à la peinture japonaise à l’encre.</p></li><li><h3>Le château</h3><p>Son concert de Montreux, avec le château de Chillon sur la pochette, lui a valu un Grammy.</p></li></ul></section>
 </details>
-<section class="ecoute" id="album">
- <div><h2>À écouter</h2><p class="titre">Waltz for Debby <span>1962</span></p><p>Un dimanche de juin 1961 au Village Vanguard. On entend les verres tinter pendant que la magie opère.</p>
- <p class="liens"><a class="btn" href="https://www.deezer.com/album/659120" target="_blank" rel="noopener">Album entier sur Deezer</a><a class="btn vide" href="https://www.deezer.com/artist/2060" target="_blank" rel="noopener">Toute la discographie</a></p>
- <p class="note">Le lecteur joue des extraits de 30 secondes, souvent même si vous êtes connecté à Deezer : beaucoup de navigateurs lui cachent votre session. Pour les titres entiers, passez par les boutons ci-dessus.</p></div>
- <div><div class="onglets" role="group" aria-label="Choix du lecteur">
-  <button type="button" aria-pressed="true" data-src="https://widget.deezer.com/widget/dark/album/659120" data-link="https://www.deezer.com/album/659120">L’album phare</button>
-  <button type="button" aria-pressed="false" data-src="https://widget.deezer.com/widget/dark/artist/2060/top_tracks" data-link="https://www.deezer.com/artist/2060">Ses titres les plus connus</button></div>
- <div class="lecteur" id="lecteur"></div></div>
+<section class="disco" id="discographie"><h2>La discographie <span>32</span></h2>
+ <p class="note">Glissez de gauche à droite, touchez une pochette, écoutez.</p>
+ <div class="flux" id="flux" tabindex="0" role="listbox" aria-label="Albums de Bill Evans, du plus ancien au plus récent" style="--img:url(../assets/pochettes/bill-evans.svg)"></div>
+ <div class="choisi" aria-live="polite"><b id="d-titre"></b><span id="d-annee"></span></div>
+ <div class="pilote"><button type="button" id="d-prec" aria-label="Album précédent">←</button><input type="range" id="d-curseur" min="0" value="0" aria-label="Se déplacer dans la discographie"><button type="button" id="d-suiv" aria-label="Album suivant">→</button></div>
+ <p class="action"><button type="button" class="btn" id="d-ecouter">▶ Écouter cet album</button> <button type="button" class="coeur" id="d-coeur" aria-pressed="false" data-fav="{&quot;id&quot;:&quot;&quot;,&quot;t&quot;:&quot;&quot;}"></button></p>
+ <script type="application/json" id="albums">[{"t":"New Jazz Conceptions","a":1957},{"t":"The Ivory Hunters","a":1959},{"t":"Know What I Mean?","a":1961},{"t":"Empathy","a":1962},{"t":"Interplay","a":1962,"d":761267111},{"t":"Undercurrent","a":1962,"d":299874},{"t":"Waltz for Debby","a":1962,"d":659120,"p":1},{"t":"Conversations With Myself","a":1963,"d":223708},{"t":"The Gary McFarland Orchestra","a":1963,"d":93659952},{"t":"Trio 64","a":1964,"d":247862},{"t":"Bill Evans Trio With Symphony Orchestra","a":1965},{"t":"A Simple Matter of Conviction","a":1966},{"t":"Intermodulation","a":1966},{"t":"Further Conversations With Myself","a":1967},{"t":"Alone","a":1969},{"t":"From Left To Right","a":1970},{"t":"The Bill Evans Album","a":1971},{"t":"Stan Getz & Bill Evans","a":1973,"d":70763452},{"t":"Verve - Return Engagement","a":1974},{"t":"Intuition","a":1975},{"t":"Peace Piece and Other Pieces","a":1975},{"t":"The Tony Bennett / Bill Evans Album","a":1975,"d":521253362},{"t":"On Green Dolphin Street","a":1977},{"t":"Quintessence","a":1977},{"t":"Together Again","a":1977},{"t":"Affinity","a":1978,"d":247044322},{"t":"New Conversations","a":1978},{"t":"Autumn Leaves = 枯葉","a":1979},{"t":"You Must Believe in Spring","a":1981},{"t":"Eloquence","a":1982},{"t":"Unknown Session","a":1983},{"t":"More From The Vanguard","a":1984}]</script>
 </section>
-<section class="suite"><h2>Dans la même veine</h2><ul><li data-g="moderne"><a href="miles-davis.html" style="--c:#5b7cff"><img src="../assets/pochettes/miles-davis.svg" alt="" width="400" height="400" loading="lazy"><b>Miles Davis</b><span>Trompette</span></a></li><li data-g="libre"><a href="michel-petrucciani.html" style="--c:#ffb23e"><img src="../assets/pochettes/michel-petrucciani.svg" alt="" width="400" height="400" loading="lazy"><b>Michel Petrucciani</b><span>Piano</span></a></li><li data-g="groupe"><a href="esbjorn-svensson-trio.html" style="--c:#9fd3d9"><img src="../assets/pochettes/esbjorn-svensson-trio.svg" alt="" width="400" height="400" loading="lazy"><b>Esbjörn Svensson Trio (E.S.T.)</b><span>Trio</span></a></li></ul></section>
+<section class="ecoute" id="album">
+ <div><h2>À écouter</h2><p class="titre" id="e-titre">Waltz for Debby <span>1962</span></p><p id="e-pourquoi">Un dimanche de juin 1961 au Village Vanguard. On entend les verres tinter pendant que la magie opère.</p>
+ <p class="liens"><a class="btn" id="e-lien" href="https://www.deezer.com/album/659120" target="_blank" rel="noopener">Album entier sur Deezer</a><a class="btn vide" href="https://www.deezer.com/artist/2060" target="_blank" rel="noopener">Sa page sur Deezer</a></p>
+ <p class="note">Le lecteur joue des extraits de 30 secondes, souvent même si vous êtes connecté à Deezer : beaucoup de navigateurs lui cachent votre session. Pour les titres entiers, passez par les boutons ci-dessus.</p></div>
+ <div><div class="onglets" role="group" aria-label="Choix du lecteur"><button type="button" id="o-album" aria-pressed="true" data-src="https://widget.deezer.com/widget/dark/album/659120" data-link="https://www.deezer.com/album/659120">L’album phare</button><button type="button" aria-pressed="false" data-src="https://widget.deezer.com/widget/dark/artist/2060/top_tracks" data-link="https://www.deezer.com/artist/2060">Ses titres les plus connus</button></div><div class="lecteur" id="lecteur"></div></div>
+</section>
+<section class="suite"><h2>Dans la même veine</h2><ul><li data-g="moderne" data-k="cool modal"><a href="miles-davis.html" style="--c:#5b7cff"><img src="../assets/pochettes/miles-davis.svg" alt="" width="400" height="400" loading="lazy"><b>Miles Davis</b><span>Trompette</span></a></li><li data-g="libre" data-k="acoustique"><a href="michel-petrucciani.html" style="--c:#ffb23e"><img src="../assets/pochettes/michel-petrucciani.svg" alt="" width="400" height="400" loading="lazy"><b>Michel Petrucciani</b><span>Piano</span></a></li><li data-g="groupe" data-k="europe"><a href="esbjorn-svensson-trio.html" style="--c:#9fd3d9"><img src="../assets/pochettes/esbjorn-svensson-trio.svg" alt="" width="400" height="400" loading="lazy"><b>Esbjörn Svensson Trio (E.S.T.)</b><span>Trio</span></a></li></ul></section>
 </main>
-<footer><a href="dave-brubeck.html">← Dave Brubeck</a><a href="stan-getz.html">Stan Getz →</a>
-<p>© 2026 Laurent Bouri, textes et pochettes originaux. La musique est diffusée par le lecteur officiel de Deezer, qui peut déposer des cookies.</p></footer>
+<footer><a href="chet-baker.html">← Chet Baker</a><a href="sonny-rollins.html">Sonny Rollins →</a>
+<p>© 2026 Laurent Bouri, textes et pochettes originaux. Discographie : MusicBrainz (CC0), albums studio. La musique est diffusée par le lecteur officiel de Deezer, qui peut déposer des cookies.</p></footer>
+<script src="../assets/favoris.js"></script>
 <script src="../assets/musicien.js"></script>
 </body>
 </html>

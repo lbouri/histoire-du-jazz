@@ -46,22 +46,24 @@ new IntersectionObserver(([e]) => {
 poser();
 requestAnimationFrame(boucle);
 
-/* Deux lecteurs dans la même zone : l'album phare et les titres les plus connus. Chargés à l'approche. */
-const zone = document.getElementById('lecteur'), onglets = [...document.querySelectorAll('.onglets button')];
+/* Deux lecteurs dans la même zone : un album de la discographie, ou les titres les plus connus. */
+const $ = id => document.getElementById(id);
+const zone = $('lecteur'), onglets = [...document.querySelectorAll('.onglets button')];
 let choix = onglets[0];
 function lecteur() {
+  if (!choix) return;
   const f = document.createElement('iframe');
   f.src = choix.dataset.src;
   f.title = 'Lecteur Deezer : ' + choix.textContent;
   f.allow = 'encrypted-media; clipboard-write';
   zone.replaceChildren(f);
 }
-onglets.forEach(b => b.addEventListener('click', () => {
-  if (b === choix && zone.firstChild) return;
+function choisir(b) {
   choix = b;
   onglets.forEach(x => x.setAttribute('aria-pressed', x === b));
   lecteur();
-}));
+}
+onglets.forEach(b => b.addEventListener('click', () => { if (b !== choix || !zone.firstChild) choisir(b); }));
 new IntersectionObserver((es, io) => {
   if (!es[0].isIntersecting) return;
   io.disconnect();
@@ -76,3 +78,126 @@ document.addEventListener('securitypolicyviolation', e => {
   a.textContent = 'Lecteur bloqué ici · ouvrir dans Deezer ↗';
   zone.replaceChildren(a);
 });
+
+/* Discographie : les pochettes passent de gauche à droite, en 3D. Seules les plus proches sont dessinées. */
+const flux = $('flux'), albums = JSON.parse($('albums').textContent), VISIBLES = 5;
+const phare = Math.max(0, albums.findIndex(a => a.p)), curseur = $('d-curseur');
+const pourquoi = $('e-pourquoi').textContent, artiste = document.querySelector('h1').textContent;
+const cartes = new Map();
+let pos = phare, but = phare, saisie = null, bouge = false, montre = -1;
+curseur.max = albums.length - 1;
+
+const lienDe = a => a.d ? 'https://www.deezer.com/album/' + a.d : 'https://www.deezer.com/search/' + encodeURIComponent(artiste + ' ' + a.t);
+function creer(i) {
+  const c = document.createElement('div'), a = albums[i];
+  c.className = 'pochette' + (a.p ? ' phare' : '');
+  c.setAttribute('role', 'option');
+  c.setAttribute('aria-label', `${a.t}, ${a.a}`);
+  const n = i * 7 + a.t.length * 3;
+  c.innerHTML = '<div class="art"><i></i></div><small></small>';
+  c.querySelector('small').textContent = a.a;
+  const art = c.querySelector('i');
+  if (!a.p) {
+    art.style.filter = `hue-rotate(${(n * 47) % 360}deg)`;
+    art.style.backgroundSize = 100 + (n * 29) % 130 + '%';
+    art.style.backgroundPosition = `${(n * 31) % 100}% ${(n * 53) % 100}%`;
+    art.style.transform = `rotate(${(n % 4) * 90}deg)`;
+  }
+  c.dataset.i = i;
+  flux.append(c);
+  return c;
+}
+function dessiner() {
+  const pas = flux.clientHeight * .5, c0 = Math.round(pos);
+  for (const [i, c] of cartes) if (Math.abs(i - pos) > VISIBLES + 1) { c.remove(); cartes.delete(i); }
+  for (let i = Math.max(0, c0 - VISIBLES); i <= Math.min(albums.length - 1, c0 + VISIBLES); i++) {
+    if (!cartes.has(i)) cartes.set(i, creer(i));
+    const x = i - pos, k = Math.max(-1, Math.min(1, x)), c = cartes.get(i);
+    c.style.transform = `translateX(${k * pas * .95 + (x - k) * pas * .5}px) translateZ(${-Math.abs(k) * pas * .6}px) rotateY(${-k * 58}deg)`;
+    c.style.zIndex = 100 - Math.round(Math.abs(x) * 10);
+    c.style.opacity = Math.max(0, Math.min(1, VISIBLES + .5 - Math.abs(x)));
+    c.setAttribute('aria-selected', i === c0);
+  }
+  if (c0 !== montre) {
+    montre = c0;
+    const a = albums[c0];
+    $('d-titre').textContent = a.t;
+    $('d-annee').textContent = a.a + (a.p ? ' · album phare' : '') + ` · ${c0 + 1} sur ${albums.length}`;
+    $('d-ecouter').textContent = a.d ? '▶ Écouter cet album' : 'Chercher sur Deezer ↗';
+    if (document.activeElement !== curseur || !saisie) curseur.value = c0;
+    const slug = location.pathname.split('/').pop().replace('.html', '');
+    $('d-coeur').dataset.fav = JSON.stringify({ k: 'album', id: `album:${slug}:${a.a}:${a.t}`, t: a.t, s: `${artiste}, ${a.a}`, u: `musiciens/${slug}.html#discographie`, d: lienDe(a), img: slug });
+    Favoris.maj();
+    $('d-prec').disabled = !c0;
+    $('d-suiv').disabled = c0 === albums.length - 1;
+  }
+}
+function glisse() {
+  if (saisie) { bouge = false; return; }
+  const d = but - pos;
+  if (calme || Math.abs(d) < .002) { pos = but; dessiner(); bouge = false; return; }
+  pos += d * .16;
+  dessiner();
+  requestAnimationFrame(glisse);
+}
+function aller(i) {
+  but = Math.max(0, Math.min(albums.length - 1, Math.round(i)));
+  if (!bouge) { bouge = true; requestAnimationFrame(glisse); }
+}
+function ecouter() {
+  const a = albums[but], lien = lienDe(a);
+  if (!a.d) { open(lien, '_blank', 'noopener'); return; }
+  const an = document.createElement('span');
+  an.textContent = a.a;
+  $('e-titre').replaceChildren(a.t + ' ', an);
+  $('e-pourquoi').textContent = a.p ? pourquoi : '';
+  $('e-lien').href = lien;
+  let o = $('o-album');
+  if (!o) {
+    o = Object.assign(document.createElement('button'), { type: 'button', id: 'o-album' });
+    o.addEventListener('click', () => choisir(o));
+    onglets.unshift(o);
+    document.querySelector('.onglets').prepend(o);
+  }
+  o.textContent = a.p ? 'L’album phare' : a.t;
+  o.dataset.src = 'https://widget.deezer.com/widget/dark/album/' + a.d;
+  o.dataset.link = lien;
+  choisir(o);
+  zone.scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'center' });
+}
+flux.addEventListener('pointerdown', e => {
+  saisie = { x: e.clientX, x0: e.clientX, pos, v: 0, t: e.timeStamp };
+  flux.setPointerCapture(e.pointerId);
+});
+flux.addEventListener('pointermove', e => {
+  if (!saisie) return;
+  const echelle = flux.clientHeight * .38, dt = Math.max(1, e.timeStamp - saisie.t);
+  saisie.v = .7 * saisie.v + .3 * (saisie.x - e.clientX) / dt;
+  saisie.x = e.clientX;
+  saisie.t = e.timeStamp;
+  pos = Math.max(-.4, Math.min(albums.length - .6, saisie.pos + (saisie.x0 - e.clientX) / echelle));
+  dessiner();
+});
+flux.addEventListener('pointerup', e => {
+  if (!saisie) return;
+  const s = saisie, touche = Math.abs(e.clientX - s.x0) < 6;
+  saisie = null;
+  if (!touche) { aller(pos + Math.max(-6, Math.min(6, s.v * 2.4))); return; }
+  const c = document.elementsFromPoint(e.clientX, e.clientY).map(x => x.closest('.pochette')).find(Boolean);
+  if (!c) return aller(pos);
+  if (+c.dataset.i === Math.round(pos)) ecouter(); else aller(+c.dataset.i);
+});
+flux.addEventListener('pointercancel', () => { saisie = null; aller(pos); });
+flux.addEventListener('keydown', e => {
+  const i = { ArrowLeft: but - 1, ArrowRight: but + 1, Home: 0, End: albums.length - 1 }[e.key];
+  if (i !== undefined) { e.preventDefault(); aller(i); }
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ecouter(); }
+});
+flux.addEventListener('dragstart', e => e.preventDefault());
+curseur.addEventListener('input', () => aller(+curseur.value));
+$('d-prec').addEventListener('click', () => aller(but - 1));
+$('d-suiv').addEventListener('click', () => aller(but + 1));
+$('d-ecouter').addEventListener('click', ecouter);
+addEventListener('resize', dessiner);
+if (albums.length < 2) document.querySelector('.pilote').hidden = true;
+dessiner();

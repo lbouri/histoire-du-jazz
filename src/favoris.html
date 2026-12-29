@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes favoris · Jazz, un siècle de liberté</title>
+<meta name="description" content="Les musiciens, albums et morceaux que vous avez mis de côté.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/polices/polices.css">
+<link rel="stylesheet" href="assets/musicien.css">
+<link rel="stylesheet" href="assets/favoris.css">
+</head>
+<body class="favoris" style="--c:#e2467a">
+<nav aria-label="Navigation"><a class="logo" href="index.html"><img src="assets/logo.svg" alt="" width="34" height="34">Jazz</a><a href="index.html#musiciens">Les grands noms</a><a href="index.html#carte">Les courants</a></nav>
+<main>
+<header class="entete"><h1 class="moyen">Mes favoris</h1><p class="note">Gardés dans ce navigateur, sur cet appareil. Rien n’est envoyé. Pour les retrouver partout, ouvrez-les dans Deezer et ajoutez-les à vos coups de cœur.</p></header>
+<div id="liste"></div>
+<section class="rien" id="rien" hidden><p class="hook">Rien ici pour l’instant. Touchez un cœur sur un musicien, un album ou un morceau.</p><a class="btn" href="index.html#musiciens">Voir les <!--NB--> grands noms</a></section>
+</main>
+<footer><p>© 2026 Laurent Bouri. Aucun compte, aucun cookie pour cette page.</p></footer>
+<script src="assets/favoris.js"></script>
+<script>
+const TYPES = { artiste: 'Musiciens et groupes', album: 'Albums', titre: 'Morceaux' };
+function afficher() {
+  const l = Favoris.lire(), liste = document.getElementById('liste');
+  document.getElementById('rien').hidden = l.length > 0;
+  liste.replaceChildren();
+  for (const [k, nom] of Object.entries(TYPES)) {
+    const ici = l.filter(f => f.k === k);
+    if (!ici.length) continue;
+    const s = document.createElement('section'), h = document.createElement('h2'), u = document.createElement('ul');
+    h.textContent = nom;
+    u.className = 'fav';
+    for (const f of ici) {
+      const li = document.createElement('li'), t = document.createElement('div'), a = document.createElement('a'), p = document.createElement('p'), d = document.createElement('a'), b = document.createElement('button');
+      if (/^[\w-]+$/.test(f.img || '')) {
+        const i = document.createElement('img');
+        i.src = 'assets/pochettes/' + f.img + '.svg';
+        i.alt = '';
+        li.append(i);
+      }
+      a.textContent = f.t;
+      a.href = /^(musiciens\/[\w-]+\.html|index\.html)(#[\w-]+)?$/.test(f.u) ? f.u : 'index.html';
+      p.textContent = f.s || '';
+      t.append(a, p);
+      li.append(t);
+      if (/^https:\/\/(www\.deezer\.com|commons\.wikimedia\.org)\//.test(f.d || '')) {
+        d.href = f.d;
+        d.target = '_blank';
+        d.rel = 'noopener';
+        d.className = 'ouvrir';
+        d.textContent = f.d.includes('deezer') ? 'Deezer ↗' : 'Écouter ↗';
+        li.append(d);
+      }
+      b.type = 'button';
+      b.className = 'coeur';
+      b.dataset.fav = JSON.stringify(f);
+      li.append(b);
+      u.append(li);
+    }
+    s.append(h, u);
+    liste.append(s);
+  }
+  Favoris.maj();
+}
+document.addEventListener('click', e => { if (e.target.closest('#liste .coeur')) afficher(); });
+addEventListener('storage', afficher);
+afficher();
+</script>
+</body>
+</html>

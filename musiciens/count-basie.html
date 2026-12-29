@@ -13,16 +13,18 @@
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/polices/polices.css">
 <link rel="stylesheet" href="../assets/musicien.css">
+<link rel="stylesheet" href="../assets/favoris.css">
 </head>
 <body style="--c:#e8b12c">
-<nav aria-label="Navigation"><a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="" width="34" height="34">Jazz</a><a href="../index.html#musiciens">Tous les noms</a><a href="../index.html#swing">Chapitre 5 · Swing</a></nav>
+<nav aria-label="Navigation"><a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="" width="34" height="34">Jazz</a><a href="../index.html#musiciens">Tous les noms</a><a href="../favoris.html">♥<span class="nb-fav"></span><span class="sr"> Mes favoris</span></a><a href="../index.html#swing">Chapitre 5 · Swing</a></nav>
 <main>
 <header class="top">
  <div class="who">
   <p class="meta">Piano, orchestre · 1904–1984</p>
   <h1 class="court">Count Basie</h1>
   <p class="hook">Trois notes bien placées, et tout l’orchestre décolle.</p>
-  <a class="btn" href="#album">▶ Écouter l’album</a>
+  <a class="btn" href="#album">▶ Écouter l’album</a> <button type="button" class="coeur" aria-pressed="false" data-fav="{&quot;k&quot;: &quot;artiste&quot;, &quot;id&quot;: &quot;artiste:count-basie&quot;, &quot;t&quot;: &quot;Count Basie&quot;, &quot;s&quot;: &quot;Piano, orchestre, 1904–1984&quot;, &quot;u&quot;: &quot;musiciens/count-basie.html&quot;, &quot;d&quot;: &quot;https://www.deezer.com/artist/7306&quot;, &quot;img&quot;: &quot;count-basie&quot;}"></button>
+  <p class="courants"><a href="../courants/swing.html" style="--k:#2fb39b">Swing</a></p>
  </div>
  <figure>
   <div class="scene" id="scene" tabindex="0" role="img" aria-label="Pochette originale de l’album The Atomic Mr. Basie en trois dimensions. Flèches gauche et droite pour la faire tourner.">
@@ -43,22 +45,28 @@
 <section class="anecdotes"><h2>Le saviez-vous ?</h2><ul><li><h3>Comte par la radio</h3><p>Un animateur, trouvant « Bill Basie » trop banal, l’anoblit en direct pour qu’il rejoigne le Duke.</p></li><li><h3>Pionnier des Grammy</h3><p>À la toute première cérémonie, en 1959, Ella Fitzgerald et lui sont les premiers artistes noirs récompensés.</p></li></ul></section>
 <details class="plus"><summary><span>En savoir plus</span></summary>
  <div class="cols"><section class="histoire"><h2>La suite de l’histoire</h2><p>À Kansas City, les orchestres jouent sans partition, à force de phrases courtes et répétées, les riffs. Basie en fait un art. Dans les années 1930, son orchestre compte Lester Young au saxophone et Billie Holiday au chant. Vingt ans plus tard, il repart avec une nouvelle formation, plus écrite, qu’on surnommera le « Nouveau Testament ». Elle accompagnera Ella Fitzgerald et Frank Sinatra.</p></section>
- <section><h2>En quatre dates</h2><ol><li><b>1935</b><span>Il monte son orchestre à Kansas City</span></li><li><b>1937</b><span><em>One O’Clock Jump</em></span></li><li><b>1955</b><span><em>April in Paris</em></span></li><li><b>1966</b><span><em>Sinatra at the Sands</em></span></li></ol></section></div>
+ <section><h2>Quatre dates qui comptent</h2><ol><li><b>1935</b><div><h3>Il monte son orchestre à Kansas City</h3><p>À la mort de son chef, Bennie Moten, il réunit les meilleurs musiciens de la ville. Neuf hommes, presque aucune partition.</p></div></li><li><b>1937</b><div><h3><em>One O’Clock Jump</em></h3><p>Un riff, puis un autre, puis un autre. Ce morceau improvisé en fin de soirée devient l’indicatif de l’orchestre.</p></div></li><li><b>1955</b><div><h3><em>April in Paris</em></h3><p>Nouvel orchestre, nouveaux arrangements, et un final à répétition qui fait rire le monde entier.</p></div></li><li><b>1966</b><div><h3><em>Sinatra at the Sands</em></h3><p>Las Vegas, un orchestre lancé à pleine vapeur et Sinatra détendu. L’arrangeur est un jeune homme nommé Quincy Jones.</p></div></li></ol></section></div>
  <section class="anecdotes"><h2>Encore deux anecdotes</h2><ul><li><h3>Un tube nommé par la pendule</h3><p><em>One O’Clock Jump</em> devait s’appeler <em>Blue Ball</em>, un titre jugé trop osé à la radio. On regarda l’heure et on changea.</p></li><li><h3>Encore une fois !</h3><p>À la fin d’<em>April in Paris</em>, il ordonne de reprendre. Puis encore une. Le public attendait ce gag tous les soirs.</p></li></ul></section>
 </details>
-<section class="ecoute" id="album">
- <div><h2>À écouter</h2><p class="titre">The Atomic Mr. Basie <span>1958</span></p><p>Un orchestre réglé comme une horloge et puissant comme une explosion. L’album de swing à mettre en premier.</p>
- <p class="liens"><a class="btn" href="https://www.deezer.com/album/301820" target="_blank" rel="noopener">Album entier sur Deezer</a><a class="btn vide" href="https://www.deezer.com/artist/7306" target="_blank" rel="noopener">Toute la discographie</a></p>
- <p class="note">Le lecteur joue des extraits de 30 secondes, souvent même si vous êtes connecté à Deezer : beaucoup de navigateurs lui cachent votre session. Pour les titres entiers, passez par les boutons ci-dessus.</p></div>
- <div><div class="onglets" role="group" aria-label="Choix du lecteur">
-  <button type="button" aria-pressed="true" data-src="https://widget.deezer.com/widget/dark/album/301820" data-link="https://www.deezer.com/album/301820">L’album phare</button>
-  <button type="button" aria-pressed="false" data-src="https://widget.deezer.com/widget/dark/artist/7306/top_tracks" data-link="https://www.deezer.com/artist/7306">Ses titres les plus connus</button></div>
- <div class="lecteur" id="lecteur"></div></div>
+<section class="disco" id="discographie"><h2>La discographie <span>46</span></h2>
+ <p class="note">Glissez de gauche à droite, touchez une pochette, écoutez.</p>
+ <div class="flux" id="flux" tabindex="0" role="listbox" aria-label="Albums de Count Basie, du plus ancien au plus récent" style="--img:url(../assets/pochettes/count-basie.svg)"></div>
+ <div class="choisi" aria-live="polite"><b id="d-titre"></b><span id="d-annee"></span></div>
+ <div class="pilote"><button type="button" id="d-prec" aria-label="Album précédent">←</button><input type="range" id="d-curseur" min="0" value="0" aria-label="Se déplacer dans la discographie"><button type="button" id="d-suiv" aria-label="Album suivant">→</button></div>
+ <p class="action"><button type="button" class="btn" id="d-ecouter">▶ Écouter cet album</button> <button type="button" class="coeur" id="d-coeur" aria-pressed="false" data-fav="{&quot;id&quot;:&quot;&quot;,&quot;t&quot;:&quot;&quot;}"></button></p>
+ <script type="application/json" id="albums">[{"t":"Basie Roars Again","a":1956},{"t":"King of Swing","a":1956},{"t":"Pop Goes The Basie","a":1956,"d":6545953},{"t":"Basie Rides Again","a":1957},{"t":"Basie Plays Hefti","a":1958},{"t":"Sing Along With Basie","a":1958},{"t":"The Atomic Mr. Basie","a":1958,"d":301820,"p":1},{"t":"Basie & Eckstine Incorporated","a":1959},{"t":"Count Basie and His Orchestra Swings / Tony Bennett Sings","a":1959,"d":325131},{"t":"Just The Blues","a":1960},{"t":"String Along With Basie","a":1960},{"t":"The Count!","a":1960},{"t":"Count Basie / Sarah Vaughan","a":1961},{"t":"First Time! The Count Meets the Duke","a":1961},{"t":"Basie Picks the Winners","a":1965},{"t":"Big Band Scene '65","a":1965},{"t":"Count At The Organ","a":1965},{"t":"Sammy Davis & Count Basie: Our Shining Hour","a":1965},{"t":"Arthur Prysock / Count Basie","a":1966},{"t":"Basie Swingin' Voices Singin'","a":1966},{"t":"Inside Basie Outside","a":1966},{"t":"Count Basie Captures Walt Disney's The Happiest Millionaire","a":1967},{"t":"Manufacturers of Soul","a":1968},{"t":"The Board of Directors","a":1968,"d":10522626},{"t":"The Board of Directors Annual Report","a":1968,"d":10297354},{"t":"Count Basie + Voices","a":1972},{"t":"From Broadway To Paris","a":1973},{"t":"The Songs of Bessie Smith","a":1973},{"t":"The Bosses","a":1974},{"t":"Basie Jam","a":1975},{"t":"Sixteen Great Performances","a":1975},{"t":"“Satch” and “Josh”","a":1975},{"t":"Basie & Zoot","a":1976},{"t":"Grand Concert gravé en 1945","a":1977},{"t":"The Gifted Ones","a":1979},{"t":"Kansas City Shout","a":1980},{"t":"Kansas City 6","a":1981},{"t":"Bing ’n Basie","a":1986},{"t":"Get Together","a":1986},{"t":"Mostly Blues...and Some Others","a":1986},{"t":"Yessir, That's My Baby","a":1986},{"t":"Autumn in Paris","a":1988},{"t":"Basie and Friends","a":1988},{"t":"Basie Boogie","a":1989},{"t":"Count Basie Jam / Montreux '77","a":1989},{"t":"One O'Clock Jump","a":1989}]</script>
 </section>
-<section class="suite"><h2>Dans la même veine</h2><ul><li data-g="swing"><a href="duke-ellington.html" style="--c:#2fb39b"><img src="../assets/pochettes/duke-ellington.svg" alt="" width="400" height="400" loading="lazy"><b>Duke Ellington</b><span>Piano, orchestre</span></a></li><li data-g="swing"><a href="billie-holiday.html" style="--c:#c0577a"><img src="../assets/pochettes/billie-holiday.svg" alt="" width="400" height="400" loading="lazy"><b>Billie Holiday</b><span>Chant</span></a></li><li data-g="moderne"><a href="charlie-parker.html" style="--c:#4d86ff"><img src="../assets/pochettes/charlie-parker.svg" alt="" width="400" height="400" loading="lazy"><b>Charlie Parker</b><span>Saxophone alto</span></a></li></ul></section>
+<section class="ecoute" id="album">
+ <div><h2>À écouter</h2><p class="titre" id="e-titre">The Atomic Mr. Basie <span>1958</span></p><p id="e-pourquoi">Un orchestre réglé comme une horloge et puissant comme une explosion. L’album de swing à mettre en premier.</p>
+ <p class="liens"><a class="btn" id="e-lien" href="https://www.deezer.com/album/301820" target="_blank" rel="noopener">Album entier sur Deezer</a><a class="btn vide" href="https://www.deezer.com/artist/7306" target="_blank" rel="noopener">Sa page sur Deezer</a></p>
+ <p class="note">Le lecteur joue des extraits de 30 secondes, souvent même si vous êtes connecté à Deezer : beaucoup de navigateurs lui cachent votre session. Pour les titres entiers, passez par les boutons ci-dessus.</p></div>
+ <div><div class="onglets" role="group" aria-label="Choix du lecteur"><button type="button" id="o-album" aria-pressed="true" data-src="https://widget.deezer.com/widget/dark/album/301820" data-link="https://www.deezer.com/album/301820">L’album phare</button><button type="button" aria-pressed="false" data-src="https://widget.deezer.com/widget/dark/artist/7306/top_tracks" data-link="https://www.deezer.com/artist/7306">Ses titres les plus connus</button></div><div class="lecteur" id="lecteur"></div></div>
+</section>
+<section class="suite"><h2>Dans la même veine</h2><ul><li data-g="swing" data-k="swing"><a href="duke-ellington.html" style="--c:#2fb39b"><img src="../assets/pochettes/duke-ellington.svg" alt="" width="400" height="400" loading="lazy"><b>Duke Ellington</b><span>Piano, orchestre</span></a></li><li data-g="swing" data-k="swing"><a href="billie-holiday.html" style="--c:#c0577a"><img src="../assets/pochettes/billie-holiday.svg" alt="" width="400" height="400" loading="lazy"><b>Billie Holiday</b><span>Chant</span></a></li><li data-g="moderne" data-k="bebop"><a href="charlie-parker.html" style="--c:#4d86ff"><img src="../assets/pochettes/charlie-parker.svg" alt="" width="400" height="400" loading="lazy"><b>Charlie Parker</b><span>Saxophone alto</span></a></li></ul></section>
 </main>
-<footer><a href="duke-ellington.html">← Duke Ellington</a><a href="billie-holiday.html">Billie Holiday →</a>
-<p>© 2026 Laurent Bouri, textes et pochettes originaux. La musique est diffusée par le lecteur officiel de Deezer, qui peut déposer des cookies.</p></footer>
+<footer><a href="duke-ellington.html">← Duke Ellington</a><a href="coleman-hawkins.html">Coleman Hawkins →</a>
+<p>© 2026 Laurent Bouri, textes et pochettes originaux. Discographie : MusicBrainz (CC0), albums studio. La musique est diffusée par le lecteur officiel de Deezer, qui peut déposer des cookies.</p></footer>
+<script src="../assets/favoris.js"></script>
 <script src="../assets/musicien.js"></script>
 </body>
 </html>

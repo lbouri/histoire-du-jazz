@@ -13,16 +13,18 @@
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/polices/polices.css">
 <link rel="stylesheet" href="../assets/musicien.css">
+<link rel="stylesheet" href="../assets/favoris.css">
 </head>
 <body style="--c:#5b7cff">
-<nav aria-label="Navigation"><a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="" width="34" height="34">Jazz</a><a href="../index.html#musiciens">Tous les noms</a><a href="../index.html#modal">Chapitre 11 · Modal</a></nav>
+<nav aria-label="Navigation"><a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="" width="34" height="34">Jazz</a><a href="../index.html#musiciens">Tous les noms</a><a href="../favoris.html">♥<span class="nb-fav"></span><span class="sr"> Mes favoris</span></a><a href="../index.html#modal">Chapitre 11 · Modal</a></nav>
 <main>
 <header class="top">
  <div class="who">
   <p class="meta">Trompette · 1926–1991</p>
   <h1 class="court">Miles Davis</h1>
   <p class="hook">Il a changé le cours du jazz. Plusieurs fois.</p>
-  <a class="btn" href="#album">▶ Écouter l’album</a>
+  <a class="btn" href="#album">▶ Écouter l’album</a> <button type="button" class="coeur" aria-pressed="false" data-fav="{&quot;k&quot;: &quot;artiste&quot;, &quot;id&quot;: &quot;artiste:miles-davis&quot;, &quot;t&quot;: &quot;Miles Davis&quot;, &quot;s&quot;: &quot;Trompette, 1926–1991&quot;, &quot;u&quot;: &quot;musiciens/miles-davis.html&quot;, &quot;d&quot;: &quot;https://www.deezer.com/artist/1910&quot;, &quot;img&quot;: &quot;miles-davis&quot;}"></button>
+  <p class="courants"><a href="../courants/cool.html" style="--k:#7cc4e8">Cool</a><a href="../courants/modal.html" style="--k:#8c86ff">Modal</a></p>
  </div>
  <figure>
   <div class="scene" id="scene" tabindex="0" role="img" aria-label="Pochette originale de l’album Kind of Blue en trois dimensions. Flèches gauche et droite pour la faire tourner.">
@@ -43,22 +45,28 @@
 <section class="anecdotes"><h2>Le saviez-vous ?</h2><ul><li><h3>Une nuit à Paris</h3><p>En 1957, il improvise la musique d’<em>Ascenseur pour l’échafaud</em> en regardant les images du film défiler.</p></li><li><h3>Miles et Juliette</h3><p>En 1949, il tombe amoureux de Juliette Gréco. Il dira avoir découvert à Paris ce que c’était d’être traité comme un homme.</p></li></ul></section>
 <details class="plus"><summary><span>En savoir plus</span></summary>
  <div class="cols"><section class="histoire"><h2>La suite de l’histoire</h2><p>Au début des années 1950, l’héroïne manque de le détruire. Il s’en libère, revient au festival de Newport en 1955 et signe un contrat en or. S’ouvrent dix années parfaites, de <em>Kind of Blue</em> au quintette avec Herbie Hancock et Wayne Shorter. Puis il branche tout. Après un long silence, de 1975 à 1980, il revient en star, couleurs vives et lunettes noires, et reprend même Cyndi Lauper.</p></section>
- <section><h2>En quatre dates</h2><ol><li><b>1949</b><span>Les séances de <em>Birth of the Cool</em></span></li><li><b>1959</b><span><em>Kind of Blue</em></span></li><li><b>1970</b><span><em>Bitches Brew</em></span></li><li><b>1986</b><span><em>Tutu</em></span></li></ol></section></div>
+ <section><h2>Quatre dates qui comptent</h2><ol><li><b>1949</b><div><h3>Les séances de <em>Birth of the Cool</em></h3><p>Neuf musiciens, un cor, un tuba, et beaucoup d’espace. Le groupe ne joue presque pas en public, mais tout le monde retient la leçon.</p></div></li><li><b>1959</b><div><h3><em>Kind of Blue</em></h3><p>Il apporte des bouts de papier au lieu de partitions. Presque tout est joué pour la première fois devant le micro.</p></div></li><li><b>1970</b><div><h3><em>Bitches Brew</em></h3><p>Trois pianos électriques, deux basses, du montage au ciseau. Les puristes crient au scandale. Il gagne la génération du rock.</p></div></li><li><b>1986</b><div><h3><em>Tutu</em></h3><p>Des machines, une production impeccable signée Marcus Miller, et une trompette toujours aussi seule. Son grand disque des années 1980.</p></div></li></ol></section></div>
  <section class="anecdotes"><h2>Encore deux anecdotes</h2><ul><li><h3>La voix brisée</h3><p>Son murmure rauque vient d’une opération de la gorge. Il devait se taire quelques jours ; il s’est mis en colère trop tôt.</p></li><li><h3>Miles peintre</h3><p>Dans les années 1980, il peint presque autant qu’il joue. Certaines de ses toiles ont orné ses propres albums.</p></li></ul></section>
 </details>
-<section class="ecoute" id="album">
- <div><h2>À écouter</h2><p class="titre">Kind of Blue <span>1959</span></p><p>Deux séances, presque pas de répétition, et l’un des albums de jazz les plus vendus de tous les temps. Si vous n’en écoutez qu’un, c’est celui-ci.</p>
- <p class="liens"><a class="btn" href="https://www.deezer.com/album/262078" target="_blank" rel="noopener">Album entier sur Deezer</a><a class="btn vide" href="https://www.deezer.com/artist/1910" target="_blank" rel="noopener">Toute la discographie</a></p>
- <p class="note">Le lecteur joue des extraits de 30 secondes, souvent même si vous êtes connecté à Deezer : beaucoup de navigateurs lui cachent votre session. Pour les titres entiers, passez par les boutons ci-dessus.</p></div>
- <div><div class="onglets" role="group" aria-label="Choix du lecteur">
-  <button type="button" aria-pressed="true" data-src="https://widget.deezer.com/widget/dark/album/262078" data-link="https://www.deezer.com/album/262078">L’album phare</button>
-  <button type="button" aria-pressed="false" data-src="https://widget.deezer.com/widget/dark/artist/1910/top_tracks" data-link="https://www.deezer.com/artist/1910">Ses titres les plus connus</button></div>
- <div class="lecteur" id="lecteur"></div></div>
+<section class="disco" id="discographie"><h2>La discographie <span>46</span></h2>
+ <p class="note">Glissez de gauche à droite, touchez une pochette, écoutez.</p>
+ <div class="flux" id="flux" tabindex="0" role="listbox" aria-label="Albums de Miles Davis, du plus ancien au plus récent" style="--img:url(../assets/pochettes/miles-davis.svg)"></div>
+ <div class="choisi" aria-live="polite"><b id="d-titre"></b><span id="d-annee"></span></div>
+ <div class="pilote"><button type="button" id="d-prec" aria-label="Album précédent">←</button><input type="range" id="d-curseur" min="0" value="0" aria-label="Se déplacer dans la discographie"><button type="button" id="d-suiv" aria-label="Album suivant">→</button></div>
+ <p class="action"><button type="button" class="btn" id="d-ecouter">▶ Écouter cet album</button> <button type="button" class="coeur" id="d-coeur" aria-pressed="false" data-fav="{&quot;id&quot;:&quot;&quot;,&quot;t&quot;:&quot;&quot;}"></button></p>
+ <script type="application/json" id="albums">[{"t":"Modern Jazz Trumpets","a":1951},{"t":"The New Sounds","a":1951},{"t":"Young Man With a Horn","a":1952,"d":66606132},{"t":"Blue Period","a":1953},{"t":"Miles Davis, Vol. 2","a":1953},{"t":"The Compositions of Al Cohn","a":1953},{"t":"Miles Davis With Sonny Rollins","a":1954},{"t":"Vol. 3","a":1954},{"t":"Blue Moods","a":1955,"d":118516},{"t":"Miles Davis and Milt Jackson Quintet / Sextet","a":1955},{"t":"The Musings of Miles","a":1955},{"t":"Blue Haze","a":1956,"d":118526},{"t":"Collectors’ Items","a":1956,"d":120224},{"t":"Dig","a":1956,"d":662295},{"t":"Bags’ Groove","a":1957,"d":164818422},{"t":"Miles Ahead","a":1957,"d":1211188},{"t":"’Round About Midnight","a":1957},{"t":"Milestones","a":1958,"d":7096742},{"t":"Porgy and Bess","a":1958,"d":39803981},{"t":"Kind of Blue","a":1959,"d":262078,"p":1},{"t":"Miles Davis and the Modern Jazz Giants","a":1959},{"t":"Sketches of Spain","a":1960,"d":7496510},{"t":"Quiet Nights","a":1963},{"t":"Seven Steps to Heaven","a":1963},{"t":"E.S.P.","a":1965},{"t":"Sorcerer","a":1967,"d":64835872},{"t":"Miles in the Sky","a":1968},{"t":"Nefertiti","a":1968,"d":395630197},{"t":"Filles de Kilimanjaro","a":1969,"d":7498882},{"t":"In a Silent Way","a":1969,"d":1210678},{"t":"Bitches Brew","a":1970,"d":645702},{"t":"On the Corner","a":1972},{"t":"Big Fun","a":1974},{"t":"Get Up With It","a":1974,"d":1211185},{"t":"Water Babies","a":1976},{"t":"The Man With the Horn","a":1981,"d":6919003},{"t":"Star People","a":1983,"d":377854787},{"t":"Decoy","a":1984},{"t":"You’re Under Arrest","a":1985,"d":121293},{"t":"Tutu","a":1986,"d":80531},{"t":"Amandla","a":1989},{"t":"Aura","a":1989,"d":1408167},{"t":"Doo‐Bop","a":1992},{"t":"Spring","a":1992},{"t":"Social Music","a":1994},{"t":"What I Say? Volume 1","a":1994}]</script>
 </section>
-<section class="suite"><h2>Dans la même veine</h2><ul><li data-g="moderne"><a href="john-coltrane.html" style="--c:#8c86ff"><img src="../assets/pochettes/john-coltrane.svg" alt="" width="400" height="400" loading="lazy"><b>John Coltrane</b><span>Saxophone</span></a></li><li data-g="moderne"><a href="bill-evans.html" style="--c:#a9b8e8"><img src="../assets/pochettes/bill-evans.svg" alt="" width="400" height="400" loading="lazy"><b>Bill Evans</b><span>Piano</span></a></li><li data-g="libre"><a href="herbie-hancock.html" style="--c:#b866e8"><img src="../assets/pochettes/herbie-hancock.svg" alt="" width="400" height="400" loading="lazy"><b>Herbie Hancock</b><span>Piano, claviers</span></a></li></ul></section>
+<section class="ecoute" id="album">
+ <div><h2>À écouter</h2><p class="titre" id="e-titre">Kind of Blue <span>1959</span></p><p id="e-pourquoi">Deux séances, presque pas de répétition, et l’un des albums de jazz les plus vendus de tous les temps. Si vous n’en écoutez qu’un, c’est celui-ci.</p>
+ <p class="liens"><a class="btn" id="e-lien" href="https://www.deezer.com/album/262078" target="_blank" rel="noopener">Album entier sur Deezer</a><a class="btn vide" href="https://www.deezer.com/artist/1910" target="_blank" rel="noopener">Sa page sur Deezer</a></p>
+ <p class="note">Le lecteur joue des extraits de 30 secondes, souvent même si vous êtes connecté à Deezer : beaucoup de navigateurs lui cachent votre session. Pour les titres entiers, passez par les boutons ci-dessus.</p></div>
+ <div><div class="onglets" role="group" aria-label="Choix du lecteur"><button type="button" id="o-album" aria-pressed="true" data-src="https://widget.deezer.com/widget/dark/album/262078" data-link="https://www.deezer.com/album/262078">L’album phare</button><button type="button" aria-pressed="false" data-src="https://widget.deezer.com/widget/dark/artist/1910/top_tracks" data-link="https://www.deezer.com/artist/1910">Ses titres les plus connus</button></div><div class="lecteur" id="lecteur"></div></div>
+</section>
+<section class="suite"><h2>Dans la même veine</h2><ul><li data-g="moderne" data-k="modal free"><a href="john-coltrane.html" style="--c:#8c86ff"><img src="../assets/pochettes/john-coltrane.svg" alt="" width="400" height="400" loading="lazy"><b>John Coltrane</b><span>Saxophone</span></a></li><li data-g="moderne" data-k="modal"><a href="bill-evans.html" style="--c:#a9b8e8"><img src="../assets/pochettes/bill-evans.svg" alt="" width="400" height="400" loading="lazy"><b>Bill Evans</b><span>Piano</span></a></li><li data-g="libre" data-k="fusion hip-hop"><a href="herbie-hancock.html" style="--c:#b866e8"><img src="../assets/pochettes/herbie-hancock.svg" alt="" width="400" height="400" loading="lazy"><b>Herbie Hancock</b><span>Piano, claviers</span></a></li></ul></section>
 </main>
-<footer><a href="thelonious-monk.html">← Thelonious Monk</a><a href="john-coltrane.html">John Coltrane →</a>
-<p>© 2026 Laurent Bouri, textes et pochettes originaux. La musique est diffusée par le lecteur officiel de Deezer, qui peut déposer des cookies.</p></footer>
+<footer><a href="oscar-peterson.html">← Oscar Peterson</a><a href="john-coltrane.html">John Coltrane →</a>
+<p>© 2026 Laurent Bouri, textes et pochettes originaux. Discographie : MusicBrainz (CC0), albums studio. La musique est diffusée par le lecteur officiel de Deezer, qui peut déposer des cookies.</p></footer>
+<script src="../assets/favoris.js"></script>
 <script src="../assets/musicien.js"></script>
 </body>
 </html>

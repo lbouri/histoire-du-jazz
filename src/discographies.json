@@ -1,0 +1,10884 @@
+{
+"Louis Armstrong": {
+"nom": "Louis Armstrong",
+"debut": "1901-08-04",
+"fin": "1971-07-06",
+"mbid": "eea8a864-fcda-4602-9569-38ab446decd6",
+"deezer": 2337,
+"albums": [
+{
+"t": "Louis and Earl",
+"a": 1941
+},
+{
+"t": "Paris 1934",
+"a": 1947
+},
+{
+"t": "Louis Armstrong Plays W.C. Handy",
+"a": 1954,
+"d": 1210926
+},
+{
+"t": "Satch Plays Fats: A Tribute to the Immortal Fats Waller",
+"a": 1955
+},
+{
+"t": "Ella and Louis",
+"a": 1956
+},
+{
+"t": "Ella and Louis Again",
+"a": 1957
+},
+{
+"t": "Louis Armstrong Meets Oscar Peterson",
+"a": 1957,
+"d": 70498462
+},
+{
+"t": "Louis and the Angels",
+"a": 1957,
+"d": 239558
+},
+{
+"t": "Porgy & Bess",
+"a": 1957,
+"d": 70494692
+},
+{
+"t": "Louis Under the Stars",
+"a": 1958,
+"d": 8929117
+},
+{
+"t": "Louis and the Good Book",
+"a": 1958
+},
+{
+"t": "Satchmo in Style",
+"a": 1958,
+"d": 241708
+},
+{
+"t": "Bing & Satchmo",
+"a": 1960,
+"d": 361916
+},
+{
+"t": "I’ve Got the World on a String",
+"a": 1960
+},
+{
+"t": "Louie and the Dukes of Dixieland",
+"a": 1960
+},
+{
+"t": "Recording Together for the First Time",
+"a": 1961
+},
+{
+"t": "The Great Reunion",
+"a": 1963,
+"d": 8430122
+},
+{
+"t": "Hello, Dolly!",
+"a": 1964,
+"d": 69934662
+},
+{
+"t": "Disney Songs the Satchmo Way",
+"a": 1968,
+"d": 6436888
+},
+{
+"t": "I Will Wait for You",
+"a": 1968,
+"d": 415988627
+},
+{
+"t": "What a Wonderful World",
+"a": 1968
+},
+{
+"t": "Louis Armstrong and His Friends",
+"a": 1970,
+"d": 7872725
+},
+{
+"t": "Louis ‘Country & Western’ Armstrong",
+"a": 1970,
+"d": 279606872
+},
+{
+"t": "The Definitive Album by Louis Armstrong",
+"a": 1970
+},
+{
+"t": "Jazz do it",
+"a": 1995
+},
+{
+"t": "when the saints go marchin' in",
+"a": 1996
+},
+{
+"t": "Thanks A Million",
+"a": 2005,
+"d": 148676
+},
+{
+"t": "Bamboo Bridge",
+"a": 2015
+}
+]
+},
+"John Coltrane": {
+"nom": "John Coltrane",
+"debut": "1926-09-23",
+"fin": "1967-07-17",
+"mbid": "b625448e-bf4a-41c3-a421-72ad46cdb831",
+"deezer": 2449,
+"albums": [
+{
+"t": "Coltrane",
+"a": 1957,
+"d": 383862
+},
+{
+"t": "Interplay for 2 Trumpets and 2 Tenors",
+"a": 1957
+},
+{
+"t": "Mal/2",
+"a": 1957
+},
+{
+"t": "Mating Call",
+"a": 1957,
+"d": 123737
+},
+{
+"t": "Tenor Conclave",
+"a": 1957,
+"d": 65885932
+},
+{
+"t": "Blue Train",
+"a": 1958,
+"d": 7361859
+},
+{
+"t": "John Coltrane with the Red Garland Trio",
+"a": 1958,
+"d": 125074
+},
+{
+"t": "Soultrane",
+"a": 1958,
+"d": 10564351
+},
+{
+"t": "Wheelin’ & Dealin’",
+"a": 1958,
+"d": 805214591
+},
+{
+"t": "Cattin’ with Coltrane and Quinichette",
+"a": 1959
+},
+{
+"t": "The Cats",
+"a": 1959,
+"d": 384302
+},
+{
+"t": "The Ray Draper Quintet featuring John Coltrane",
+"a": 1959,
+"d": 255914
+},
+{
+"t": "Giant Steps",
+"a": 1960,
+"d": 173465852
+},
+{
+"t": "Soul Junction",
+"a": 1960
+},
+{
+"t": "Bags & Trane",
+"a": 1961
+},
+{
+"t": "Coltrane Jazz",
+"a": 1961,
+"d": 90422
+},
+{
+"t": "High Pressure",
+"a": 1961,
+"d": 316434397
+},
+{
+"t": "Lush Life",
+"a": 1961
+},
+{
+"t": "My Favorite Things",
+"a": 1961,
+"d": 316814747
+},
+{
+"t": "Olé Coltrane",
+"a": 1961,
+"d": 90488
+},
+{
+"t": "Settin’ the Pace",
+"a": 1961,
+"d": 104888
+},
+{
+"t": "Thelonious Monk with John Coltrane",
+"a": 1961
+},
+{
+"t": "Coltrane Plays the Blues",
+"a": 1962,
+"d": 15222467
+},
+{
+"t": "Dig It!",
+"a": 1962
+},
+{
+"t": "Standard Coltrane",
+"a": 1962,
+"d": 284162
+},
+{
+"t": "Dakar",
+"a": 1963,
+"d": 105002
+},
+{
+"t": "Duke Ellington & John Coltrane",
+"a": 1963,
+"d": 102689
+},
+{
+"t": "Impressions",
+"a": 1963,
+"d": 80672792
+},
+{
+"t": "John Coltrane and Johnny Hartman",
+"a": 1963,
+"d": 117187
+},
+{
+"t": "Kenny Burrell & John Coltrane",
+"a": 1963,
+"d": 12449448
+},
+{
+"t": "Stardust",
+"a": 1963,
+"d": 126052
+},
+{
+"t": "Black Pearls",
+"a": 1964,
+"d": 118545
+},
+{
+"t": "Coltrane’s Sound",
+"a": 1964,
+"d": 80981
+},
+{
+"t": "The Believer",
+"a": 1964,
+"d": 125583
+},
+{
+"t": "A Love Supreme",
+"a": 1965,
+"d": 823871261
+},
+{
+"t": "Ascension",
+"a": 1965
+},
+{
+"t": "Bahia",
+"a": 1965,
+"d": 118550
+},
+{
+"t": "The Dealers",
+"a": 1965
+},
+{
+"t": "The Last Trane",
+"a": 1965,
+"d": 125563
+},
+{
+"t": "Meditations",
+"a": 1966,
+"d": 286400
+},
+{
+"t": "The Avant-Garde",
+"a": 1966,
+"d": 86681
+},
+{
+"t": "Expression",
+"a": 1967,
+"d": 1681813
+},
+{
+"t": "Kulu Sé Mama",
+"a": 1967,
+"d": 123120
+},
+{
+"t": "Om",
+"a": 1967,
+"d": 1681815
+},
+{
+"t": "Cosmic Music",
+"a": 1968,
+"d": 1631499
+},
+{
+"t": "Selflessness, Featuring My Favorite Things",
+"a": 1968,
+"d": 1681817
+},
+{
+"t": "Transition",
+"a": 1970,
+"d": 6118305
+},
+{
+"t": "Sun Ship",
+"a": 1971,
+"d": 1681820
+},
+{
+"t": "Infinity",
+"a": 1972,
+"d": 1681821
+},
+{
+"t": "Interstellar Space",
+"a": 1974
+},
+{
+"t": "First Meditations (For Quartet)",
+"a": 1977,
+"d": 10790920
+},
+{
+"t": "Stellar Regions",
+"a": 1995
+},
+{
+"t": "Man Made Miles",
+"a": 1997
+},
+{
+"t": "Bassoon XX",
+"a": 2002
+},
+{
+"t": "Impressions of Coltrane",
+"a": 2006
+},
+{
+"t": "THE COMPLETE PRESTIGE RECORDINGS",
+"a": 2006
+},
+{
+"t": "Bach / Coltrane",
+"a": 2007,
+"d": 13893484
+},
+{
+"t": "Both Directions at Once: The Lost Album",
+"a": 2018,
+"d": 66644252
+},
+{
+"t": "The Lost 1965 Seattle Broadcast",
+"a": 2022
+},
+{
+"t": "Once in a While",
+"a": 2023
+}
+]
+},
+"Nina Simone": {
+"nom": "Nina Simone",
+"debut": "1933-02-21",
+"fin": "2003-04-21",
+"mbid": "2944824d-4c26-476f-a981-be849081942f",
+"deezer": 744,
+"albums": [
+{
+"t": "Little Girl Blue",
+"a": 1958,
+"d": 15484462
+},
+{
+"t": "The Amazing Nina Simone",
+"a": 1959,
+"d": 7077317
+},
+{
+"t": "Forbidden Fruit",
+"a": 1961,
+"d": 1543254
+},
+{
+"t": "Nina Simone Sings Ellington",
+"a": 1962,
+"d": 10272348
+},
+{
+"t": "Broadway Blues Ballads",
+"a": 1964
+},
+{
+"t": "Starring Nina Simone with George Wallington",
+"a": 1964
+},
+{
+"t": "I Put a Spell on You",
+"a": 1965,
+"d": 79884472
+},
+{
+"t": "Let It All Out",
+"a": 1965,
+"d": 80672172
+},
+{
+"t": "Pastel Blues",
+"a": 1965,
+"d": 80676782
+},
+{
+"t": "Nina Simone With Strings",
+"a": 1966,
+"d": 10513628
+},
+{
+"t": "Wild Is the Wind",
+"a": 1966,
+"d": 80672512
+},
+{
+"t": "High Priestess of Soul",
+"a": 1967
+},
+{
+"t": "Nina Simone Sings the Blues",
+"a": 1967
+},
+{
+"t": "Silk & Soul",
+"a": 1967
+},
+{
+"t": "Nina Simone and Piano!",
+"a": 1969
+},
+{
+"t": "To Love Somebody",
+"a": 1969,
+"d": 6532462
+},
+{
+"t": "Gifted & Black",
+"a": 1970
+},
+{
+"t": "Here Comes the Sun",
+"a": 1971,
+"d": 6532464
+},
+{
+"t": "Gospel According to Nina Simone",
+"a": 1973
+},
+{
+"t": "Baltimore",
+"a": 1978
+},
+{
+"t": "Fodder on My Wings",
+"a": 1982,
+"d": 138796292
+},
+{
+"t": "Nina’s Back",
+"a": 1985,
+"d": 557429132
+},
+{
+"t": "Suzanne",
+"a": 1990
+},
+{
+"t": "A Single Woman",
+"a": 1993,
+"d": 847512012
+}
+]
+},
+"Norah Jones": {
+"nom": "Norah Jones",
+"debut": "1979-03-30",
+"fin": null,
+"mbid": "985c709c-7771-4de3-9024-7bda29ebe3f9",
+"deezer": 810,
+"albums": [
+{
+"t": "Come Away With Me",
+"a": 2002,
+"d": 301783
+},
+{
+"t": "New York City",
+"a": 2003,
+"d": 6463671
+},
+{
+"t": "Stay With Me",
+"a": 2003
+},
+{
+"t": "Feels Like Home",
+"a": 2004,
+"d": 100448152
+},
+{
+"t": "The Ultimate Collection",
+"a": 2004
+},
+{
+"t": "Not Too Late",
+"a": 2006
+},
+{
+"t": "The Fall",
+"a": 2009,
+"d": 425251
+},
+{
+"t": "…Little Broken Hearts",
+"a": 2012,
+"d": 1700522
+},
+{
+"t": "Foreverly",
+"a": 2013,
+"d": 8615138
+},
+{
+"t": "Day Breaks",
+"a": 2016,
+"d": 50247212
+},
+{
+"t": "Begin Again",
+"a": 2019,
+"d": 92827792
+},
+{
+"t": "Pick Me Up Off the Floor",
+"a": 2020,
+"d": 178486922
+},
+{
+"t": "I Dream of Christmas",
+"a": 2021,
+"d": 361382277
+},
+{
+"t": "Visions",
+"a": 2024,
+"d": 533104672
+}
+]
+},
+"Original Dixieland Jass Band": {
+"nom": "Original Dixieland Jazz Band",
+"debut": "1916",
+"fin": "1925",
+"mbid": "6e3d6e70-2f11-4732-a789-4a9d608ef24a",
+"deezer": 15884,
+"albums": [
+{
+"t": "Eddie Edwards And His Original Dixieland Jazz Band",
+"a": 1949
+},
+{
+"t": "The Dixieland Collection",
+"a": 1988
+},
+{
+"t": "Classic Jazz Collegium",
+"a": 1993
+}
+]
+},
+"Snarky Puppy": {
+"nom": "Snarky Puppy",
+"debut": "2004",
+"fin": null,
+"mbid": "fe85367e-4036-43c1-874b-b91af81cb4f3",
+"deezer": 471526,
+"albums": [
+{
+"t": "The Only Constant",
+"a": 2006
+},
+{
+"t": "The World is Getting Smaller",
+"a": 2007
+},
+{
+"t": "Bring Us the Bright",
+"a": 2008
+},
+{
+"t": "Amkeni",
+"a": 2013
+},
+{
+"t": "Culcha Vulcha",
+"a": 2016,
+"d": 128504202
+},
+{
+"t": "Immigrance",
+"a": 2019,
+"d": 83062542
+}
+]
+},
+"Stéphane Grappelli": {
+"nom": "Stéphane Grappelli",
+"debut": "1908-01-26",
+"fin": "1997-12-01",
+"mbid": "bfc03211-a3a2-4700-8fa3-00968c02c5d0",
+"deezer": 15323,
+"albums": [
+{
+"t": "Star Eyes / That Old Black Magic / Blue Skies / Heavenly Music / I Cried For You / Confessin",
+"a": 1948
+},
+{
+"t": "Vous Qui Passez Sans Me Voir",
+"a": 1960
+},
+{
+"t": "Two of a Kind",
+"a": 1965
+},
+{
+"t": "Le toit de Paris",
+"a": 1969
+},
+{
+"t": "I Remember Django",
+"a": 1970
+},
+{
+"t": "Afternoon in Paris",
+"a": 1971
+},
+{
+"t": "Django Reinhardt & Stéphane Grappelly",
+"a": 1971
+},
+{
+"t": "Hommage à Django Reinhardt",
+"a": 1972
+},
+{
+"t": "Paris Encounter",
+"a": 1972
+},
+{
+"t": "Jealousy: Hits of the Thirties",
+"a": 1973
+},
+{
+"t": "Ponty & Grappelli",
+"a": 1974
+},
+{
+"t": "Quintet Of The Hot Club Of France",
+"a": 1974
+},
+{
+"t": "Satin Doll",
+"a": 1974
+},
+{
+"t": "Fascinating Rhythm (Music Of The Thirties, Album 2)",
+"a": 1975
+},
+{
+"t": "La Grande Reunion",
+"a": 1975
+},
+{
+"t": "Stephane Grappelli Meets the Rhythm Section",
+"a": 1975
+},
+{
+"t": "Violinspiration",
+"a": 1975
+},
+{
+"t": "Jazz in Paris: Stéphane Grappelli Plays Cole Porter",
+"a": 1976
+},
+{
+"t": "Stephane Grappelli With Bill Coleman",
+"a": 1976
+},
+{
+"t": "Grappelli Plays Grappelli",
+"a": 1977
+},
+{
+"t": "Tea for Two",
+"a": 1978
+},
+{
+"t": "The Reunion",
+"a": 1978
+},
+{
+"t": "Uptown Dance",
+"a": 1978
+},
+{
+"t": "Young Django",
+"a": 1979
+},
+{
+"t": "Happy Reunion",
+"a": 1980
+},
+{
+"t": "Tribute to Django",
+"a": 1980
+},
+{
+"t": "Top Hat (Songs Made Famous By Fred Astaire)",
+"a": 1981
+},
+{
+"t": "On the Road Again",
+"a": 1983
+},
+{
+"t": "Conversations",
+"a": 1984
+},
+{
+"t": "Just One of Those Things",
+"a": 1984
+},
+{
+"t": "Looking At You",
+"a": 1984
+},
+{
+"t": "Stéphane Grappelli joue George Gershwin et Cole Porter",
+"a": 1984
+},
+{
+"t": "Violins No End",
+"a": 1984
+},
+{
+"t": "For All Seasons",
+"a": 1985
+},
+{
+"t": "Music Makers",
+"a": 1986
+},
+{
+"t": "Stéphane Grappelli Plays Jerome Kern",
+"a": 1987
+},
+{
+"t": "The Masters Sessions - Who's Who in Jazz",
+"a": 1987
+},
+{
+"t": "To Django",
+"a": 1987
+},
+{
+"t": "Together at Last",
+"a": 1987
+},
+{
+"t": "All Of Me - Enregistrements 88",
+"a": 1988
+},
+{
+"t": "Master of Violin",
+"a": 1988
+},
+{
+"t": "Menuhin & Grappelli Play Berlin, Kern, Porter & Rodgers and Hart",
+"a": 1988
+},
+{
+"t": "Menuhin and Grappelli Play “Jealousy” and Other Great Standards",
+"a": 1988
+},
+{
+"t": "Stardust",
+"a": 1988
+},
+{
+"t": "Anything Goes: Stéphane Grappelli & Yo‐Yo Ma play (mostly) Cole Porter",
+"a": 1989
+},
+{
+"t": "La Grande Réunion - Vol. 2",
+"a": 1989
+},
+{
+"t": "Stephanova",
+"a": 1989
+},
+{
+"t": "Grappelli Meets Kessel",
+"a": 1990
+},
+{
+"t": "My Other Love",
+"a": 1990
+},
+{
+"t": "One on One",
+"a": 1990
+},
+{
+"t": "It's Only a Paper Moon",
+"a": 1991
+},
+{
+"t": "Limehouse Blues",
+"a": 1991
+},
+{
+"t": "Michel Legrand & Stephane Grappelli",
+"a": 1992
+},
+{
+"t": "Stephane Grappelli Meets Earl Hines",
+"a": 1992
+},
+{
+"t": "Anything Goes",
+"a": 1993
+},
+{
+"t": "Feeling + Finesse = Jazz",
+"a": 1993
+},
+{
+"t": "First Class",
+"a": 1993
+},
+{
+"t": "Jazz Classics: Stephane Grappelli",
+"a": 1993
+},
+{
+"t": "Réunion",
+"a": 1993,
+"d": 209223752
+},
+{
+"t": "I Hear Music",
+"a": 1994
+},
+{
+"t": "Bringing it Together",
+"a": 1995
+},
+{
+"t": "Le retour des P'tits loups du Jazz",
+"a": 1995
+},
+{
+"t": "Stephane Grappelli",
+"a": 1995
+},
+{
+"t": "Aquarius",
+"a": 1996
+},
+{
+"t": "Douce France",
+"a": 1996
+},
+{
+"t": "Flamingo",
+"a": 1996
+},
+{
+"t": "The Jazz Masters - 100 anos de Swing",
+"a": 1996
+},
+{
+"t": "I Got Rhythm",
+"a": 1997
+},
+{
+"t": "Live Festijazz de Rimouski 1994",
+"a": 1998
+},
+{
+"t": "Pent Up House",
+"a": 1998
+},
+{
+"t": "Sweet Chorus",
+"a": 1998
+},
+{
+"t": "Duet",
+"a": 1999
+},
+{
+"t": "Puttin’ On the Ritz",
+"a": 1999
+},
+{
+"t": "Jazz in Paris: Improvisations",
+"a": 2000
+},
+{
+"t": "Jazz in Paris: Stéphane Grappelli Quartet, Volume 1",
+"a": 2000
+},
+{
+"t": "Jazz in Paris: Stéphane Grappelli Quartet, Volume 2",
+"a": 2000
+},
+{
+"t": "Warsaw Jazz Jamboree",
+"a": 2000
+},
+{
+"t": "Moonlight in Vermont",
+"a": 2001
+},
+{
+"t": "Stephane's Tune: Original Recordings 1938-1942",
+"a": 2001
+},
+{
+"t": "Jazz in Paris: Django",
+"a": 2002
+},
+{
+"t": "Jazz in Paris: Stuff and Steff",
+"a": 2002
+},
+{
+"t": "Venuppelli Blues",
+"a": 2002
+},
+{
+"t": "A Froggy Plays in London Town",
+"a": 2003
+},
+{
+"t": "Grappelli Plays Grappelli",
+"a": 2003
+},
+{
+"t": "Rhythm for Two",
+"a": 2005
+},
+{
+"t": "Bach to The Beatles",
+"a": 2006
+},
+{
+"t": "Jazz in Paris: The Nearness of You",
+"a": 2008
+},
+{
+"t": "The First Session",
+"a": 2008
+},
+{
+"t": "Weep No More, My Lady",
+"a": 2020
+},
+{
+"t": "You're the Cream in My Coffee",
+"a": 2020
+},
+{
+"t": "Mon Ami Django",
+"a": 2023
+}
+]
+},
+"Diana Krall": {
+"nom": "Diana Krall",
+"debut": "1964-11-16",
+"fin": null,
+"mbid": "67d2cb7a-9ddb-4a7f-82bf-5a2d1a038e98",
+"deezer": 3281,
+"albums": [
+{
+"t": "Stepping Out",
+"a": 1993,
+"d": 343461557
+},
+{
+"t": "Only Trust Your Heart",
+"a": 1995,
+"d": 266000
+},
+{
+"t": "All for You: A Dedication to the Nat King Cole Trio",
+"a": 1996,
+"d": 70549992
+},
+{
+"t": "Love Scenes",
+"a": 1997,
+"d": 99726
+},
+{
+"t": "Love Songs",
+"a": 1998
+},
+{
+"t": "When I Look in Your Eyes",
+"a": 1999,
+"d": 109228
+},
+{
+"t": "The Look of Love",
+"a": 2001,
+"d": 117807
+},
+{
+"t": "Heartdrops",
+"a": 2003
+},
+{
+"t": "The Girl in the Other Room",
+"a": 2004,
+"d": 1962871
+},
+{
+"t": "Christmas Songs",
+"a": 2005,
+"d": 673513
+},
+{
+"t": "From This Moment On",
+"a": 2006
+},
+{
+"t": "Quiet Nights",
+"a": 2009,
+"d": 430212
+},
+{
+"t": "An Intimate Night",
+"a": 2012
+},
+{
+"t": "Glad Rag Doll",
+"a": 2012,
+"d": 5949044
+},
+{
+"t": "Wallflower",
+"a": 2015,
+"d": 11191944
+},
+{
+"t": "Turn Up the Quiet",
+"a": 2017,
+"d": 40798221
+},
+{
+"t": "Love Is Here to Stay",
+"a": 2018,
+"d": 72688662
+},
+{
+"t": "Anthology: Best of Diana Krall",
+"a": 2019
+},
+{
+"t": "This Dream of You",
+"a": 2020,
+"d": 174181332
+}
+]
+},
+"Duke Ellington": {
+"nom": "Duke Ellington",
+"debut": "1899-04-29",
+"fin": "1974-05-24",
+"mbid": "3af06bc4-68ad-4cae-bb7a-7eeeb45e411f",
+"deezer": 57504,
+"albums": [
+{
+"t": "The Duke",
+"a": 1940
+},
+{
+"t": "One Night Stand",
+"a": 1945
+},
+{
+"t": "Black Brown and Beige: A Duke Ellington Tone Parallel to the American Negro",
+"a": 1946
+},
+{
+"t": "Mercer Records Presents the Billy Strayhorn Trio",
+"a": 1951
+},
+{
+"t": "Piano Reflections",
+"a": 1953
+},
+{
+"t": "The Duke Plays Ellington",
+"a": 1954
+},
+{
+"t": "At Newport",
+"a": 1956
+},
+{
+"t": "Back to Back: Duke Ellington and Johnny Hodges Play the Blues",
+"a": 1959,
+"d": 226560
+},
+{
+"t": "Ellington Moods",
+"a": 1959
+},
+{
+"t": "Side by Side",
+"a": 1959
+},
+{
+"t": "Blues in Orbit",
+"a": 1960,
+"d": 74897
+},
+{
+"t": "Dance Air Force Date 1960",
+"a": 1960
+},
+{
+"t": "First Time! The Count Meets the Duke",
+"a": 1961
+},
+{
+"t": "Piano in the Foreground",
+"a": 1961,
+"d": 74891
+},
+{
+"t": "Recording Together for the First Time",
+"a": 1961
+},
+{
+"t": "Money Jungle",
+"a": 1962
+},
+{
+"t": "Duke Ellington & John Coltrane",
+"a": 1963,
+"d": 102689
+},
+{
+"t": "Duke Ellington Meets Coleman Hawkins",
+"a": 1963
+},
+{
+"t": "The Early Duke Ellington",
+"a": 1963,
+"d": 62739552
+},
+{
+"t": "The Great Reunion",
+"a": 1963,
+"d": 8430122
+},
+{
+"t": "Duke Ellington, Fletcher Henderson, Artie Shaw and Their Orchestras",
+"a": 1965
+},
+{
+"t": "Concert of Sacred Music",
+"a": 1966
+},
+{
+"t": "Ella at Duke’s Place",
+"a": 1966
+},
+{
+"t": "Serenade to Sweden",
+"a": 1966
+},
+{
+"t": "The Duke At Tanglewood",
+"a": 1966
+},
+{
+"t": "Francis A. & Edward K.",
+"a": 1967
+},
+{
+"t": "The Far East Suite",
+"a": 1967
+},
+{
+"t": "Duke Ellington \"North Of The Border\" In Canada",
+"a": 1968
+},
+{
+"t": "New Orleans Suite",
+"a": 1971,
+"d": 86635
+},
+{
+"t": "Duke's Big 4",
+"a": 1974
+},
+{
+"t": "This One's for Blanton!",
+"a": 1975
+},
+{
+"t": "Duke Ellington's Jazz Violin Session",
+"a": 1976
+},
+{
+"t": "Unknown Session",
+"a": 1979
+},
+{
+"t": "It Don’t Mean a Thing If It Ain’t Got That Swing",
+"a": 1982
+},
+{
+"t": "The Girl's Suite and The Perfume Suite",
+"a": 1982
+},
+{
+"t": "Ellington: Suite from The River / Mayuzumi: Essay for String Orchestra",
+"a": 1983,
+"d": 7737093
+},
+{
+"t": "Jump For Joy",
+"a": 1985
+},
+{
+"t": "Music by Ellington & Bartók",
+"a": 1986
+},
+{
+"t": "Ties & Tails",
+"a": 1986
+},
+{
+"t": "A Broadway Extravaganza!",
+"a": 1987
+},
+{
+"t": "All Star Road Band - Volume 2",
+"a": 1988
+},
+{
+"t": "Echoes of Harlem",
+"a": 1988
+},
+{
+"t": "The Feeling of Jazz",
+"a": 1988
+},
+{
+"t": "Braggin' in Brass: The Immortal 1938 Year",
+"a": 1989
+},
+{
+"t": "Four Symphonic Works by Duke Ellington",
+"a": 1989
+},
+{
+"t": "New Mood Indigo",
+"a": 1989
+},
+{
+"t": "Orchestral Works",
+"a": 1989
+},
+{
+"t": "Piano Reflections",
+"a": 1989
+},
+{
+"t": "Take the Holiday Train",
+"a": 1990
+},
+{
+"t": "Happy Reunion",
+"a": 1991
+},
+{
+"t": "Up In Duke's Workshop",
+"a": 1991
+},
+{
+"t": "My People",
+"a": 1992
+},
+{
+"t": "The Intimate Ellington",
+"a": 1992
+},
+{
+"t": "Jazz Tribune No.69: Indispensable",
+"a": 1993
+},
+{
+"t": "Still: Symphony no. 1 \"Afro-American\" / Ellington: Suite from \"The River\"",
+"a": 1993,
+"d": 617994801
+},
+{
+"t": "Still: Symphony no. 2 \"Song of a New Race\" / Dawson: Negro Folk Symphony / Ellington: Harlem",
+"a": 1993
+},
+{
+"t": "One O'Clock Jump",
+"a": 1996
+},
+{
+"t": "A Tone Parallel to Harlem",
+"a": 1999
+},
+{
+"t": "Reflections on Duke",
+"a": 1999
+},
+{
+"t": "Classic Ellington",
+"a": 2000
+},
+{
+"t": "Swingin' With The Duke",
+"a": 2000
+},
+{
+"t": "Caravan",
+"a": 2001
+},
+{
+"t": "Collages",
+"a": 2001
+},
+{
+"t": "Ellington: Suite from \"The River\" / Harlem / Solitude / Dawson: Negro Folk Symphony",
+"a": 2001
+},
+{
+"t": "I Grandi Del Jazz - Duke Ellington",
+"a": 2002
+},
+{
+"t": "Jazz Caravan",
+"a": 2002
+},
+{
+"t": "Love You Madly",
+"a": 2002
+},
+{
+"t": "The Blues I Love To Sing",
+"a": 2003
+},
+{
+"t": "Classic Recordings, Vol. 5 (1938): Braggin' in Brass",
+"a": 2004,
+"d": 587232542
+},
+{
+"t": "Jazz Moods - Hot",
+"a": 2004
+},
+{
+"t": "Concept of Freedom",
+"a": 2005
+},
+{
+"t": "Rockin' in Rhythm",
+"a": 2005
+},
+{
+"t": "The Piano Player",
+"a": 2005
+},
+{
+"t": "West Coast Swing",
+"a": 2006
+},
+{
+"t": "Columbia Jazz Profiles",
+"a": 2008
+},
+{
+"t": "Blue Note Jazz Inspiration",
+"a": 2012
+},
+{
+"t": "Duke Ellington's My People - The Complete Show",
+"a": 2012
+},
+{
+"t": "Battle Of Swing, Vol. 3",
+"a": 2013,
+"d": 7322326
+},
+{
+"t": "Battle of Swing, Vol. 1",
+"a": 2013,
+"d": 7484711
+},
+{
+"t": "Battle of Swing, Vol. 2",
+"a": 2013,
+"d": 7323833
+},
+{
+"t": "Black, Brown, and Beige",
+"a": 2013
+},
+{
+"t": "Nutcracker Suites",
+"a": 2013
+},
+{
+"t": "In Gröna Lund 1963",
+"a": 2014
+},
+{
+"t": "The Duke: Historically Speaking",
+"a": 2014
+},
+{
+"t": "Duke Ellington Sacred Concerts",
+"a": 2016
+},
+{
+"t": "Manhattan Intermezzo: American and British Works for Piano and Orchestra",
+"a": 2016
+},
+{
+"t": "An Intimate Piano Session",
+"a": 2017,
+"d": 15288163
+},
+{
+"t": "Blues In Orbit + The Cosmic Scene",
+"a": 2017
+},
+{
+"t": "Take the A Train",
+"a": 2017
+},
+{
+"t": "Duke Ellington and Billy Strayhorn",
+"a": 2018,
+"d": 60014832
+},
+{
+"t": "Duke Ellington and Billy Strayhorn",
+"a": 2018,
+"d": 60014832
+},
+{
+"t": "Piano Duets: Great Times!",
+"a": 2018,
+"d": 124356
+},
+{
+"t": "Piano Duets: Great Times!",
+"a": 2018,
+"d": 124356
+},
+{
+"t": "In My Solitude: Solo Piano and Small Group Performances",
+"a": 2021,
+"d": 210019872
+},
+{
+"t": "In My Solitude: Solo Piano and Small Group Performances",
+"a": 2021,
+"d": 210019872
+},
+{
+"t": "Africa Sings",
+"a": 2022
+},
+{
+"t": "Ellington In Order, Volume 4 (1932)",
+"a": 2023
+},
+{
+"t": "Copenhagen 1958 (bonus: After Hours 1950)",
+"a": 2024
+},
+{
+"t": "American Classical Masterpieces",
+"a": 2025
+},
+{
+"t": "Ellington Between Strings",
+"a": 2026
+}
+]
+},
+"Chet Baker": {
+"nom": "Chet Baker",
+"debut": "1929-12-23",
+"fin": "1988-05-13",
+"mbid": "1ba1d493-7114-45e2-b163-a36d49a0c065",
+"deezer": 5853,
+"albums": [
+{
+"t": "Chet Baker Quartet featuring Russ Freeman",
+"a": 1953
+},
+{
+"t": "Chet Baker & Strings",
+"a": 1954
+},
+{
+"t": "Chet Baker Sings",
+"a": 1954,
+"d": 319950
+},
+{
+"t": "Gerry Mulligan Quartet",
+"a": 1955,
+"d": 294879182
+},
+{
+"t": "Sings and Plays With Bud Shank, Russ Freeman and Strings",
+"a": 1955
+},
+{
+"t": "The Trumpet Artistry of Chet Baker",
+"a": 1955,
+"d": 137558012
+},
+{
+"t": "Playboys",
+"a": 1956
+},
+{
+"t": "Quartet: Russ Freeman Chet Baker",
+"a": 1957
+},
+{
+"t": "Chet Baker in New York",
+"a": 1958
+},
+{
+"t": "It Could Happen to You: Chet Baker Sings",
+"a": 1958,
+"d": 662297
+},
+{
+"t": "Chet",
+"a": 1959,
+"d": 11848476
+},
+{
+"t": "Chet Baker Plays the Best of Lerner & Loewe",
+"a": 1959
+},
+{
+"t": "Chet Is Back!",
+"a": 1962,
+"d": 109965
+},
+{
+"t": "The Most Important Jazz Album of 1964/65",
+"a": 1964
+},
+{
+"t": "Baby Breeze",
+"a": 1965
+},
+{
+"t": "Baker’s Holiday",
+"a": 1965
+},
+{
+"t": "A Taste of Tequila",
+"a": 1966
+},
+{
+"t": "Double Shot",
+"a": 1966
+},
+{
+"t": "Hats Off",
+"a": 1966
+},
+{
+"t": "In The Mood",
+"a": 1966
+},
+{
+"t": "Quietly There",
+"a": 1966
+},
+{
+"t": "Swings Pretty",
+"a": 1968
+},
+{
+"t": "Albert's House",
+"a": 1969,
+"d": 50357842
+},
+{
+"t": "Blood, Chet and Tears",
+"a": 1970
+},
+{
+"t": "She Was Too Good To Me",
+"a": 1974
+},
+{
+"t": "You Can’t Go Home Again",
+"a": 1977
+},
+{
+"t": "All Blues",
+"a": 1979
+},
+{
+"t": "Ballads for Two",
+"a": 1979
+},
+{
+"t": "Chet Baker & Wolfgang Lackerschmid",
+"a": 1980
+},
+{
+"t": "Leaving",
+"a": 1980
+},
+{
+"t": "Soft Journey: Chet Baker Meets Enrico Pieranunzi",
+"a": 1980
+},
+{
+"t": "The Touch of Your Lips",
+"a": 1980
+},
+{
+"t": "\"Broken Wing\"",
+"a": 1981
+},
+{
+"t": "Peace",
+"a": 1982
+},
+{
+"t": "Studio Trieste",
+"a": 1982
+},
+{
+"t": "Crystal Bells",
+"a": 1983
+},
+{
+"t": "Everything Happens to Me",
+"a": 1983
+},
+{
+"t": "Mister B.",
+"a": 1984
+},
+{
+"t": "Once Upon a Summertime",
+"a": 1984
+},
+{
+"t": "Candy",
+"a": 1985
+},
+{
+"t": "Diane",
+"a": 1985
+},
+{
+"t": "Strollin'",
+"a": 1985
+},
+{
+"t": "Chet Baker Sings Again",
+"a": 1986
+},
+{
+"t": "Love Song",
+"a": 1987
+},
+{
+"t": "Blåmann! Blåmann!",
+"a": 1988
+},
+{
+"t": "Little Girl Blue",
+"a": 1988,
+"d": 221857912
+},
+{
+"t": "The Heart of the Ballad",
+"a": 1988
+},
+{
+"t": "Chet Baker live in Rosenheim",
+"a": 1989
+},
+{
+"t": "Chet On Poetry",
+"a": 1989
+},
+{
+"t": "Cool Cat",
+"a": 1989
+},
+{
+"t": "Rique Pantoja & Chet Baker",
+"a": 1989
+},
+{
+"t": "Silence",
+"a": 1989,
+"d": 7093524
+},
+{
+"t": "Stella by Starlight",
+"a": 1989
+},
+{
+"t": "The Best Thing for You",
+"a": 1989
+},
+{
+"t": "The Route",
+"a": 1989
+},
+{
+"t": "\"The Pacific Years\" 1952-1957",
+"a": 1990
+},
+{
+"t": "As Time Goes By",
+"a": 1990
+},
+{
+"t": "Chet Baker Introduces Johnny Pace",
+"a": 1990
+},
+{
+"t": "The Italian Sessions",
+"a": 1990
+},
+{
+"t": "Chet Baker & The Boto Brasilian Quartet",
+"a": 1991
+},
+{
+"t": "Chet Baker - Steve Houben",
+"a": 1991
+},
+{
+"t": "Chet Baker With Fifty Italian Strings",
+"a": 1991
+},
+{
+"t": "Chet Baker with Strings / Heartbreak",
+"a": 1991
+},
+{
+"t": "Goodbye, Chet",
+"a": 1991
+},
+{
+"t": "Two a Day",
+"a": 1991
+},
+{
+"t": "Witch Doctor",
+"a": 1991
+},
+{
+"t": "Grey December",
+"a": 1992
+},
+{
+"t": "L.A. Get-Together!",
+"a": 1992
+},
+{
+"t": "The Best of Chet Baker Plays",
+"a": 1992
+},
+{
+"t": "Chet Baker",
+"a": 1993
+},
+{
+"t": "Chet Baker Big Band",
+"a": 1993
+},
+{
+"t": "Chet Baker in Europe",
+"a": 1993
+},
+{
+"t": "Gerry Mulligan Quartet & Chubby Jackson Big Band",
+"a": 1993
+},
+{
+"t": "The Incredible Chet Baker Plays and Sings Recorded in 1977",
+"a": 1993
+},
+{
+"t": "Autumn in New York",
+"a": 1995
+},
+{
+"t": "Embraceable You",
+"a": 1995,
+"d": 324423
+},
+{
+"t": "Gerry Mulligan Quartet featuring Chet Baker",
+"a": 1995
+},
+{
+"t": "Welcome Back",
+"a": 1995
+},
+{
+"t": "At Capolinea",
+"a": 1996
+},
+{
+"t": "Nightbird",
+"a": 1996
+},
+{
+"t": "Stan Meets Chet",
+"a": 1996
+},
+{
+"t": "Chet Baker - The Jazz Masters",
+"a": 1997
+},
+{
+"t": "Jazz Profile",
+"a": 1997
+},
+{
+"t": "White Blues",
+"a": 1997
+},
+{
+"t": "'Round Midnight",
+"a": 1998
+},
+{
+"t": "Hazy Hugs",
+"a": 1998
+},
+{
+"t": "Once Upon a Summertime",
+"a": 1998
+},
+{
+"t": "I Remember You",
+"a": 1999
+},
+{
+"t": "I Remember...",
+"a": 1999
+},
+{
+"t": "A Man Who Used To Be",
+"a": 2001
+},
+{
+"t": "I Grandi Del Jazz - Chet Baker - Jazz Round Midnight",
+"a": 2002
+},
+{
+"t": "Portrait",
+"a": 2002
+},
+{
+"t": "Sentimental Walk in Paris",
+"a": 2002
+},
+{
+"t": "But not For Me",
+"a": 2003
+},
+{
+"t": "Le Prince De La Ballade",
+"a": 2003
+},
+{
+"t": "Nights At The Turntable",
+"a": 2003
+},
+{
+"t": "Oh You Crazy Moon",
+"a": 2003
+},
+{
+"t": "Quartet Featuring Dick Twardzik",
+"a": 2003
+},
+{
+"t": "Chet Baker - Sings Again Vol. 2",
+"a": 2004
+},
+{
+"t": "Chet Baker Sings And Plays (Remastered 2004)",
+"a": 2004,
+"d": 324413
+},
+{
+"t": "Complete Studio Sessions with Dick Twardzik",
+"a": 2004
+},
+{
+"t": "Swing House",
+"a": 2004
+},
+{
+"t": "Night Birds & Broken Wings",
+"a": 2005
+},
+{
+"t": "Riverside Profiles",
+"a": 2006
+},
+{
+"t": "In Paris: The Complete 1955-1956 Barclay Sessions",
+"a": 2007,
+"d": 651014731
+},
+{
+"t": "Let's Get Lost - Cool and Iconic Sides",
+"a": 2007
+},
+{
+"t": "Chet in Chicago",
+"a": 2008
+},
+{
+"t": "Original Sessions 1952–1953",
+"a": 2008,
+"d": 1160190
+},
+{
+"t": "Chet Baker's Finest",
+"a": 2009
+},
+{
+"t": "Sings Sessions",
+"a": 2010
+},
+{
+"t": "Telemark Blue",
+"a": 2010
+},
+{
+"t": "The Complete Chet Baker",
+"a": 2010
+},
+{
+"t": "The Sesjun Radio Shows",
+"a": 2010
+},
+{
+"t": "Blue Thoughts",
+"a": 2011
+},
+{
+"t": "Chet Baker in Paris: The Complete Original Recordings",
+"a": 2012
+},
+{
+"t": "Baker's Holiday",
+"a": 2013
+},
+{
+"t": "Early Chet (Chet Baker in Germany 1955–1959)",
+"a": 2013
+},
+{
+"t": "Alone Together",
+"a": 2016
+},
+{
+"t": "The Music of Bob Zieff: His Compositions & Arrangements",
+"a": 2016
+},
+{
+"t": "At Onkel Pö's Carnegie Hall Hamburg 1979",
+"a": 2017
+},
+{
+"t": "Embraceable You (The Complete Session)",
+"a": 2017
+},
+{
+"t": "Ballads for Two",
+"a": 2018
+},
+{
+"t": "Early Chet (Chet Baker In Germany 1955-1959)",
+"a": 2018
+},
+{
+"t": "Original Jazz Recordings",
+"a": 2018,
+"d": 70214572
+},
+{
+"t": "Sextet & Quartet",
+"a": 2018
+},
+{
+"t": "In Paris: 1955-56 (Remastered)",
+"a": 2019,
+"d": 123759522
+},
+{
+"t": "In Paris:1955-56 Vol. 2 (remastered)",
+"a": 2019,
+"d": 123895612
+},
+{
+"t": "The Hits",
+"a": 2019
+},
+{
+"t": "A Lonely Winter",
+"a": 2022
+},
+{
+"t": "Blue Room - The 1979 VARA Studio Sessions in Holland",
+"a": 2023
+},
+{
+"t": "Essential Classics, Vol. 284: Chet Baker",
+"a": 2024,
+"d": 552555292
+},
+{
+"t": "Hit Collection",
+"a": 2024,
+"d": 557816872
+},
+{
+"t": "In Perfect Harmony: The Lost Album",
+"a": 2024
+}
+]
+},
+"Herbie Hancock": {
+"nom": "Herbie Hancock",
+"debut": "1940-04-12",
+"fin": null,
+"mbid": "27613b78-1b9d-4ec3-9db5-fa0743465fdd",
+"deezer": 1406,
+"albums": [
+{
+"t": "Takin’ Off",
+"a": 1962,
+"d": 6948446
+},
+{
+"t": "My Point of View",
+"a": 1963
+},
+{
+"t": "Empyrean Isles",
+"a": 1964,
+"d": 300216
+},
+{
+"t": "Inventions & Dimensions",
+"a": 1964
+},
+{
+"t": "Maiden Voyage",
+"a": 1965
+},
+{
+"t": "Speak Like a Child",
+"a": 1968,
+"d": 330425
+},
+{
+"t": "Fat Albert Rotunda",
+"a": 1969
+},
+{
+"t": "The Prisoner",
+"a": 1969
+},
+{
+"t": "Jammin’ With Herbie",
+"a": 1970
+},
+{
+"t": "Mwandishi",
+"a": 1971
+},
+{
+"t": "Crossings",
+"a": 1972
+},
+{
+"t": "Head Hunters",
+"a": 1973,
+"d": 111628
+},
+{
+"t": "Sextant",
+"a": 1973,
+"d": 78436
+},
+{
+"t": "Dedication",
+"a": 1974
+},
+{
+"t": "Thrust",
+"a": 1974
+},
+{
+"t": "Man-Child",
+"a": 1975,
+"d": 115696
+},
+{
+"t": "Secrets",
+"a": 1976,
+"d": 7357907
+},
+{
+"t": "Sunlight",
+"a": 1978,
+"d": 216879
+},
+{
+"t": "Third Plane",
+"a": 1978,
+"d": 125426
+},
+{
+"t": "Butterfly",
+"a": 1979,
+"d": 7357883
+},
+{
+"t": "Directstep",
+"a": 1979,
+"d": 224164
+},
+{
+"t": "Feets Don’t Fail Me Now",
+"a": 1979,
+"d": 7357947
+},
+{
+"t": "The Piano",
+"a": 1979,
+"d": 7357899
+},
+{
+"t": "Monster",
+"a": 1980
+},
+{
+"t": "Mr. Hands",
+"a": 1980
+},
+{
+"t": "Magic Windows",
+"a": 1981,
+"d": 7357901
+},
+{
+"t": "Lite Me Up",
+"a": 1982,
+"d": 7357904
+},
+{
+"t": "Quartet",
+"a": 1982,
+"d": 116762
+},
+{
+"t": "Future Shock",
+"a": 1983,
+"d": 78189
+},
+{
+"t": "Sound-System",
+"a": 1984
+},
+{
+"t": "Village Life",
+"a": 1985,
+"d": 224197
+},
+{
+"t": "Nightwind",
+"a": 1987
+},
+{
+"t": "Perfect Machine",
+"a": 1988
+},
+{
+"t": "Out of This World",
+"a": 1991
+},
+{
+"t": "A Tribute to Miles",
+"a": 1994
+},
+{
+"t": "Dis Is da Drum",
+"a": 1994
+},
+{
+"t": "The New Standard",
+"a": 1996
+},
+{
+"t": "1+1",
+"a": 1997
+},
+{
+"t": "Gershwin’s World",
+"a": 1998
+},
+{
+"t": "Nightlife Late Night",
+"a": 2000
+},
+{
+"t": "Future 2 Future",
+"a": 2001
+},
+{
+"t": "Live at Club Jazzin' 2005, Tokyo",
+"a": 2005
+},
+{
+"t": "Possibilities",
+"a": 2005
+},
+{
+"t": "River: The Joni Letters",
+"a": 2007,
+"d": 118774
+},
+{
+"t": "Late Night Jazz Favorites",
+"a": 2008
+},
+{
+"t": "Watermelon Man (Tokyo 2005)",
+"a": 2008
+},
+{
+"t": "The Imagine Project",
+"a": 2010,
+"d": 9762624
+}
+]
+},
+"Robert Glasper": {
+"nom": "Robert Glasper",
+"debut": "1978-04-05",
+"fin": null,
+"mbid": "6e8f82ea-9e6d-4fdd-9b32-32feef13186b",
+"deezer": 215702,
+"albums": [
+{
+"t": "Brotherhood",
+"a": 2002
+},
+{
+"t": "Canvas",
+"a": 2005
+},
+{
+"t": "In My Element",
+"a": 2007
+},
+{
+"t": "Double Booked",
+"a": 2009,
+"d": 374184
+},
+{
+"t": "Fuck Yo Feelings",
+"a": 2019,
+"d": 112918462
+},
+{
+"t": "Black Radio III",
+"a": 2022,
+"d": 364071617
+},
+{
+"t": "In December",
+"a": 2023
+},
+{
+"t": "Code Derivation",
+"a": 2024
+},
+{
+"t": "Keys to the City Volume One",
+"a": 2024
+},
+{
+"t": "Let Go",
+"a": 2024,
+"d": 768244471
+}
+]
+},
+"Benny Goodman": {
+"nom": "Benny Goodman",
+"debut": "1909-05-30",
+"fin": "1986-06-13",
+"mbid": "b09ae88f-4156-4caa-b129-1cacb5e1632e",
+"deezer": 151999,
+"albums": [
+{
+"t": "A Swing Session With Benny Goodman",
+"a": 1938
+},
+{
+"t": "Session for Six",
+"a": 1950
+},
+{
+"t": "Easy Does It!",
+"a": 1952
+},
+{
+"t": "B.G. in Hi-Fi",
+"a": 1954
+},
+{
+"t": "Classics In Jazz",
+"a": 1954
+},
+{
+"t": "Benny Goodman Combos",
+"a": 1955
+},
+{
+"t": "The Benny Goodman Story, Vol. 1",
+"a": 1955
+},
+{
+"t": "Benny Goodman plays selections from the Benny Goodman story",
+"a": 1956
+},
+{
+"t": "The Benny Goodman Story, Vol. 2",
+"a": 1956
+},
+{
+"t": "Benny Goodman Plays World Favorites",
+"a": 1958
+},
+{
+"t": "Benny In Brussels Volume 2",
+"a": 1958
+},
+{
+"t": "Benny in Brussels Volume 1",
+"a": 1958
+},
+{
+"t": "Hello Benny!",
+"a": 1964
+},
+{
+"t": "Clarinet Concertos Nos. 1 And 2",
+"a": 1968
+},
+{
+"t": "Benny Goodman Today",
+"a": 1970
+},
+{
+"t": "From Broadway To Paris",
+"a": 1973
+},
+{
+"t": "Trio And Quartet 'Vol 2'",
+"a": 1973
+},
+{
+"t": "Clarinet Concertos",
+"a": 1986
+},
+{
+"t": "Benny Goodman in Stockholm 1959",
+"a": 1988
+},
+{
+"t": "Benny In Brussels",
+"a": 1989
+},
+{
+"t": "His Orchestra and his Combos 1941 - 1955",
+"a": 1990
+},
+{
+"t": "String Quartets 19, KV 465 & 20, KV 499 / Clarinet Quintet KV 581",
+"a": 1990
+},
+{
+"t": "Contrasts / Mikrokosmos (excerpts)",
+"a": 1991
+},
+{
+"t": "Collection",
+"a": 1993
+},
+{
+"t": "Giants of the Big Band Era: Benny Goodman",
+"a": 1993
+},
+{
+"t": "The King Swings",
+"a": 1993
+},
+{
+"t": "Yale Recordings, Volume 8: Recordings From Benny Goodman's Private Collection",
+"a": 1993
+},
+{
+"t": "In Moscow 1962",
+"a": 1995
+},
+{
+"t": "The Yale University Music Library - Benny Goodman - Volumes 9 and 10",
+"a": 1995
+},
+{
+"t": "Benny Goodman with Arturo Toscanini, Béla Bartók, Joseph Szigeti, Earl Wild",
+"a": 1996
+},
+{
+"t": "The Classics",
+"a": 1996
+},
+{
+"t": "The jazz masters 100 años de Swing",
+"a": 1996
+},
+{
+"t": "Yale Recordings, Volume 10: The Original Benny Goodman Quartet",
+"a": 1996
+},
+{
+"t": "Mozart at Tanglewood",
+"a": 1997
+},
+{
+"t": "Benny Goodman Trio & Quartet 1935/1938",
+"a": 1998
+},
+{
+"t": "Ain't Misbehavin'",
+"a": 1999
+},
+{
+"t": "Let's Dance",
+"a": 2001
+},
+{
+"t": "I Grandi Del Jazz - Benny Goodman - Verve Jazz Masters 33",
+"a": 2002
+},
+{
+"t": "Malipiero / Debussy / Ravel / Shulman",
+"a": 2003
+},
+{
+"t": "New Sextet Sessions",
+"a": 2003
+},
+{
+"t": "All that Jazz, Vol. 33: Benny Goodman – The Essentials, Vol. 2: Live at Basin Street",
+"a": 2015,
+"d": 10457420
+},
+{
+"t": "Meeting at the Summit",
+"a": 2016
+},
+{
+"t": "House Hop",
+"a": 2019,
+"d": 88295862
+},
+{
+"t": "Moon Glow",
+"a": 2019
+},
+{
+"t": "Absolutely The Best",
+"a": 2022,
+"d": 298543062
+},
+{
+"t": "The Complete Happy Session Sessions (Restauración 2022)",
+"a": 2022,
+"d": 306573817
+},
+{
+"t": "This is Benny Goodman",
+"a": 2022
+}
+]
+},
+"Keith Jarrett": {
+"nom": "Keith Jarrett",
+"debut": "1945-05-08",
+"fin": null,
+"mbid": "061c4920-3ea6-4835-98f6-02f3b82f5e3a",
+"deezer": 10611,
+"albums": [
+{
+"t": "Life Between the Exit Signs",
+"a": 1968,
+"d": 82418
+},
+{
+"t": "Restoration Ruin",
+"a": 1968
+},
+{
+"t": "Gary Burton & Keith Jarrett",
+"a": 1971
+},
+{
+"t": "The Mourning of a Star",
+"a": 1971
+},
+{
+"t": "Birth",
+"a": 1972
+},
+{
+"t": "Expectations",
+"a": 1972,
+"d": 7361867
+},
+{
+"t": "Facing You",
+"a": 1972
+},
+{
+"t": "Ruta and Daitya",
+"a": 1973
+},
+{
+"t": "Belonging",
+"a": 1974
+},
+{
+"t": "In the Light",
+"a": 1974
+},
+{
+"t": "Treasure Island",
+"a": 1974
+},
+{
+"t": "Backhand",
+"a": 1975
+},
+{
+"t": "Death and the Flower",
+"a": 1975,
+"d": 225203
+},
+{
+"t": "El Juicio (The Judgement)",
+"a": 1975
+},
+{
+"t": "Luminessence",
+"a": 1975
+},
+{
+"t": "Arbour Zena",
+"a": 1976
+},
+{
+"t": "Hymns / Spheres",
+"a": 1976
+},
+{
+"t": "Mysteries",
+"a": 1976,
+"d": 240913
+},
+{
+"t": "Shades",
+"a": 1976
+},
+{
+"t": "Byablue",
+"a": 1977
+},
+{
+"t": "Staircase",
+"a": 1977
+},
+{
+"t": "Tales of Another",
+"a": 1977
+},
+{
+"t": "The Survivors’ Suite",
+"a": 1977
+},
+{
+"t": "Bop‐Be",
+"a": 1978
+},
+{
+"t": "My Song",
+"a": 1978,
+"d": 123972
+},
+{
+"t": "Sacred Hymns",
+"a": 1980
+},
+{
+"t": "The Celestial Hawk",
+"a": 1980
+},
+{
+"t": "Invocations / The Moth and the Flame",
+"a": 1981
+},
+{
+"t": "Tabula Rasa",
+"a": 1984
+},
+{
+"t": "Spheres",
+"a": 1985
+},
+{
+"t": "Spirits",
+"a": 1986
+},
+{
+"t": "Book of Ways",
+"a": 1987,
+"d": 88434402
+},
+{
+"t": "Das wohltemperierte Klavier, Buch I",
+"a": 1988
+},
+{
+"t": "Piano Concerto / Suite for Violin, Piano and Small Orchestra",
+"a": 1988
+},
+{
+"t": "Goldberg Variations",
+"a": 1989,
+"d": 6450727
+},
+{
+"t": "Mysterious Mountain / Lousadzak / Elegiac Symphony",
+"a": 1989
+},
+{
+"t": "Das wohltemperierte Klavier, Buch II",
+"a": 1991
+},
+{
+"t": "Recorder Sonatas",
+"a": 1991
+},
+{
+"t": "24 Preludes and Fugues, op. 87",
+"a": 1992
+},
+{
+"t": "Bach Sonatas",
+"a": 1992
+},
+{
+"t": "Harrison: Seven Pastorales / Glanville-Hicks: Etruscan Concerto / Riley: June Buddhas from Mexico City Blues",
+"a": 1992
+},
+{
+"t": "The French Suites",
+"a": 1993,
+"d": 51289242
+},
+{
+"t": "3 Sonaten für Viola da Gamba und Cembalo",
+"a": 1994
+},
+{
+"t": "Bridge of Light",
+"a": 1994
+},
+{
+"t": "Piano Concertos K. 271, 453, 466 / Adagio and Fugue K. 546",
+"a": 1994
+},
+{
+"t": "Piano Concertos K. 467, 488, 595 / Masonic Funeral Music K. 477 / Symphony in G minor K. 550",
+"a": 1994
+},
+{
+"t": "What I Say? Volume 1",
+"a": 1994
+},
+{
+"t": "Suites for Keyboard",
+"a": 1995,
+"d": 51292952
+},
+{
+"t": "The Melody at Night, With You",
+"a": 1999,
+"d": 1680642
+},
+{
+"t": "Jasmine",
+"a": 2010,
+"d": 1669376
+},
+{
+"t": "No End",
+"a": 2013
+},
+{
+"t": "Six Sonatas for Violin and Piano",
+"a": 2013
+},
+{
+"t": "Last Dance",
+"a": 2014,
+"d": 7830663
+},
+{
+"t": "Ritual",
+"a": 2014
+},
+{
+"t": "Barber/Bartók",
+"a": 2015
+},
+{
+"t": "Carl Philipp Emanuel Bach",
+"a": 2023
+}
+]
+},
+"Django Reinhardt": {
+"nom": "Django Reinhardt",
+"debut": "1910-01-23",
+"fin": "1953-05-16",
+"mbid": "650bf385-6f6d-4992-a3b9-779d144920a4",
+"deezer": 1609,
+"albums": [
+{
+"t": "The Great Artistry of Django Reinhardt",
+"a": 1953
+},
+{
+"t": "Django Reinhardt & Stéphane Grappelly",
+"a": 1971
+},
+{
+"t": "Quintet Of The Hot Club Of France",
+"a": 1974
+},
+{
+"t": "Django",
+"a": 2019
+}
+]
+},
+"Thelonious Monk": {
+"nom": "Thelonious Monk",
+"debut": "1917-10-10",
+"fin": "1982-02-17",
+"mbid": "8e8c7417-c905-46b1-b42a-5260b4274ed4",
+"deezer": 5136,
+"albums": [
+{
+"t": "Genius of Modern Music, Volume 1",
+"a": 1951
+},
+{
+"t": "Genius of Modern Music, Volume 2",
+"a": 1952
+},
+{
+"t": "Thelonious Monk Trio",
+"a": 1953
+},
+{
+"t": "Piano Solo",
+"a": 1954,
+"d": 114032
+},
+{
+"t": "Thelonious Monk Plays",
+"a": 1954
+},
+{
+"t": "Monk",
+"a": 1956
+},
+{
+"t": "The Unique Thelonious Monk",
+"a": 1956
+},
+{
+"t": "Thelonious Monk Plays Duke Ellington",
+"a": 1956,
+"d": 68426341
+},
+{
+"t": "Brilliant Corners",
+"a": 1957,
+"d": 387410
+},
+{
+"t": "Mulligan Meets Monk",
+"a": 1957,
+"d": 708044221
+},
+{
+"t": "Thelonious Himself",
+"a": 1957,
+"d": 757630001
+},
+{
+"t": "Art Blakey’s Jazz Messengers With Thelonious Monk",
+"a": 1958,
+"d": 80991
+},
+{
+"t": "In Orbit",
+"a": 1958,
+"d": 107132
+},
+{
+"t": "Thelonious Alone in San Francisco",
+"a": 1959
+},
+{
+"t": "Thelonious Monk with John Coltrane",
+"a": 1961
+},
+{
+"t": "Criss-Cross",
+"a": 1963
+},
+{
+"t": "It’s Monk’s Time",
+"a": 1964
+},
+{
+"t": "Monk.",
+"a": 1964
+},
+{
+"t": "Solo Monk",
+"a": 1965
+},
+{
+"t": "The Great Dizzy Gillespie",
+"a": 1965
+},
+{
+"t": "Straight, No Chaser",
+"a": 1967
+},
+{
+"t": "Underground",
+"a": 1968
+},
+{
+"t": "Monk’s Blues",
+"a": 1969
+},
+{
+"t": "Something in Blue",
+"a": 1972
+},
+{
+"t": "The Man I Love",
+"a": 1973
+},
+{
+"t": "Blue Sphere",
+"a": 1980
+},
+{
+"t": "More Genius of Thelonious Monk",
+"a": 1985
+},
+{
+"t": "The London Collection",
+"a": 1988
+},
+{
+"t": "5th & Final Session On Blue Note",
+"a": 1989
+},
+{
+"t": "Round Midnight",
+"a": 2016
+}
+]
+},
+"Esperanza Spalding": {
+"nom": "Esperanza Spalding",
+"debut": "1984-10-18",
+"fin": null,
+"mbid": "5c12b265-5e59-44e0-b657-5cf4169f7316",
+"deezer": 116532,
+"albums": [
+{
+"t": "Junjo",
+"a": 2006
+},
+{
+"t": "Esperanza",
+"a": 2008,
+"d": 430285
+},
+{
+"t": "Chamber Music Society",
+"a": 2010,
+"d": 320946477
+},
+{
+"t": "Radio Music Society",
+"a": 2012,
+"d": 52765712
+},
+{
+"t": "Porto da Madama",
+"a": 2015
+},
+{
+"t": "Emily’s D+Evolution",
+"a": 2016,
+"d": 12548266
+},
+{
+"t": "Exposure",
+"a": 2017
+},
+{
+"t": "12 Little Spells",
+"a": 2018,
+"d": 95832272
+},
+{
+"t": "Radical Invisibility",
+"a": 2019
+},
+{
+"t": "Songwrights Apothecary Lab",
+"a": 2021
+},
+{
+"t": "Milton + Esperanza",
+"a": 2024,
+"d": 623681521
+},
+{
+"t": "Triune",
+"a": 2025,
+"d": 786648091
+}
+]
+},
+"Ezra Collective": {
+"nom": "Ezra Collective",
+"debut": "2012",
+"fin": null,
+"mbid": "d51acca9-a88b-4f5c-a2fe-f069de70ca1d",
+"deezer": 13882529,
+"albums": [
+{
+"t": "You Can’t Steal My Joy",
+"a": 2019
+},
+{
+"t": "Where I’m Meant to Be",
+"a": 2022,
+"d": 339340937
+},
+{
+"t": "Dance, No One’s Watching",
+"a": 2024
+},
+{
+"t": "Here Because of Hope",
+"a": 2026,
+"d": 977175381
+}
+]
+},
+"Art Tatum": {
+"nom": "Art Tatum",
+"debut": "1909-10-13",
+"fin": "1956-11-05",
+"mbid": "e073f6af-d696-4340-b847-e81fabc4d55b",
+"deezer": 57510,
+"albums": [
+{
+"t": "Decca Presents Art Tatum in an Album of Piano Solos",
+"a": 1940
+},
+{
+"t": "Piano solos",
+"a": 1944
+},
+{
+"t": "Art Tatum",
+"a": 1950
+},
+{
+"t": "Art Tatum",
+"a": 1950
+},
+{
+"t": "Piano Solos Vol. 2",
+"a": 1950
+},
+{
+"t": "Tatum, Carter, Bellson",
+"a": 1954
+},
+{
+"t": "The Genius Of Art Tatum #4",
+"a": 1954
+},
+{
+"t": "The Genius Of Art Tatum #5",
+"a": 1954
+},
+{
+"t": "The Genius of Art Tatum",
+"a": 1954
+},
+{
+"t": "The Art Tatum - Roy Eldridge - Alvin Stoller - John Simmons Quartet",
+"a": 1955
+},
+{
+"t": "The Genius of Art Tatum #6",
+"a": 1955
+},
+{
+"t": "The Genius of Art Tatum #7",
+"a": 1955
+},
+{
+"t": "The Genius of Art Tatum #9",
+"a": 1955
+},
+{
+"t": "The Tatum Touch",
+"a": 1956
+},
+{
+"t": "Makin' Whoopee",
+"a": 1958
+},
+{
+"t": "Still More of the Greatest Piano of Them All",
+"a": 1960
+},
+{
+"t": "More of the Greatest Piano of Them All",
+"a": 1961
+},
+{
+"t": "Piano Starts Here",
+"a": 1968,
+"d": 6932731
+},
+{
+"t": "God Is in the House: Original 1940-41 Recordings",
+"a": 1973
+},
+{
+"t": "Art Tatum Legacy",
+"a": 1974
+},
+{
+"t": "Art Tatum At The Crescendo Vol. II",
+"a": 1975
+},
+{
+"t": "The Tatum Group Masterpieces",
+"a": 1975,
+"d": 101154
+},
+{
+"t": "… Again! – The Tatum Group Masterpieces",
+"a": 1976
+},
+{
+"t": "Lasting Impressions",
+"a": 1979
+},
+{
+"t": "The Best Of Art Tatum",
+"a": 1987
+},
+{
+"t": "Solos 1937 & Classic Piano Solos",
+"a": 1988
+},
+{
+"t": "Piano Solo Private Sessions October 1952 New-York",
+"a": 1989
+},
+{
+"t": "In Private",
+"a": 1991
+},
+{
+"t": "Rare Test Pressings and Transcriptions 1932–1951",
+"a": 1992
+},
+{
+"t": "California Melodies",
+"a": 1994
+},
+{
+"t": "The Art of Tatum",
+"a": 1995
+},
+{
+"t": "Begin the Beguine",
+"a": 2000
+},
+{
+"t": "Get Happy",
+"a": 2000
+},
+{
+"t": "Midnite Jazz & Blues: Art's Blues",
+"a": 2000
+},
+{
+"t": "The Complete Jazz Chronicle Solo Sessions +",
+"a": 2000
+},
+{
+"t": "Swings",
+"a": 2002
+},
+{
+"t": "BD jazz n°16: Art Tatum / Frédérik Salsedo \"Le concert idéal\"",
+"a": 2003
+},
+{
+"t": "The Album",
+"a": 2006
+},
+{
+"t": "The Tatum Group Masterpieces",
+"a": 2006
+},
+{
+"t": "Dwn Beat (The Ben Webster-Art Tatum quartet)",
+"a": 2009
+},
+{
+"t": "Blue Skies",
+"a": 2025
+}
+]
+},
+"Antônio Carlos Jobim": {
+"nom": "Antônio Carlos Jobim",
+"debut": "1927-01-25",
+"fin": "1994-12-08",
+"mbid": "7a8dbe84-f4c0-4457-bfa3-edced1f8cde0",
+"deezer": 4085,
+"albums": [
+{
+"t": "Sinfonia do Rio de Janeiro",
+"a": 1954
+},
+{
+"t": "Brasília: Sinfonia da Alvorada",
+"a": 1961
+},
+{
+"t": "The Composer of Desafinado, Plays",
+"a": 1963,
+"d": 70483172
+},
+{
+"t": "Caymmi visita Tom",
+"a": 1964
+},
+{
+"t": "Getz / Gilberto",
+"a": 1964,
+"d": 70498172
+},
+{
+"t": "The Swinger From Rio",
+"a": 1965
+},
+{
+"t": "The Wonderful World of Antonio Carlos Jobim",
+"a": 1965
+},
+{
+"t": "Tom Jobim apresenta",
+"a": 1966
+},
+{
+"t": "A Certain Mr. Jobim",
+"a": 1967
+},
+{
+"t": "Antonio Carlos Jobim & Sérgio Mendes",
+"a": 1967
+},
+{
+"t": "Francis Albert Sinatra & Antônio Carlos Jobim",
+"a": 1967,
+"d": 39232691
+},
+{
+"t": "Wave",
+"a": 1967,
+"d": 72042962
+},
+{
+"t": "Brazil",
+"a": 1970
+},
+{
+"t": "Stone Flower",
+"a": 1970,
+"d": 668353
+},
+{
+"t": "Tide",
+"a": 1970,
+"d": 72043412
+},
+{
+"t": "Jobim",
+"a": 1973
+},
+{
+"t": "Matita Perê",
+"a": 1973
+},
+{
+"t": "Elis & Tom",
+"a": 1974,
+"d": 75106252
+},
+{
+"t": "Urubu",
+"a": 1976
+},
+{
+"t": "Miucha & Antonio Carlos Jobim",
+"a": 1977
+},
+{
+"t": "Miucha & Tom Jobim",
+"a": 1979
+},
+{
+"t": "Terra Brasilis",
+"a": 1980,
+"d": 15384441
+},
+{
+"t": "Edu & Tom",
+"a": 1981
+},
+{
+"t": "Inédito",
+"a": 1987,
+"d": 1003827
+},
+{
+"t": "Passarim",
+"a": 1987
+},
+{
+"t": "Encontro",
+"a": 1991
+},
+{
+"t": "Antonio Brasileiro",
+"a": 1994
+},
+{
+"t": "Quiet Now: Nights Of Quiet Stars",
+"a": 1999
+},
+{
+"t": "Brazila kolekto",
+"a": 2002
+},
+{
+"t": "Aquarela do Brasil",
+"a": 2003
+},
+{
+"t": "Birth Of The Bossa!",
+"a": 2010
+},
+{
+"t": "Simplesmente Jobim",
+"a": 2015
+},
+{
+"t": "Um Encontro no Au Bon Gourmet (Live 1962)",
+"a": 2015,
+"d": 123911062
+},
+{
+"t": "Caminhos Cruzados",
+"a": 2017
+},
+{
+"t": "Deluxe Edition",
+"a": 2019
+}
+]
+},
+"Nubya Garcia": {
+"nom": "Nubya Garcia",
+"debut": "1991",
+"fin": null,
+"mbid": "42dd1862-7255-47ed-8584-651abce3bf53",
+"deezer": 9872848,
+"albums": [
+{
+"t": "Nubya’s 5ive",
+"a": 2017
+},
+{
+"t": "SOURCE",
+"a": 2020
+},
+{
+"t": "Odyssey",
+"a": 2024,
+"d": 642616561
+}
+]
+},
+"Jelly Roll Morton": {
+"nom": "Jelly Roll Morton",
+"debut": "1885-10-20",
+"fin": "1941-07-10",
+"mbid": "3d094919-071f-4070-95dc-e1f350e4a5f3",
+"deezer": 57544,
+"albums": [
+{
+"t": "The Saga Of Mr. Jelly Lord Vol. III - Jazz Is . . . Strictly Music",
+"a": 1947
+},
+{
+"t": "Mr. Jelly Lord",
+"a": 1967
+},
+{
+"t": "Transcriptions For Orchestra",
+"a": 1974
+},
+{
+"t": "New York, Washington and the Rediscovery - Volume 3",
+"a": 1991
+},
+{
+"t": "The Pianist and Composer - Volume 1",
+"a": 1991
+},
+{
+"t": "Jelly Roll Morton Plays Jelly Roll Morton and Other Favorites",
+"a": 1999
+},
+{
+"t": "The Best of Jelly Roll Morton: Original Hits",
+"a": 2003
+},
+{
+"t": "The Complete Library of Congress Recordings",
+"a": 2005
+},
+{
+"t": "The Best of Jelly Roll Morton",
+"a": 2006
+},
+{
+"t": "The Library of Congress Recordings by Alan Lomax",
+"a": 2006
+},
+{
+"t": "Volume 1 (1923-1929)",
+"a": 2010
+}
+]
+},
+"Bill Evans": {
+"nom": "Bill Evans",
+"debut": "1929-08-16",
+"fin": "1980-09-15",
+"mbid": "8247a3f2-3a8e-4256-b322-6c57b03a4e36",
+"deezer": 2060,
+"albums": [
+{
+"t": "New Jazz Conceptions",
+"a": 1957
+},
+{
+"t": "The Ivory Hunters",
+"a": 1959
+},
+{
+"t": "Know What I Mean?",
+"a": 1961
+},
+{
+"t": "Empathy",
+"a": 1962
+},
+{
+"t": "Interplay",
+"a": 1962,
+"d": 761267111
+},
+{
+"t": "Undercurrent",
+"a": 1962,
+"d": 299874
+},
+{
+"t": "Conversations With Myself",
+"a": 1963,
+"d": 223708
+},
+{
+"t": "The Gary McFarland Orchestra",
+"a": 1963,
+"d": 93659952
+},
+{
+"t": "Trio 64",
+"a": 1964,
+"d": 247862
+},
+{
+"t": "Waltz for Debby",
+"a": 1964,
+"d": 145931302
+},
+{
+"t": "Bill Evans Trio With Symphony Orchestra",
+"a": 1965
+},
+{
+"t": "A Simple Matter of Conviction",
+"a": 1966
+},
+{
+"t": "Intermodulation",
+"a": 1966
+},
+{
+"t": "Further Conversations With Myself",
+"a": 1967
+},
+{
+"t": "Alone",
+"a": 1969
+},
+{
+"t": "From Left To Right",
+"a": 1970
+},
+{
+"t": "The Bill Evans Album",
+"a": 1971
+},
+{
+"t": "Stan Getz & Bill Evans",
+"a": 1973,
+"d": 70763452
+},
+{
+"t": "Verve - Return Engagement",
+"a": 1974
+},
+{
+"t": "Alone (Again)",
+"a": 1975
+},
+{
+"t": "Intuition",
+"a": 1975
+},
+{
+"t": "Peace Piece and Other Pieces",
+"a": 1975
+},
+{
+"t": "The Tony Bennett / Bill Evans Album",
+"a": 1975,
+"d": 521253362
+},
+{
+"t": "On Green Dolphin Street",
+"a": 1977
+},
+{
+"t": "Quintessence",
+"a": 1977
+},
+{
+"t": "Together Again",
+"a": 1977
+},
+{
+"t": "Affinity",
+"a": 1978,
+"d": 247044322
+},
+{
+"t": "New Conversations",
+"a": 1978
+},
+{
+"t": "Autumn Leaves = 枯葉",
+"a": 1979
+},
+{
+"t": "You Must Believe in Spring",
+"a": 1981
+},
+{
+"t": "Eloquence",
+"a": 1982
+},
+{
+"t": "Unknown Session",
+"a": 1983
+},
+{
+"t": "More From The Vanguard",
+"a": 1984
+},
+{
+"t": "In His Own Way",
+"a": 1989
+},
+{
+"t": "Together Again",
+"a": 1990
+},
+{
+"t": "Loose Blues",
+"a": 1992
+},
+{
+"t": "Midnight Mood",
+"a": 1992
+},
+{
+"t": "We Will Meet Again",
+"a": 1993
+},
+{
+"t": "Symbiosis",
+"a": 1994,
+"d": 49661752
+},
+{
+"t": "The Final Village Vanguard Sessions - June, 1980",
+"a": 1996
+},
+{
+"t": "Blue Rondo",
+"a": 1997
+},
+{
+"t": "From Left to Right",
+"a": 1998
+},
+{
+"t": "Tenderly: An Informal Session",
+"a": 2001
+},
+{
+"t": "Marian McPartland's Piano Jazz",
+"a": 2002
+},
+{
+"t": "A Day in New York",
+"a": 2003
+},
+{
+"t": "Nardis",
+"a": 2003
+},
+{
+"t": "What's New",
+"a": 2003
+},
+{
+"t": "Play the Arrangements of Jimmy Giuffre",
+"a": 2005
+},
+{
+"t": "Theme From The V.I.P.s and Other Great Songs",
+"a": 2008
+},
+{
+"t": "In a Sentimental Mood",
+"a": 2014,
+"d": 7579333
+},
+{
+"t": "Momentum Vol. 1",
+"a": 2015
+},
+{
+"t": "Momentum Vol. 2",
+"a": 2015
+},
+{
+"t": "Coffee and Cigarettes",
+"a": 2023
+},
+{
+"t": "Evans on Evans",
+"a": 2024,
+"d": 647664091
+}
+]
+},
+"Ibrahim Maalouf": {
+"nom": "Ibrahim Maalouf",
+"debut": "1980-11-05",
+"fin": null,
+"mbid": "af575726-1437-4b53-b6e6-343bc5f16817",
+"deezer": 406623,
+"albums": [
+{
+"t": "Ô Jésus, que ma joie demeure",
+"a": 2002
+},
+{
+"t": "Diasporas",
+"a": 2007,
+"d": 56542342
+},
+{
+"t": "Diachronism",
+"a": 2009,
+"d": 56542362
+},
+{
+"t": "Diagnostic",
+"a": 2011,
+"d": 56542372
+},
+{
+"t": "Wind",
+"a": 2012,
+"d": 6986537
+},
+{
+"t": "Illusions",
+"a": 2013,
+"d": 7065296
+},
+{
+"t": "Au pays d’Alice…",
+"a": 2014,
+"d": 9074351
+},
+{
+"t": "Kalthoum",
+"a": 2015,
+"d": 794143021
+},
+{
+"t": "Red & Black Light",
+"a": 2015,
+"d": 10910274
+},
+{
+"t": "Entropy",
+"a": 2016,
+"d": 15016777
+},
+{
+"t": "Dalida by Ibrahim Maalouf",
+"a": 2017,
+"d": 48937592
+},
+{
+"t": "Levantine Symphony no. 1",
+"a": 2018,
+"d": 117735492
+},
+{
+"t": "S3NS",
+"a": 2019,
+"d": 100039522
+},
+{
+"t": "40 Melodies",
+"a": 2020,
+"d": 173765092
+},
+{
+"t": "First Noel",
+"a": 2021,
+"d": 262216972
+},
+{
+"t": "Capacity to Love",
+"a": 2022,
+"d": 352834907
+},
+{
+"t": "Queen of Sheba",
+"a": 2022,
+"d": 323410117
+},
+{
+"t": "Les Songes",
+"a": 2023
+},
+{
+"t": "Trumpets of Michel-Ange",
+"a": 2024,
+"d": 629359411
+},
+{
+"t": "TRUMPETS OF MICHEL-ANGE VOL. 2",
+"a": 2026,
+"d": 971245561
+},
+{
+"t": "À LA FRANÇAISE",
+"a": 2026,
+"d": 1150856261
+}
+]
+},
+"Mahavishnu Orchestra": {
+"nom": "Mahavishnu Orchestra",
+"debut": "1971",
+"fin": "1976",
+"mbid": "a2be74f5-0735-46f7-a295-7e41aab30029",
+"deezer": 5899305,
+"albums": [
+{
+"t": "The Inner Mounting Flame",
+"a": 1971,
+"d": 98995
+},
+{
+"t": "Birds of Fire",
+"a": 1973
+},
+{
+"t": "Apocalypse",
+"a": 1974,
+"d": 115857
+},
+{
+"t": "Visions of the Emerald Beyond",
+"a": 1975,
+"d": 115665
+},
+{
+"t": "Inner Worlds",
+"a": 1976,
+"d": 112952
+},
+{
+"t": "Mahavishnu",
+"a": 1984
+},
+{
+"t": "Adventures in Radioland",
+"a": 1986
+},
+{
+"t": "The Lost Trident Sessions",
+"a": 1999
+}
+]
+},
+"Cannonball Adderley": {
+"nom": "Cannonball Adderley",
+"debut": "1928-09-15",
+"fin": "1975-08-08",
+"mbid": "a4c73ebe-b2c7-4f13-b99d-2fe1f9f27da8",
+"deezer": 5622,
+"albums": [
+{
+"t": "Bohemia After Dark",
+"a": 1955
+},
+{
+"t": "Julian Cannonball Adderley",
+"a": 1955,
+"d": 231844
+},
+{
+"t": "Julian Cannonball Adderley and Strings",
+"a": 1955
+},
+{
+"t": "Presenting Cannonball Adderley",
+"a": 1955
+},
+{
+"t": "In the Land of Hi-Fi",
+"a": 1956
+},
+{
+"t": "Sophisticated Swing",
+"a": 1957
+},
+{
+"t": "Cannonball’s Sharpshooters",
+"a": 1958
+},
+{
+"t": "Gil Evans Orchestra",
+"a": 1958
+},
+{
+"t": "Jump for Joy",
+"a": 1958
+},
+{
+"t": "Somethin’ Else",
+"a": 1958,
+"d": 300267
+},
+{
+"t": "Things Are Getting Better",
+"a": 1958
+},
+{
+"t": "Alabama Concerto",
+"a": 1959
+},
+{
+"t": "Blue Spring",
+"a": 1959
+},
+{
+"t": "Cannonball Takes Charge",
+"a": 1959
+},
+{
+"t": "Cannonball Adderley and the Poll-Winners",
+"a": 1960
+},
+{
+"t": "A Child’s Introduction to Jazz",
+"a": 1961
+},
+{
+"t": "Cannonball Enroute",
+"a": 1961
+},
+{
+"t": "Know What I Mean?",
+"a": 1961
+},
+{
+"t": "Cannonball’s Bossa Nova",
+"a": 1962
+},
+{
+"t": "Nancy Wilson / Cannonball Adderley",
+"a": 1962,
+"d": 301542
+},
+{
+"t": "With The All-Star Big Band",
+"a": 1962
+},
+{
+"t": "Cannonball Adderley’s Fiddler on the Roof: Selections From the Hit Broadway Show",
+"a": 1964
+},
+{
+"t": "Domination",
+"a": 1965
+},
+{
+"t": "Quiet Nights Of Quiet Stars",
+"a": 1972
+},
+{
+"t": "Soul Of The Bible",
+"a": 1972
+},
+{
+"t": "Love, Sex, and the Zodiac",
+"a": 1974
+},
+{
+"t": "Big Man: The Legend of John Henry",
+"a": 1975
+},
+{
+"t": "Lovers",
+"a": 1975
+},
+{
+"t": "Phenix",
+"a": 1975
+},
+{
+"t": "Coast to Coast",
+"a": 1977
+},
+{
+"t": "The Sextet",
+"a": 1982
+},
+{
+"t": "Alabama Concerto",
+"a": 1991
+},
+{
+"t": "Sophisticated Swing",
+"a": 1991
+},
+{
+"t": "SALLE PLEYEL Nov. 25th, 1960 - OLYMPIA Apr. 15th, 1961",
+"a": 2003
+},
+{
+"t": "Cannonball Plays Zawinul",
+"a": 2004
+},
+{
+"t": "Jazz",
+"a": 2008
+},
+{
+"t": "The David Axelrod Years",
+"a": 2008
+},
+{
+"t": "Jazz Six Pack",
+"a": 2009
+},
+{
+"t": "Alabama / Africa",
+"a": 2011
+},
+{
+"t": "Live in Concert",
+"a": 2012
+},
+{
+"t": "The Very Best of Cannonball Adderley",
+"a": 2012
+},
+{
+"t": "Cannonball Adderley, Vol. 2: Seven Classic Albums",
+"a": 2013
+},
+{
+"t": "The Happy People",
+"a": 2013
+},
+{
+"t": "Sophisticated Swing",
+"a": 2014
+},
+{
+"t": "Somethin’ Else: The Stereo & Mono Versions (Plus Bonus Tracks)",
+"a": 2020,
+"d": 206501862
+},
+{
+"t": "On Savoy: Cannonball Adderley",
+"a": 2022
+},
+{
+"t": "Late Night Cannonball Adderley",
+"a": 2024
+}
+]
+},
+"Pat Metheny": {
+"nom": "Pat Metheny",
+"debut": "1954-08-12",
+"fin": null,
+"mbid": "7daac7f9-8fcc-485f-a14f-f8091d98cf25",
+"deezer": 12358,
+"albums": [
+{
+"t": "Jaco",
+"a": 1974
+},
+{
+"t": "Bright Size Life",
+"a": 1976,
+"d": 219140
+},
+{
+"t": "Watercolors",
+"a": 1977,
+"d": 1678606
+},
+{
+"t": "New Chautauqua",
+"a": 1979
+},
+{
+"t": "80/81",
+"a": 1980
+},
+{
+"t": "As Falls Wichita, So Falls Wichita Falls",
+"a": 1981
+},
+{
+"t": "Rejoicing",
+"a": 1984,
+"d": 1678599
+},
+{
+"t": "Song X",
+"a": 1986
+},
+{
+"t": "Different Trains / Electric Counterpoint",
+"a": 1989
+},
+{
+"t": "Question and Answer",
+"a": 1990
+},
+{
+"t": "Secret Story",
+"a": 1992,
+"d": 846984632
+},
+{
+"t": "I Can See Your House From Here",
+"a": 1994,
+"d": 332461
+},
+{
+"t": "Zero Tolerance for Silence",
+"a": 1994
+},
+{
+"t": "Beyond the Missouri Sky (Short Stories)",
+"a": 1997,
+"d": 103740
+},
+{
+"t": "The Sign of 4",
+"a": 1997
+},
+{
+"t": "Like Minds",
+"a": 1998
+},
+{
+"t": "The Move to the Groove Session",
+"a": 2000
+},
+{
+"t": "Trio 99 → 00",
+"a": 2000
+},
+{
+"t": "Parallel Universe",
+"a": 2001
+},
+{
+"t": "Upojenie",
+"a": 2002
+},
+{
+"t": "One Quiet Night",
+"a": 2003,
+"d": 339382
+},
+{
+"t": "The Song Is You",
+"a": 2004
+},
+{
+"t": "Luminescence Disc 1",
+"a": 2006,
+"d": 196974
+},
+{
+"t": "Metheny Mehldau",
+"a": 2006,
+"d": 84363
+},
+{
+"t": "The Supreme Guitarists, Vol. 1",
+"a": 2007
+},
+{
+"t": "Day Trip",
+"a": 2008,
+"d": 1345142
+},
+{
+"t": "Orchestrion",
+"a": 2010
+},
+{
+"t": "What’s It All About",
+"a": 2011,
+"d": 1134218
+},
+{
+"t": "Unity Band",
+"a": 2012,
+"d": 3351961
+},
+{
+"t": "Tap: John Zorn’s Book of Angels, Vol. 20",
+"a": 2013,
+"d": 494604951
+},
+{
+"t": "Cuong Vu Trio Meets Pat Metheny",
+"a": 2016
+},
+{
+"t": "From This Place",
+"a": 2020,
+"d": 132261912
+},
+{
+"t": "Live At North Sea Jazz Festival 2003",
+"a": 2021
+},
+{
+"t": "Road to the Sun",
+"a": 2021
+},
+{
+"t": "Dream Box",
+"a": 2023,
+"d": 892840212
+},
+{
+"t": "MoonDial",
+"a": 2024
+},
+{
+"t": "Side‐Eye III+",
+"a": 2026,
+"d": 863633872
+}
+]
+},
+"Scott Joplin": {
+"nom": "Scott Joplin",
+"debut": "1868-11-24",
+"fin": "1917-04-01",
+"mbid": "aec8a328-d2e8-4780-b2ea-318c7f8d6f75",
+"deezer": 9140,
+"albums": [
+{
+"t": "The Complete Piano Works of Scott Joplin",
+"a": 1960
+},
+{
+"t": "Piano Rags by Scott Joplin",
+"a": 1970
+},
+{
+"t": "Piano Rags by Scott Joplin, Volume II",
+"a": 1972
+},
+{
+"t": "E. Power Biggs Plays Scott Joplin on the Pedal Harpsichord",
+"a": 1973
+},
+{
+"t": "The Red Back Book",
+"a": 1973
+},
+{
+"t": "Elite Syncopations",
+"a": 1974
+},
+{
+"t": "Magnetic Rag",
+"a": 1974
+},
+{
+"t": "Palm Leaf Rag",
+"a": 1974
+},
+{
+"t": "Piano Rags by Scott Joplin, Volume III",
+"a": 1974
+},
+{
+"t": "Plays Ragtime Music of the Sting",
+"a": 1974
+},
+{
+"t": "The Art of Scott Joplin",
+"a": 1974
+},
+{
+"t": "The Sting",
+"a": 1974
+},
+{
+"t": "The Easy Winners",
+"a": 1975,
+"d": 11206386
+},
+{
+"t": "Digital Ragtime / Wall Street Rag",
+"a": 1985
+},
+{
+"t": "Piano Rags",
+"a": 1987
+},
+{
+"t": "Euphonic Sounds: The Scott Joplin Album",
+"a": 1988
+},
+{
+"t": "Scott Joplin on Guitar",
+"a": 1990
+},
+{
+"t": "The Red Back Book / Elite Syncopations",
+"a": 1990
+},
+{
+"t": "The Complete Scott Joplin Volume 2",
+"a": 1991
+},
+{
+"t": "Ragtime",
+"a": 1992
+},
+{
+"t": "Scott Joplin’s Rag Time",
+"a": 1992
+},
+{
+"t": "The Complete Scott Joplin Volume 3",
+"a": 1992
+},
+{
+"t": "Treemonisha",
+"a": 1992
+},
+{
+"t": "Marches, Waltzes & Rags of Scott Joplin",
+"a": 1993
+},
+{
+"t": "The Best of Scott Joplin",
+"a": 1993
+},
+{
+"t": "Piano Favourites",
+"a": 1994
+},
+{
+"t": "Ragtime",
+"a": 1994
+},
+{
+"t": "Piano Rags",
+"a": 1995
+},
+{
+"t": "The Complete Rags of Scott Joplin",
+"a": 1995
+},
+{
+"t": "Michael Krücker spielt Scott Joplin",
+"a": 1997
+},
+{
+"t": "The Complete Piano Music of Scott Joplin",
+"a": 1997
+},
+{
+"t": "It's Ragtime",
+"a": 1998
+},
+{
+"t": "Scott Joplin on Guitar, Volume 2",
+"a": 1998
+},
+{
+"t": "The Complete Rags of Scott Joplin, Volume 1",
+"a": 1998
+},
+{
+"t": "Scott Joplin on Guitar, Volume 3",
+"a": 1999
+},
+{
+"t": "Scott Joplin on Guitar, Volume 4",
+"a": 1999
+},
+{
+"t": "The Entertainer",
+"a": 1999
+},
+{
+"t": "Scott Joplin: Greatest Ragtime Hits",
+"a": 2000
+},
+{
+"t": "The Collected Piano Works, Volume 1",
+"a": 2000
+},
+{
+"t": "The Complete Rags of Scott Joplin, Volume 2",
+"a": 2001
+},
+{
+"t": "The Complete Rags, Marches, Waltzes & Songs",
+"a": 2002
+},
+{
+"t": "Piano Rags, Vol. 1",
+"a": 2004
+},
+{
+"t": "The King of Ragtime",
+"a": 2004
+},
+{
+"t": "Rags to Riches: The Essential Hits",
+"a": 2005
+},
+{
+"t": "Piano Rags, Vol. 2",
+"a": 2007
+},
+{
+"t": "The Entertainer - The Very Best of Scott Joplin",
+"a": 2009
+},
+{
+"t": "Treemonisha",
+"a": 2011
+},
+{
+"t": "Scott Joplin: The Complete Rags, Waltzes & Marches",
+"a": 2017
+},
+{
+"t": "Scott Joplin's Original Rags Played by the Composer (1896-1917)",
+"a": 2020
+},
+{
+"t": "Very Best of Scott Joplin",
+"a": 2021,
+"d": 216847912
+},
+{
+"t": "Reflections: Scott Joplin Reconsidered",
+"a": 2022
+},
+{
+"t": "The Complete Works for Piano",
+"a": 2023
+}
+]
+},
+"Charlie Parker": {
+"nom": "Charlie Parker",
+"debut": "1920-08-29",
+"fin": "1955-03-12",
+"mbid": "c7356af9-9ea6-4a78-a55b-c73775716312",
+"deezer": 2692,
+"albums": [
+{
+"t": "Charlie Parker With Strings",
+"a": 1949
+},
+{
+"t": "Charlie Parker Sextet",
+"a": 1950
+},
+{
+"t": "New Sounds In Modern Music, Volume 2",
+"a": 1951
+},
+{
+"t": "Red Norvo's Fabulous Jam Session",
+"a": 1951
+},
+{
+"t": "Bird and Diz",
+"a": 1952,
+"d": 126484472
+},
+{
+"t": "New Sounds In Modern Music, Volume 3",
+"a": 1952
+},
+{
+"t": "New Sounds In Modern Music, Volume 4",
+"a": 1952
+},
+{
+"t": "South of the Border",
+"a": 1952
+},
+{
+"t": "Bird - Diz - Bud - Max",
+"a": 1953
+},
+{
+"t": "Charlie Parker",
+"a": 1954
+},
+{
+"t": "Charlie Parker Memorial Vol. 1",
+"a": 1955,
+"d": 82421392
+},
+{
+"t": "The Charlie Parker Story",
+"a": 1956
+},
+{
+"t": "Plays Cole Porter - The Genius of Charlie Parker #5",
+"a": 1957,
+"d": 126484602
+},
+{
+"t": "An Historical Meeting At The Summit",
+"a": 1961
+},
+{
+"t": "The Happy \"Bird\"",
+"a": 1961
+},
+{
+"t": "Once There Was Bird",
+"a": 1962
+},
+{
+"t": "Fragments",
+"a": 1982
+},
+{
+"t": "Royal Roost Bop",
+"a": 1982
+},
+{
+"t": "Charlie Parker in Sweden 1950",
+"a": 1986
+},
+{
+"t": "Jam Session",
+"a": 1990,
+"d": 70202432
+},
+{
+"t": "Bird’s Night",
+"a": 1991
+},
+{
+"t": "An Evening at Home With the Bird",
+"a": 1992,
+"d": 69991802
+},
+{
+"t": "Bird on the Wing",
+"a": 1993
+},
+{
+"t": "Jazz Do It",
+"a": 1995
+},
+{
+"t": "Jazz Greats, Volume 11: Charlie Parker: Out of Nowhere",
+"a": 1996
+},
+{
+"t": "Blue Rondo",
+"a": 1997
+},
+{
+"t": "Super Session",
+"a": 2002
+},
+{
+"t": "Bird's Nest",
+"a": 2005
+},
+{
+"t": "Night in Tunisia",
+"a": 2006
+},
+{
+"t": "At Café Society",
+"a": 2020
+},
+{
+"t": "Bird And Diz",
+"a": 2020
+},
+{
+"t": "Charlie Parker With Strings",
+"a": 2020
+},
+{
+"t": "Complete Recordings",
+"a": 2020
+},
+{
+"t": "Now's The Time",
+"a": 2020
+},
+{
+"t": "Plays Cole Porter",
+"a": 2020
+},
+{
+"t": "Radio Bird",
+"a": 2023
+},
+{
+"t": "The Fire and the Flight",
+"a": 2025
+}
+]
+},
+"Stan Getz": {
+"nom": "Stan Getz",
+"debut": "1927-02-02",
+"fin": "1991-06-06",
+"mbid": "8f2422ab-0ec6-4c92-80c4-afe9622fab32",
+"deezer": 3458,
+"albums": [
+{
+"t": "And the Angels Swing / Symphony Sid's Idea",
+"a": 1947
+},
+{
+"t": "Billie and Stan",
+"a": 1954
+},
+{
+"t": "Split Kick",
+"a": 1954
+},
+{
+"t": "Diz and Getz",
+"a": 1955
+},
+{
+"t": "Hamp and Getz",
+"a": 1955
+},
+{
+"t": "West Coast Jazz",
+"a": 1955,
+"d": 248700
+},
+{
+"t": "Moonlight in Vermont",
+"a": 1956
+},
+{
+"t": "The Brothers",
+"a": 1956
+},
+{
+"t": "For Musicians Only",
+"a": 1957
+},
+{
+"t": "Getz Meets Mulligan in Hi‐Fi",
+"a": 1957,
+"d": 499517041
+},
+{
+"t": "Stan Getz and The Oscar Peterson Trio",
+"a": 1957,
+"d": 126483162
+},
+{
+"t": "Getz-Tjader Sextet",
+"a": 1958
+},
+{
+"t": "Sittin' In",
+"a": 1958
+},
+{
+"t": "Stan Getz Quartets",
+"a": 1959
+},
+{
+"t": "Cool Velvet",
+"a": 1961
+},
+{
+"t": "Focus",
+"a": 1961,
+"d": 71053722
+},
+{
+"t": "Recorded Fall 1961",
+"a": 1961,
+"d": 12436394
+},
+{
+"t": "At Storyville Vol. 2",
+"a": 1962
+},
+{
+"t": "Big Band Bossa Nova",
+"a": 1962
+},
+{
+"t": "Jazz Samba",
+"a": 1962,
+"d": 69816472
+},
+{
+"t": "Jazz Samba Encore!",
+"a": 1963
+},
+{
+"t": "Stan Getz With Guest Artist Laurindo Almeida",
+"a": 1963
+},
+{
+"t": "Getz / Gilberto",
+"a": 1964,
+"d": 70498172
+},
+{
+"t": "Interpretations",
+"a": 1965
+},
+{
+"t": "Sweet Rain",
+"a": 1967
+},
+{
+"t": "Voices",
+"a": 1967
+},
+{
+"t": "Stan Getz & Bill Evans",
+"a": 1973,
+"d": 70763452
+},
+{
+"t": "Captain Marvel",
+"a": 1975
+},
+{
+"t": "The Best of Two Worlds",
+"a": 1976,
+"d": 1455398
+},
+{
+"t": "Children of the World",
+"a": 1978
+},
+{
+"t": "Forest Eyes",
+"a": 1980
+},
+{
+"t": "Voyage",
+"a": 1986
+},
+{
+"t": "A Song After Sundown (Stan Getz With Arthur Fiedler At Tanglewood)",
+"a": 1987
+},
+{
+"t": "Stan Getz Plays",
+"a": 1988
+},
+{
+"t": "The Lyrical Stan Getz",
+"a": 1988
+},
+{
+"t": "The Sound of Jazz",
+"a": 1988
+},
+{
+"t": "Just Friends",
+"a": 1989
+},
+{
+"t": "The Getz-Gilberto Story",
+"a": 1989
+},
+{
+"t": "Apasionado",
+"a": 1990
+},
+{
+"t": "At Storyville, Volumes 1 & 2",
+"a": 1990
+},
+{
+"t": "Billy Highstreet Samba",
+"a": 1990
+},
+{
+"t": "Hamp and Getz",
+"a": 1990
+},
+{
+"t": "In Denmark 1958-59",
+"a": 1990
+},
+{
+"t": "Stan Getz With Cal Tjader",
+"a": 1990
+},
+{
+"t": "Stan Getz meets João & Astrud Gilberto",
+"a": 1990
+},
+{
+"t": "The Master",
+"a": 1990
+},
+{
+"t": "Opus de Bop",
+"a": 1991
+},
+{
+"t": "Scandinavian Days",
+"a": 1991
+},
+{
+"t": "You Gotta Pay the Band",
+"a": 1991
+},
+{
+"t": "Another World",
+"a": 1992
+},
+{
+"t": "Double Exposure",
+"a": 1992
+},
+{
+"t": "L.A. Get-Together!",
+"a": 1992
+},
+{
+"t": "Prezervation",
+"a": 1992
+},
+{
+"t": "Spring Is Here",
+"a": 1992
+},
+{
+"t": "Sweetie Pie",
+"a": 1992
+},
+{
+"t": "Nature Boy",
+"a": 1993
+},
+{
+"t": "Samba & Bossa Nova",
+"a": 1993
+},
+{
+"t": "Stan Getz Featuring Joao & Astrud Gilberto",
+"a": 1993
+},
+{
+"t": "Nobody Else But Me",
+"a": 1994
+},
+{
+"t": "Stan Getz",
+"a": 1994
+},
+{
+"t": "The Peacocks",
+"a": 1994
+},
+{
+"t": "Blue Skies",
+"a": 1995,
+"d": 295913
+},
+{
+"t": "Tonight In Paris",
+"a": 1995
+},
+{
+"t": "Stan Meets Chet",
+"a": 1996
+},
+{
+"t": "In Concert",
+"a": 1997
+},
+{
+"t": "Jazz 'Round Midnight: Bossa Nova",
+"a": 1998
+},
+{
+"t": "Ultimate Stan Getz",
+"a": 1998
+},
+{
+"t": "What the World Needs Now: Stan Getz Plays Bacharach and David",
+"a": 1998
+},
+{
+"t": "Imported From Europe",
+"a": 1999
+},
+{
+"t": "Live",
+"a": 1999
+},
+{
+"t": "The Steamer",
+"a": 1999
+},
+{
+"t": "Award Winner",
+"a": 2000
+},
+{
+"t": "Cool Bebop",
+"a": 2000
+},
+{
+"t": "Poetry",
+"a": 2001
+},
+{
+"t": "The Best of Stan Getz",
+"a": 2001
+},
+{
+"t": "Café Montmartre",
+"a": 2002
+},
+{
+"t": "I Grandi Del Jazz - Stan Gets & The Oscar Peterson Trio",
+"a": 2002
+},
+{
+"t": "Stan Getz Plays",
+"a": 2002
+},
+{
+"t": "Stan Getz and the Cool Sounds",
+"a": 2002
+},
+{
+"t": "Bossas and Ballads: The Lost Sessions",
+"a": 2003,
+"d": 219200
+},
+{
+"t": "Complete Studio Sessions",
+"a": 2003
+},
+{
+"t": "Didn't We",
+"a": 2003,
+"d": 4009341
+},
+{
+"t": "Reflections",
+"a": 2003
+},
+{
+"t": "The Other Side of Stan Getz",
+"a": 2004
+},
+{
+"t": "The Other Side of Stan Getz",
+"a": 2004
+},
+{
+"t": "Jazz in Paris: Communications '72",
+"a": 2007
+},
+{
+"t": "Tangerine",
+"a": 2007
+},
+{
+"t": "Jazz Giants '58",
+"a": 2008,
+"d": 12443858
+},
+{
+"t": "Stan Getz at Nalen",
+"a": 2011
+},
+{
+"t": "The Essential Stan Getz: The Columbia Years",
+"a": 2013,
+"d": 6871183
+},
+{
+"t": "Big Band Bossa Nova",
+"a": 2014
+},
+{
+"t": "Moments In Time",
+"a": 2016
+},
+{
+"t": "The Girl from Ipanema",
+"a": 2016
+},
+{
+"t": "For Musicians Only - The Complete Sessions: Live & Studio",
+"a": 2019
+},
+{
+"t": "Stan Getz and Gerry Mulligan / Stan Getz and the Oscar Peterson Trio",
+"a": 2020
+},
+{
+"t": "The Oscar Pettiford Memorial Concert",
+"a": 2024,
+"d": 558748022
+},
+{
+"t": "City Nights",
+"a": 2025,
+"d": 710486131
+}
+]
+},
+"Kamasi Washington": {
+"nom": "Kamasi Washington",
+"debut": "1981-02-18",
+"fin": null,
+"mbid": "c7a3e868-c6d8-4512-a5ef-f6cbe42899b0",
+"deezer": 5196129,
+"albums": [
+{
+"t": "The Proclamation",
+"a": 2007
+},
+{
+"t": "Light of the World",
+"a": 2008
+},
+{
+"t": "The Epic",
+"a": 2015,
+"d": 9865160
+},
+{
+"t": "Heaven and Earth",
+"a": 2018,
+"d": 65318692
+},
+{
+"t": "Emergency Exit",
+"a": 2020
+},
+{
+"t": "Fearless Movement",
+"a": 2024,
+"d": 572058591
+}
+]
+},
+"Coleman Hawkins": {
+"nom": "Coleman Hawkins",
+"debut": "1904-11-21",
+"fin": "1969-05-19",
+"mbid": "5c8cb181-38fe-4300-8153-650b2ed0258f",
+"deezer": 54803,
+"albums": [
+{
+"t": "Fletcher Henderson and His Connie’s Inn Orchestra",
+"a": 1954
+},
+{
+"t": "Sir Charles Thompson and His Band Starring Coleman Hawkins",
+"a": 1954
+},
+{
+"t": "The \"Hawk\" Talks",
+"a": 1955
+},
+{
+"t": "The Hawk Returns",
+"a": 1955
+},
+{
+"t": "The Hawk in Hi-Fi",
+"a": 1956
+},
+{
+"t": "The Genius of Coleman Hawkins",
+"a": 1957
+},
+{
+"t": "The Hawk Flies High",
+"a": 1957
+},
+{
+"t": "Blues Groove",
+"a": 1958
+},
+{
+"t": "Sittin' In",
+"a": 1958
+},
+{
+"t": "Soul",
+"a": 1958
+},
+{
+"t": "The Gilded Hawk",
+"a": 1958
+},
+{
+"t": "The High and Mighty Hawk",
+"a": 1958
+},
+{
+"t": "Coleman Hawkins encounters Ben Webster",
+"a": 1959,
+"d": 72069552
+},
+{
+"t": "Hawk Eyes",
+"a": 1959
+},
+{
+"t": "Swingville: Coleman Hawkins With the Red Garland Trio",
+"a": 1959
+},
+{
+"t": "Very Saxy",
+"a": 1959
+},
+{
+"t": "At Ease With Coleman Hawkins",
+"a": 1960
+},
+{
+"t": "Coleman Hawkins and Confrères",
+"a": 1960
+},
+{
+"t": "Jazz Reunion",
+"a": 1961
+},
+{
+"t": "Night Hawk",
+"a": 1961
+},
+{
+"t": "Stasch",
+"a": 1961
+},
+{
+"t": "The Hawk Relaxes",
+"a": 1961
+},
+{
+"t": "The Hawk Swings",
+"a": 1961
+},
+{
+"t": "Desafinado",
+"a": 1962,
+"d": 68899751
+},
+{
+"t": "Back in Bean's Bag",
+"a": 1963
+},
+{
+"t": "Bluesey Burrell",
+"a": 1963
+},
+{
+"t": "Duke Ellington Meets Coleman Hawkins",
+"a": 1963
+},
+{
+"t": "Sonny Meets Hawk!",
+"a": 1963
+},
+{
+"t": "Coleman Hawkins",
+"a": 1965
+},
+{
+"t": "Wrapped Tight",
+"a": 1965
+},
+{
+"t": "52nd Street; Volume 2",
+"a": 1974
+},
+{
+"t": "Sirius",
+"a": 1974
+},
+{
+"t": "In the Hush of the Night",
+"a": 1977
+},
+{
+"t": "Body and Soul",
+"a": 1988
+},
+{
+"t": "In a Mellow Tone",
+"a": 1988
+},
+{
+"t": "Accent on Tenor Sax",
+"a": 1989
+},
+{
+"t": "Three Great Swing Saxophones",
+"a": 1989
+},
+{
+"t": "Coleman Hawkins: 1927-1939",
+"a": 1990
+},
+{
+"t": "Father Bean",
+"a": 1990
+},
+{
+"t": "Commodore Classics In Swing Coleman Hawkins",
+"a": 1991
+},
+{
+"t": "Dali",
+"a": 1991
+},
+{
+"t": "Jam Session in Swingville",
+"a": 1992
+},
+{
+"t": "Oh Captain! The First Jazz Show‐Tune Album With Vocals",
+"a": 1993
+},
+{
+"t": "Standards / Warhorses",
+"a": 1993
+},
+{
+"t": "The Hawk Takes Flight",
+"a": 1993
+},
+{
+"t": "The Bop Years",
+"a": 1994
+},
+{
+"t": "James P. Johnson & Coleman Hawkins",
+"a": 1995
+},
+{
+"t": "Cool Groove",
+"a": 1996
+},
+{
+"t": "Hawk Talk",
+"a": 1996
+},
+{
+"t": "Sax, vol 1",
+"a": 1996
+},
+{
+"t": "Solitude",
+"a": 1996
+},
+{
+"t": "Good Old Broadway",
+"a": 1997
+},
+{
+"t": "The Genius of Coleman Hawkins",
+"a": 1997
+},
+{
+"t": "Dutch Treat! Coleman Hawkins in Holland",
+"a": 1998
+},
+{
+"t": "Hawk's Groove",
+"a": 1999
+},
+{
+"t": "At the Golden Circle",
+"a": 2001
+},
+{
+"t": "Portrait",
+"a": 2001
+},
+{
+"t": "Get Happy",
+"a": 2002
+},
+{
+"t": "Prestige Profiles",
+"a": 2004
+},
+{
+"t": "and His Confréres",
+"a": 2010
+},
+{
+"t": "Coleman Hawkins",
+"a": 2011
+},
+{
+"t": "Sonny Rollins, Coleman Hawkins: Together at Newport 1963",
+"a": 2016
+},
+{
+"t": "Savoy Ballroom Sessions (Live)",
+"a": 2018,
+"d": 79149212
+},
+{
+"t": "Selected Sessions (1934-1943)",
+"a": 2019
+},
+{
+"t": "Too Cool",
+"a": 2022
+},
+{
+"t": "Hawk Eyes",
+"a": 2023
+},
+{
+"t": "Coleman Hawkins and His Orchestra",
+"a": 2025
+}
+]
+},
+"Oscar Peterson": {
+"nom": "Oscar Peterson",
+"debut": "1925-08-15",
+"fin": "2007-12-23",
+"mbid": "ed801bdd-f057-41c0-94fb-76cb5676cd59",
+"deezer": 9123,
+"albums": [
+{
+"t": "Plays Pretty",
+"a": 1952,
+"d": 80672142
+},
+{
+"t": "This Is Oscar Peterson at the Piano",
+"a": 1952
+},
+{
+"t": "Oscar Peterson Plays Cole Porter",
+"a": 1953
+},
+{
+"t": "Oscar Peterson Plays Duke Ellington",
+"a": 1953,
+"d": 15801384
+},
+{
+"t": "Oscar Peterson Plays George Gershwin",
+"a": 1953
+},
+{
+"t": "Oscar Peterson Plays Irving Berlin",
+"a": 1953
+},
+{
+"t": "Dale's Wail",
+"a": 1954
+},
+{
+"t": "Oscar Peterson Plays Richard Rodgers",
+"a": 1954
+},
+{
+"t": "Recital by Oscar Peterson",
+"a": 1954
+},
+{
+"t": "Oscar Peterson Plays Jimmy McHugh",
+"a": 1955
+},
+{
+"t": "In a Romantic Mood",
+"a": 1956
+},
+{
+"t": "Oscar Peterson Plays Count Basie",
+"a": 1956
+},
+{
+"t": "Tenderly",
+"a": 1956
+},
+{
+"t": "An Evening With Oscar Peterson",
+"a": 1957
+},
+{
+"t": "Louis Armstrong Meets Oscar Peterson",
+"a": 1957,
+"d": 70498462
+},
+{
+"t": "Soft Sands",
+"a": 1957
+},
+{
+"t": "Oscar Peterson Plays \"My Fair Lady\"",
+"a": 1958
+},
+{
+"t": "Ben Webster Meets Oscar Peterson",
+"a": 1959,
+"d": 123912162
+},
+{
+"t": "Oscar Peterson Plays Porgy & Bess",
+"a": 1959
+},
+{
+"t": "Oscar Peterson Plays the Cole Porter Songbook",
+"a": 1959
+},
+{
+"t": "Oscar Peterson Plays the Duke Ellington Song Book",
+"a": 1959
+},
+{
+"t": "Oscar Peterson Plays the George Gershwin Songbook",
+"a": 1959
+},
+{
+"t": "Oscar Peterson Plays the Harold Arlen Song Book",
+"a": 1959
+},
+{
+"t": "Oscar Peterson Plays the Harry Warren and Vincent Youmans Song Books",
+"a": 1959
+},
+{
+"t": "Oscar Peterson Plays the Irving Berlin Songbook",
+"a": 1959
+},
+{
+"t": "Oscar Peterson Plays the Jerome Kern Songbook",
+"a": 1959
+},
+{
+"t": "Oscar Peterson Plays the Jimmy McHugh Song Book",
+"a": 1959
+},
+{
+"t": "Oscar Peterson Plays the Richard Rodgers Songbook",
+"a": 1959
+},
+{
+"t": "The Jazz Soul of Oscar Peterson",
+"a": 1959
+},
+{
+"t": "Oscar Peterson & Nelson Riddle",
+"a": 1963,
+"d": 272136
+},
+{
+"t": "Blues Etude",
+"a": 1966
+},
+{
+"t": "Put On a Happy Face",
+"a": 1966
+},
+{
+"t": "Soul Español",
+"a": 1966
+},
+{
+"t": "Something Warm",
+"a": 1967
+},
+{
+"t": "Exclusively for my Friends - Vol. II: Girl Talk",
+"a": 1968
+},
+{
+"t": "Exclusively for my Friends - Vol. 1: Action",
+"a": 1969
+},
+{
+"t": "Exclusively for my Friends – Vol. V: Mellow Mood",
+"a": 1969
+},
+{
+"t": "Exclusively for my Friends – Vol. VI: Travelin' On",
+"a": 1969
+},
+{
+"t": "Motions and Emotions",
+"a": 1969
+},
+{
+"t": "Tracks",
+"a": 1970,
+"d": 7353825
+},
+{
+"t": "Reunion Blues",
+"a": 1971
+},
+{
+"t": "Great Connection",
+"a": 1974
+},
+{
+"t": "Happy Time",
+"a": 1975
+},
+{
+"t": "Oscar Peterson & Harry Edison",
+"a": 1975
+},
+{
+"t": "“Satch” and “Josh”",
+"a": 1975
+},
+{
+"t": "Ella and Oscar",
+"a": 1976
+},
+{
+"t": "\"The Giants\"",
+"a": 1977
+},
+{
+"t": "Misty",
+"a": 1977
+},
+{
+"t": "Jazz Maturity... Where It's Coming From",
+"a": 1978
+},
+{
+"t": "The Trumpet Summit Meets the Oscar Peterson Big Four",
+"a": 1980,
+"d": 160724
+},
+{
+"t": "Face to Face",
+"a": 1982,
+"d": 182959102
+},
+{
+"t": "The Alternate Blues",
+"a": 1982,
+"d": 160776
+},
+{
+"t": "The Personal Touch",
+"a": 1982,
+"d": 227759
+},
+{
+"t": "Blues In Chicago 1955",
+"a": 1983
+},
+{
+"t": "Two of the Few",
+"a": 1983
+},
+{
+"t": "The Good Life",
+"a": 1984
+},
+{
+"t": "Porgy and Bess",
+"a": 1985,
+"d": 160806
+},
+{
+"t": "Yessir, That's My Baby",
+"a": 1986
+},
+{
+"t": "Benny Carter Meets Oscar Peterson",
+"a": 1987
+},
+{
+"t": "Oscar Peterson & Dizzy Gillespie",
+"a": 1987
+},
+{
+"t": "Oscar Peterson + Harry Edison + Eddie \"Cleanhead\" Vinson",
+"a": 1987
+},
+{
+"t": "Romance: The Vocal Styling of Oscar Peterson",
+"a": 1990
+},
+{
+"t": "In the Key of Oscar",
+"a": 1992
+},
+{
+"t": "Night Rider",
+"a": 1992
+},
+{
+"t": "Oscar Peterson and Roy Eldridge",
+"a": 1992
+},
+{
+"t": "Time After Time",
+"a": 1992
+},
+{
+"t": "Hallelujah Time!",
+"a": 1993
+},
+{
+"t": "Plays Count Basie",
+"a": 1993
+},
+{
+"t": "The Timekeepers",
+"a": 1993
+},
+{
+"t": "Three Originals, Volume 2",
+"a": 1993
+},
+{
+"t": "Fallin' In Love With Oscar",
+"a": 1994
+},
+{
+"t": "Oscar Peterson & Clark Terry",
+"a": 1994
+},
+{
+"t": "Side by Side",
+"a": 1994
+},
+{
+"t": "1951",
+"a": 1995
+},
+{
+"t": "An Oscar Peterson Christmas",
+"a": 1995,
+"d": 1705833
+},
+{
+"t": "Jousts",
+"a": 1995
+},
+{
+"t": "The More I See You",
+"a": 1995
+},
+{
+"t": "Bursting Out With the All-Star Big Band! / Swinging Brass",
+"a": 1996
+},
+{
+"t": "Oscar Peterson Meets Roy Hargrove and Ralph Moore",
+"a": 1996
+},
+{
+"t": "Two Originals: Walking the Line / Another Day",
+"a": 1996
+},
+{
+"t": "A Royal Wedding Suite",
+"a": 1998
+},
+{
+"t": "Buddy DeFranco and Oscar Peterson Play George Gershwin",
+"a": 1998
+},
+{
+"t": "Oscar and Benny",
+"a": 1998
+},
+{
+"t": "Satch & Josh... Again",
+"a": 1998
+},
+{
+"t": "Jazz in Paris: Stéphane Grappelli Quartet, Volume 1",
+"a": 2000
+},
+{
+"t": "Jazz in Paris: Stéphane Grappelli Quartet, Volume 2",
+"a": 2000
+},
+{
+"t": "Oscar Peterson & Jon Faddis",
+"a": 2000
+},
+{
+"t": "Trail of Dreams: A Canadian Suite",
+"a": 2000
+},
+{
+"t": "Con Alma",
+"a": 2001
+},
+{
+"t": "Oscar's Blues",
+"a": 2001
+},
+{
+"t": "The Piano Player",
+"a": 2001
+},
+{
+"t": "Mack the knife",
+"a": 2004
+},
+{
+"t": "Keyboard",
+"a": 2005
+},
+{
+"t": "Fly Me to the Moon",
+"a": 2006
+},
+{
+"t": "Satch and Josh....Again",
+"a": 2006
+},
+{
+"t": "Date With Oscar",
+"a": 2007
+},
+{
+"t": "Une Anthologie 1952/1956 (Plays Basie And Others / Live!)",
+"a": 2007
+},
+{
+"t": "Standards",
+"a": 2010
+},
+{
+"t": "Unmistakable (Zenph Re-Performance)",
+"a": 2011
+},
+{
+"t": "Con Alma - The Oscar Peterson Trio – Live in Lugano, 1964",
+"a": 2023
+},
+{
+"t": "Hannover 1972",
+"a": 2023,
+"d": 440540017
+},
+{
+"t": "Love Ballade",
+"a": 2023
+},
+{
+"t": "Oscar Peterson Trio Live at the Tivoli Gardens May 29th. 1965 (Restauración 2023)",
+"a": 2023,
+"d": 523882652
+},
+{
+"t": "Plays The Blues",
+"a": 2025
+}
+]
+},
+"Gregory Porter": {
+"nom": "Gregory Porter",
+"debut": "1971-11-04",
+"fin": null,
+"mbid": "7ac1e33f-0cdf-4e81-b914-41830700d746",
+"deezer": 1035779,
+"albums": [
+{
+"t": "Water",
+"a": 2010
+},
+{
+"t": "Be Good",
+"a": 2012
+},
+{
+"t": "The Work Song EP",
+"a": 2012
+},
+{
+"t": "Liquid Spirit",
+"a": 2013
+},
+{
+"t": "Great Voices of Harlem",
+"a": 2014
+},
+{
+"t": "Take Me to the Alley",
+"a": 2016,
+"d": 13028818
+},
+{
+"t": "Nat “King” Cole & Me",
+"a": 2017
+},
+{
+"t": "All Rise",
+"a": 2020,
+"d": 126083462
+},
+{
+"t": "Christmas Wish",
+"a": 2023,
+"d": 482176335
+}
+]
+},
+"Billie Holiday": {
+"nom": "Billie Holiday",
+"debut": "1915-04-07",
+"fin": "1959-07-17",
+"mbid": "d59c4cda-11d9-48db-8bfe-b557ee602aed",
+"deezer": 1036,
+"albums": [
+{
+"t": "Billie Holiday",
+"a": 1947
+},
+{
+"t": "Lover Man",
+"a": 1951,
+"d": 80674212
+},
+{
+"t": "Billie Holiday Sings",
+"a": 1952
+},
+{
+"t": "Solitude",
+"a": 1952,
+"d": 79884822
+},
+{
+"t": "An Evening With Billie Holiday",
+"a": 1953,
+"d": 87722712
+},
+{
+"t": "Billie Holiday",
+"a": 1954
+},
+{
+"t": "Billie and Stan",
+"a": 1954
+},
+{
+"t": "Music for Torching",
+"a": 1955,
+"d": 211425492
+},
+{
+"t": "Jazz Recital",
+"a": 1956
+},
+{
+"t": "Lady Sings the Blues",
+"a": 1956,
+"d": 80675542
+},
+{
+"t": "Velvet Mood",
+"a": 1956,
+"d": 211425112
+},
+{
+"t": "Body and Soul",
+"a": 1957,
+"d": 81454742
+},
+{
+"t": "Lady in Satin",
+"a": 1958,
+"d": 1490075
+},
+{
+"t": "Songs for Distingué Lovers",
+"a": 1958,
+"d": 79884592
+},
+{
+"t": "Stay With Me",
+"a": 1958,
+"d": 141386782
+},
+{
+"t": "The Blues Are Brewin’",
+"a": 1958,
+"d": 79884732
+},
+{
+"t": "All or Nothing at All",
+"a": 1959,
+"d": 79884682
+},
+{
+"t": "Last Recording",
+"a": 1959,
+"d": 141378142
+},
+{
+"t": "Songs & Conversations",
+"a": 1973
+},
+{
+"t": "Billie Holiday at Storyville",
+"a": 1976
+},
+{
+"t": "Don't Explain",
+"a": 1990
+},
+{
+"t": "The voice",
+"a": 1992
+},
+{
+"t": "Love Me or Leave Me",
+"a": 1995,
+"d": 56368692
+},
+{
+"t": "On The Sentimental Side",
+"a": 1995,
+"d": 7334344
+},
+{
+"t": "Billie Holiday",
+"a": 1998
+},
+{
+"t": "Billie Holiday: Star Power",
+"a": 2001
+},
+{
+"t": "Singing Love Songs",
+"a": 2002
+},
+{
+"t": "Body & Soul",
+"a": 2003
+},
+{
+"t": "Les Plus Beaux Moments Jazz",
+"a": 2003
+},
+{
+"t": "You Go to My Head / Blue Moon / Tenderly",
+"a": 2003,
+"d": 900764862
+},
+{
+"t": "The Love Songs",
+"a": 2004
+},
+{
+"t": "Romance in the Dark, Vol. 1",
+"a": 2005,
+"d": 1172057
+},
+{
+"t": "Lady Day",
+"a": 2007
+},
+{
+"t": "The Man I Love",
+"a": 2007
+},
+{
+"t": "All Of Me (The Columbia Singles 1940 - 1941)",
+"a": 2015
+},
+{
+"t": "Misty & Blue",
+"a": 2023,
+"d": 508619871
+}
+]
+},
+"Dizzy Gillespie": {
+"nom": "Dizzy Gillespie",
+"debut": "1917-10-21",
+"fin": "1993-01-06",
+"mbid": "e9ba8ccb-505f-4e5c-b909-65998d0d35b5",
+"deezer": 9242,
+"albums": [
+{
+"t": "Dizzy Gillespie and His All-Stars",
+"a": 1947
+},
+{
+"t": "Dizzy Gillespie Plays & Johnny Richards Conducts",
+"a": 1950
+},
+{
+"t": "Modern Jazz Trumpets",
+"a": 1951
+},
+{
+"t": "Red Norvo's Fabulous Jam Session",
+"a": 1951
+},
+{
+"t": "Bird and Diz",
+"a": 1952,
+"d": 126484472
+},
+{
+"t": "Dizzy Gillespie",
+"a": 1952
+},
+{
+"t": "Dizzy Gillespie, Vol. 2",
+"a": 1952
+},
+{
+"t": "Dizzy, Volume 2",
+"a": 1952
+},
+{
+"t": "Dizzy, Volume I",
+"a": 1952
+},
+{
+"t": "Hot Vs. Cool (A Battle of Jazz)",
+"a": 1952
+},
+{
+"t": "Bird - Diz - Bud - Max",
+"a": 1953
+},
+{
+"t": "Dizzy Gillespie Plays in Paris",
+"a": 1953
+},
+{
+"t": "Dizzy Over Paris",
+"a": 1953
+},
+{
+"t": "Dizzy in Paris",
+"a": 1953
+},
+{
+"t": "Horn of Plenty",
+"a": 1953
+},
+{
+"t": "Blow That Horn! Dizzy Gillespie, Vol. 1",
+"a": 1954
+},
+{
+"t": "Diz and Getz",
+"a": 1955
+},
+{
+"t": "Dizzy and Strings",
+"a": 1955
+},
+{
+"t": "Jazz Recital",
+"a": 1955
+},
+{
+"t": "New Jazz Sounds",
+"a": 1955
+},
+{
+"t": "Roy & Diz",
+"a": 1955
+},
+{
+"t": "Jazz Creations of Dizzy Gillespie",
+"a": 1956
+},
+{
+"t": "The Champ",
+"a": 1956
+},
+{
+"t": "The Trumpet Kings",
+"a": 1956
+},
+{
+"t": "World Statesman",
+"a": 1956
+},
+{
+"t": "Dizzy Gillespie and Stuff Smith",
+"a": 1957
+},
+{
+"t": "Dizzy Gillespie's Big Band Jazz",
+"a": 1957
+},
+{
+"t": "Dizzy at Home and Abroad",
+"a": 1957
+},
+{
+"t": "Dizzy in Greece",
+"a": 1957
+},
+{
+"t": "For Musicians Only",
+"a": 1957
+},
+{
+"t": "School Days",
+"a": 1957
+},
+{
+"t": "The Dizzy Gillespie Story",
+"a": 1957
+},
+{
+"t": "Tour de Force",
+"a": 1957
+},
+{
+"t": "Duets",
+"a": 1958
+},
+{
+"t": "Sittin' In",
+"a": 1958
+},
+{
+"t": "Have Trumpet, Will Excite!",
+"a": 1959
+},
+{
+"t": "Sonny Side Up",
+"a": 1959,
+"d": 72171572
+},
+{
+"t": "Gillespiana",
+"a": 1960
+},
+{
+"t": "Perceptions",
+"a": 1961
+},
+{
+"t": "Dizzy Gillespie & The Double Six of Paris",
+"a": 1963
+},
+{
+"t": "New Wave",
+"a": 1963
+},
+{
+"t": "Dizzy Goes Hollywood",
+"a": 1964
+},
+{
+"t": "Jambo Caribe",
+"a": 1964
+},
+{
+"t": "Gil Fuller & The Monterey Jazz Festival Orchestra Featuring Dizzy Gillespie",
+"a": 1965
+},
+{
+"t": "The Great Dizzy Gillespie",
+"a": 1965
+},
+{
+"t": "Soul Mates",
+"a": 1966
+},
+{
+"t": "The Melody Lingers On",
+"a": 1966
+},
+{
+"t": "It's My Way",
+"a": 1969
+},
+{
+"t": "Soul & Salvation",
+"a": 1969
+},
+{
+"t": "Cornucopia",
+"a": 1970
+},
+{
+"t": "Portrait of Jenny",
+"a": 1970
+},
+{
+"t": "The Real Thing",
+"a": 1970
+},
+{
+"t": "Giants",
+"a": 1971
+},
+{
+"t": "The Giant",
+"a": 1975
+},
+{
+"t": "The Trumpet Kings Meet Joe Turner",
+"a": 1975
+},
+{
+"t": "Afro-Cuban Jazz Moods",
+"a": 1976
+},
+{
+"t": "Bahiana",
+"a": 1976
+},
+{
+"t": "Free Ride",
+"a": 1977
+},
+{
+"t": "Jazz Maturity... Where It's Coming From",
+"a": 1978
+},
+{
+"t": "The Gifted Ones",
+"a": 1979
+},
+{
+"t": "The Trumpet Summit Meets the Oscar Peterson Big Four",
+"a": 1980,
+"d": 160724
+},
+{
+"t": "The Source",
+"a": 1981
+},
+{
+"t": "Live",
+"a": 1982
+},
+{
+"t": "The Alternate Blues",
+"a": 1982,
+"d": 160776
+},
+{
+"t": "Jazz At The Philharmonic - The Challenges 1954",
+"a": 1983
+},
+{
+"t": "To a Finland Station",
+"a": 1983
+},
+{
+"t": "New Faces",
+"a": 1985
+},
+{
+"t": "Dizzy Gillespie Meets Phil Woods Quintet",
+"a": 1987
+},
+{
+"t": "Oscar Peterson & Dizzy Gillespie",
+"a": 1987
+},
+{
+"t": "Endlessly",
+"a": 1988
+},
+{
+"t": "Oop-Pop-A-Da",
+"a": 1988
+},
+{
+"t": "Shaw 'Nuff",
+"a": 1988
+},
+{
+"t": "Show Time",
+"a": 1988
+},
+{
+"t": "The Symphony Sessions: August 25th, 1989",
+"a": 1989
+},
+{
+"t": "Dizzy's Big 4",
+"a": 1990
+},
+{
+"t": "Rhythmstick",
+"a": 1991
+},
+{
+"t": "A Jazz Hour With Dizzy Gillespie",
+"a": 1992
+},
+{
+"t": "Benny Carter, Dizzy Gillespie, Inc.",
+"a": 1992
+},
+{
+"t": "Dizzy Gilespie With Gil Fuller, The Monterey Jazz Festival Orchestra",
+"a": 1992
+},
+{
+"t": "Jazz Tribune Nr 2 Dizzy Gillespie (1946-1949) CD1",
+"a": 1992
+},
+{
+"t": "Jazz Tribune Nr 2 Dizzy Gillespie (1946-1949) CD2",
+"a": 1992
+},
+{
+"t": "Dizzy Gillespie And The Mitchell-Ruff Duo",
+"a": 1993
+},
+{
+"t": "Con Alma",
+"a": 1994
+},
+{
+"t": "Groovin' High",
+"a": 1994
+},
+{
+"t": "Hot House",
+"a": 1994
+},
+{
+"t": "Lady Be Good",
+"a": 1994
+},
+{
+"t": "Roy and Diz",
+"a": 1994
+},
+{
+"t": "Dizzy Gillespie In Paris, Volume 1",
+"a": 1995
+},
+{
+"t": "The Bop Session",
+"a": 1995
+},
+{
+"t": "Manteca",
+"a": 1996
+},
+{
+"t": "Bird Songs",
+"a": 1997
+},
+{
+"t": "The Roots of Jazz/ Dizzy Gillespie",
+"a": 1997
+},
+{
+"t": "Closer to the Source",
+"a": 1998
+},
+{
+"t": "Something Old, Something New",
+"a": 1998
+},
+{
+"t": "Swings",
+"a": 1999
+},
+{
+"t": "Cool Breeze",
+"a": 2000
+},
+{
+"t": "Good Bait",
+"a": 2000
+},
+{
+"t": "Jazz Studies: The Best of the Perception Years",
+"a": 2001
+},
+{
+"t": "Sweet Stuff",
+"a": 2001
+},
+{
+"t": "I Grandi Del Jazz - Dizzie Gillespie - Ultimate Dizzy Gillespie",
+"a": 2002
+},
+{
+"t": "BD Music Presents: Dizzy Gillespie",
+"a": 2003
+},
+{
+"t": "Marian McPartland's Piano Jazz",
+"a": 2003
+},
+{
+"t": "The Discovery of Jazz: Dizzy Gillespie",
+"a": 2004
+},
+{
+"t": "Sittin' In",
+"a": 2005
+},
+{
+"t": "The best of Dizzy Gillespie",
+"a": 2005
+},
+{
+"t": "The Trumpet Kings Meet Joe Turner",
+"a": 2006
+},
+{
+"t": "The Verve & Philips Small Group Sessions",
+"a": 2006,
+"d": 71235742
+},
+{
+"t": "I Love Paris",
+"a": 2008
+},
+{
+"t": "Live in Paris & Copenhagen 1974",
+"a": 2008
+},
+{
+"t": "Diggin' Dizz",
+"a": 2009
+},
+{
+"t": "Featuring Charlie Parker",
+"a": 2009
+},
+{
+"t": "When Be-Bop Was King",
+"a": 2010
+},
+{
+"t": "No Brasil com Trio Mocotó",
+"a": 2011
+},
+{
+"t": "Neuland",
+"a": 2013
+},
+{
+"t": "Night In Tunisia",
+"a": 2017
+},
+{
+"t": "The Essential Dizzy Gillespie",
+"a": 2017,
+"d": 49992672
+},
+{
+"t": "For Musicians Only - The Complete Sessions: Live & Studio",
+"a": 2019
+},
+{
+"t": "Live At Monterey Jazz Festival, Monterey, CA. September 17th 1982, KJAZ‐FM Broadcast (Remastered)",
+"a": 2019,
+"d": 119505532
+},
+{
+"t": "Manteca",
+"a": 2024
+},
+{
+"t": "The Ebullient Mr. Gillespie",
+"a": 2024
+},
+{
+"t": "Their Greatest Recordings Together",
+"a": 2025,
+"d": 751898101
+}
+]
+},
+"Wynton Marsalis": {
+"nom": "Wynton Marsalis",
+"debut": "1961-10-18",
+"fin": null,
+"mbid": "0d74dcc7-5684-4695-830f-a9846aad8ba9",
+"deezer": 69689,
+"albums": [
+{
+"t": "Wynton Marsalis",
+"a": 1982
+},
+{
+"t": "Think of One",
+"a": 1983
+},
+{
+"t": "Trumpet Concertos",
+"a": 1983
+},
+{
+"t": "Baroque Music for Trumpets",
+"a": 1984
+},
+{
+"t": "Hot House Flowers",
+"a": 1984
+},
+{
+"t": "Black Codes (From the Underground)",
+"a": 1985
+},
+{
+"t": "The All American Hero",
+"a": 1985
+},
+{
+"t": "J Mood",
+"a": 1986
+},
+{
+"t": "Carnaval",
+"a": 1987
+},
+{
+"t": "Marsalis Standard Time, Vol. 1",
+"a": 1987
+},
+{
+"t": "Crescent City Christmas Card",
+"a": 1989
+},
+{
+"t": "The Majesty of the Blues",
+"a": 1989
+},
+{
+"t": "Standard Time, Vol. 3: The Resolution of Romance",
+"a": 1990,
+"d": 1210480
+},
+{
+"t": "Levee Low Moan: Soul Gestures in Southern Blue, Volume 3",
+"a": 1991
+},
+{
+"t": "Standard Time, Volume 2: Intimacy Calling",
+"a": 1991
+},
+{
+"t": "Thick in the South: Soul Gestures In Southern Blue, Volume 1",
+"a": 1991
+},
+{
+"t": "Uptown Ruler: Soul Gestures in Southern Blue, Volume 2",
+"a": 1991
+},
+{
+"t": "Baroque Duet",
+"a": 1992
+},
+{
+"t": "Gypsy",
+"a": 1993
+},
+{
+"t": "On the Twentieth Century",
+"a": 1993
+},
+{
+"t": "Resolution to Swing",
+"a": 1993
+},
+{
+"t": "The London Concert",
+"a": 1994
+},
+{
+"t": "Joe Cool's Blues",
+"a": 1995
+},
+{
+"t": "In Gabriel’s Garden",
+"a": 1996
+},
+{
+"t": "The Jazz Masters - 100 Años De Swing",
+"a": 1996
+},
+{
+"t": "Blood on the Fields",
+"a": 1997,
+"d": 6917076
+},
+{
+"t": "Jump Start and Jazz",
+"a": 1997
+},
+{
+"t": "Standard Time, Volume 5: The Midnight Blues",
+"a": 1998
+},
+{
+"t": "A Fiddler's Tale",
+"a": 1999
+},
+{
+"t": "At the Octoroon Balls",
+"a": 1999
+},
+{
+"t": "Big Train",
+"a": 1999
+},
+{
+"t": "Jody",
+"a": 1999
+},
+{
+"t": "Listen to the Storyteller: A Trio of Musical Tales from Around the World",
+"a": 1999
+},
+{
+"t": "Reeltime",
+"a": 1999
+},
+{
+"t": "Standard Time, Volume 4: Marsalis Plays Monk",
+"a": 1999
+},
+{
+"t": "Standard Time, Volume 6: Mr. Jelly Lord",
+"a": 1999
+},
+{
+"t": "Sweet Release & Ghost Story",
+"a": 1999
+},
+{
+"t": "Wynton",
+"a": 1999
+},
+{
+"t": "Blakey's Theme",
+"a": 2001
+},
+{
+"t": "Trumpet Concertos",
+"a": 2001
+},
+{
+"t": "All Rise",
+"a": 2002
+},
+{
+"t": "In Full Swing",
+"a": 2003
+},
+{
+"t": "Cast of Cats",
+"a": 2004
+},
+{
+"t": "Plays the Music of Duke Ellington",
+"a": 2004
+},
+{
+"t": "A Love Supreme",
+"a": 2005
+},
+{
+"t": "From the Plantation to the Penitentiary",
+"a": 2007
+},
+{
+"t": "Stravinsky: The Soldier's Tale / Marsalis: Meeelaan",
+"a": 2007
+},
+{
+"t": "Take the A Train",
+"a": 2007
+},
+{
+"t": "Congo Square",
+"a": 2008
+},
+{
+"t": "Christmas Jazz Jam",
+"a": 2009
+},
+{
+"t": "He and She",
+"a": 2009
+},
+{
+"t": "Vitoria Suite",
+"a": 2010
+},
+{
+"t": "The Music of America",
+"a": 2012
+},
+{
+"t": "The Spiritual Side of Wynton Marsalis",
+"a": 2013
+},
+{
+"t": "Together Again: Live in Concert",
+"a": 2013
+},
+{
+"t": "Big Band Holidays",
+"a": 2015
+},
+{
+"t": "The Abyssinian Mass",
+"a": 2016
+},
+{
+"t": "Jazz for Kids",
+"a": 2019
+},
+{
+"t": "Swing Symphony",
+"a": 2019,
+"d": 98571382
+},
+{
+"t": "Violin Concerto / Fiddle Dance Suite",
+"a": 2019
+},
+{
+"t": "A Swingin’ Sesame Street Celebration",
+"a": 2020,
+"d": 180606242
+},
+{
+"t": "Black, Brown and Beige",
+"a": 2020
+},
+{
+"t": "Inferno",
+"a": 2020,
+"d": 125185622
+},
+{
+"t": "Rock Chalk Suite",
+"a": 2020
+},
+{
+"t": "The Ever Fonky Lowdown",
+"a": 2020
+},
+{
+"t": "The Fifties: A Prism",
+"a": 2020
+},
+{
+"t": "Blues Symphony",
+"a": 2021
+},
+{
+"t": "The Democracy! Suite",
+"a": 2021,
+"d": 190180302
+},
+{
+"t": "Big Band Holidays III",
+"a": 2023
+},
+{
+"t": "Plays Louis Armstrong's - Hot Fives - Hot Sevens",
+"a": 2023
+},
+{
+"t": "Symphony No.4",
+"a": 2023
+},
+{
+"t": "Symphony no. 4 \"The Jungle\"",
+"a": 2023,
+"d": 437131737
+},
+{
+"t": "Blues Symphony",
+"a": 2025
+},
+{
+"t": "Essentially Ellington 2026",
+"a": 2025,
+"d": 829460151
+},
+{
+"t": "Essentially Ellington: The JLCO Recordings, 1999-2025",
+"a": 2025,
+"d": 742425021
+},
+{
+"t": "American Tapestry",
+"a": 2026,
+"d": 852192782
+},
+{
+"t": "Let Freedom Swing",
+"a": 2026
+},
+{
+"t": "The Wonderful Word of Louis Armstrong",
+"a": 2026,
+"d": 966394101
+}
+]
+},
+"Lester Young": {
+"nom": "Lester Young",
+"debut": "1909-08-27",
+"fin": "1959-03-15",
+"mbid": "d613e4ae-093a-49a1-b06a-579480f7f7e8",
+"deezer": 55686,
+"albums": [
+{
+"t": "Lester Young with The Oscar Peterson Trio #1",
+"a": 1954
+},
+{
+"t": "Lester Young with the Oscar Peterson Trio #2",
+"a": 1954
+},
+{
+"t": "The President",
+"a": 1954
+},
+{
+"t": "Pres and Sweets",
+"a": 1955
+},
+{
+"t": "Tops on Tenor",
+"a": 1955
+},
+{
+"t": "Going for Myself",
+"a": 1958
+},
+{
+"t": "Le Dernier Message de Lester Young",
+"a": 1959
+},
+{
+"t": "An Historical Meeting At The Summit",
+"a": 1961
+},
+{
+"t": "Grand Concert gravé en 1945",
+"a": 1977
+},
+{
+"t": "The Savoy Recordings",
+"a": 1984
+},
+{
+"t": "The Complete Lester Young",
+"a": 1987
+},
+{
+"t": "Prez Conferences",
+"a": 1989
+},
+{
+"t": "The Savoy Recordings, Vol 1",
+"a": 1989
+},
+{
+"t": "Jazz Immortal Series - Volume 2 - The Pres",
+"a": 1992
+},
+{
+"t": "The Jazz Giants",
+"a": 1992
+},
+{
+"t": "Lester Young Trio",
+"a": 1994
+},
+{
+"t": "Lady Be Good",
+"a": 1997
+},
+{
+"t": "In Washington, D.C. 1956, Vol. 4",
+"a": 1998
+},
+{
+"t": "In Washington, D.C. 1956, Vol. 5",
+"a": 1998
+},
+{
+"t": "Blue Lester",
+"a": 2000
+},
+{
+"t": "Laughin' to Keep From Cryin'",
+"a": 2000
+},
+{
+"t": "Live! from the Royal Roost",
+"a": 2000
+},
+{
+"t": "Easy Does It",
+"a": 2001
+},
+{
+"t": "Prez In Europe",
+"a": 2002
+},
+{
+"t": "The Complete Savoy Recordings",
+"a": 2002
+},
+{
+"t": "Timeless Lester Young",
+"a": 2003,
+"d": 78423752
+},
+{
+"t": "Blue Lester: The One and Only",
+"a": 2005
+},
+{
+"t": "Live at Birdland",
+"a": 2007
+},
+{
+"t": "All That Jazz, Vol. 73: Lester Young \"Exercises in Swing\"",
+"a": 2016
+},
+{
+"t": "Four Classic Albums (Second Set)",
+"a": 2018
+},
+{
+"t": "Lester Leaps In",
+"a": 2018
+},
+{
+"t": "Don't You Know Who I Think I Am?",
+"a": 2024
+}
+]
+},
+"Wes Montgomery": {
+"nom": "Wes Montgomery",
+"debut": "1923-03-06",
+"fin": "1968-06-15",
+"mbid": "663f8232-8c46-4851-803f-a91d31593b14",
+"deezer": 75104,
+"albums": [
+{
+"t": "Cannonball Adderley and the Poll-Winners",
+"a": 1960
+},
+{
+"t": "Montgomeryland",
+"a": 1960,
+"d": 132008402
+},
+{
+"t": "The Incredible Jazz Guitar of Wes Montgomery",
+"a": 1960,
+"d": 716400581
+},
+{
+"t": "Movin' Along",
+"a": 1961
+},
+{
+"t": "So Much Guitar!",
+"a": 1961
+},
+{
+"t": "Bags Meets Wes!",
+"a": 1962,
+"d": 104992
+},
+{
+"t": "Boss Guitar",
+"a": 1963
+},
+{
+"t": "Fusion!",
+"a": 1963
+},
+{
+"t": "Movin’ Wes",
+"a": 1964
+},
+{
+"t": "Bumpin’",
+"a": 1965
+},
+{
+"t": "California Dreaming",
+"a": 1966,
+"d": 1688906
+},
+{
+"t": "Goin’ Out of My Head",
+"a": 1966,
+"d": 680336
+},
+{
+"t": "Jimmy & Wes: The Dynamic Duo",
+"a": 1966
+},
+{
+"t": "Tequila",
+"a": 1966,
+"d": 42568721
+},
+{
+"t": "A Day in the Life",
+"a": 1967
+},
+{
+"t": "Down Here on the Ground",
+"a": 1967,
+"d": 135336642
+},
+{
+"t": "Road Song",
+"a": 1968
+},
+{
+"t": "Further Adventures of Jimmy and Wes",
+"a": 1969
+},
+{
+"t": "Willow Weep for Me",
+"a": 1969
+},
+{
+"t": "Vara Radio 1965",
+"a": 1988
+},
+{
+"t": "Billy & Wes",
+"a": 1997
+},
+{
+"t": "The NDR Hamburg Studio Recordings",
+"a": 2020
+},
+{
+"t": "On Riverside: Wes Montgomery",
+"a": 2023
+}
+]
+},
+"Cécile McLorin Salvant": {
+"nom": "Cécile McLorin Salvant",
+"debut": "1989-08-28",
+"fin": null,
+"mbid": "c12e6a0e-2317-40d1-b092-cc70f50fd548",
+"deezer": 4537778,
+"albums": [
+{
+"t": "Cecile",
+"a": 2010
+},
+{
+"t": "WomanChild",
+"a": 2013,
+"d": 6412616
+},
+{
+"t": "For One to Love",
+"a": 2015,
+"d": 10632392
+},
+{
+"t": "Dreams and Daggers",
+"a": 2017,
+"d": 43893591
+},
+{
+"t": "The Window",
+"a": 2018
+},
+{
+"t": "Ghost Song",
+"a": 2022,
+"d": 278837232
+},
+{
+"t": "Mélusine",
+"a": 2023,
+"d": 414829567
+},
+{
+"t": "Oh Snap",
+"a": 2025,
+"d": 781440021
+},
+{
+"t": "The Roar and the Whisper",
+"a": 2025
+},
+{
+"t": "With Every Breath I Take",
+"a": 2026,
+"d": 949235691
+}
+]
+},
+"Bessie Smith": {
+"nom": "Bessie Smith",
+"debut": "1894-04-15",
+"fin": "1937-09-26",
+"mbid": "ffa28768-ecda-42c6-ac49-6ce5c7d33043",
+"deezer": 56051,
+"albums": [
+{
+"t": "Young Woman's Blues",
+"a": 2007
+},
+{
+"t": "The Best of Bessie Smith",
+"a": 2015
+},
+{
+"t": "The Absolutely Essential 3 CD Collection",
+"a": 2016
+},
+{
+"t": "Me and My Gin",
+"a": 2018,
+"d": 345559297
+}
+]
+},
+"Mary Lou Williams": {
+"nom": "Mary Lou Williams",
+"debut": "1910-05-08",
+"fin": "1981-05-28",
+"mbid": "4a0c1055-ec66-47a0-a668-c60f48477ed2",
+"deezer": 57542,
+"albums": [
+{
+"t": "Plays in London",
+"a": 1953
+},
+{
+"t": "Mary Lou Williams",
+"a": 1964
+},
+{
+"t": "Giants",
+"a": 1971
+},
+{
+"t": "Zoning",
+"a": 1974
+},
+{
+"t": "Zodiac Suite",
+"a": 1975
+},
+{
+"t": "The London Sessions",
+"a": 1997
+},
+{
+"t": "Marian McPartland's Piano Jazz",
+"a": 2004
+},
+{
+"t": "My Mama Pinned a Rose on Me",
+"a": 2005
+},
+{
+"t": "First Lady of the Piano",
+"a": 2009
+},
+{
+"t": "Big Band Essentials",
+"a": 2011
+},
+{
+"t": "Zodiac Suite",
+"a": 2023
+}
+]
+},
+"Charles Mingus": {
+"nom": "Charles Mingus",
+"debut": "1922-04-22",
+"fin": "1979-01-05",
+"mbid": "f3b8e107-abe8-4743-b6a3-4a4ee995e71f",
+"deezer": 1391761,
+"albums": [
+{
+"t": "Strings and Keys",
+"a": 1953
+},
+{
+"t": "Introducing Paul Bley",
+"a": 1954
+},
+{
+"t": "Jazz Collaborations, Vol. I",
+"a": 1955
+},
+{
+"t": "Jazzical Moods",
+"a": 1955,
+"d": 160433
+},
+{
+"t": "Jazz Composers Workshop",
+"a": 1956
+},
+{
+"t": "Move!",
+"a": 1956
+},
+{
+"t": "Pithecanthropus Erectus",
+"a": 1956
+},
+{
+"t": "A Modern Jazz Symposium of Music and Poetry With Charles Mingus",
+"a": 1957
+},
+{
+"t": "East Coasting",
+"a": 1957
+},
+{
+"t": "Four Trombones",
+"a": 1957
+},
+{
+"t": "Mingus Three",
+"a": 1957,
+"d": 309715227
+},
+{
+"t": "The Clown",
+"a": 1957,
+"d": 80988
+},
+{
+"t": "Mingus Ah Um",
+"a": 1959,
+"d": 337717
+},
+{
+"t": "Blues & Roots",
+"a": 1960,
+"d": 7927556
+},
+{
+"t": "Charles Mingus Presents Charles Mingus",
+"a": 1960
+},
+{
+"t": "Mingus",
+"a": 1960
+},
+{
+"t": "Mingus Dynasty",
+"a": 1960
+},
+{
+"t": "Pre-Bird",
+"a": 1961
+},
+{
+"t": "Money Jungle",
+"a": 1962
+},
+{
+"t": "Oh Yeah",
+"a": 1962
+},
+{
+"t": "Tijuana Moods",
+"a": 1962,
+"d": 1466152
+},
+{
+"t": "Reincarnation of a Love Bird",
+"a": 1963
+},
+{
+"t": "The Black Saint and the Sinner Lady",
+"a": 1963,
+"d": 1427653
+},
+{
+"t": "Mingus Mingus Mingus Mingus Mingus",
+"a": 1964
+},
+{
+"t": "Mingus Plays Piano",
+"a": 1964
+},
+{
+"t": "Tonight at Noon",
+"a": 1964
+},
+{
+"t": "Blue Bird",
+"a": 1971
+},
+{
+"t": "Let My Children Hear Music",
+"a": 1972
+},
+{
+"t": "Mingus Moves",
+"a": 1974
+},
+{
+"t": "Changes One",
+"a": 1975
+},
+{
+"t": "Changes Two",
+"a": 1975
+},
+{
+"t": "Three or Four Shades of Blues",
+"a": 1977
+},
+{
+"t": "Cumbia & Jazz Fusion",
+"a": 1978
+},
+{
+"t": "Me, Myself an Eye",
+"a": 1979
+},
+{
+"t": "Something Like a Bird",
+"a": 1980
+},
+{
+"t": "With Orchestra",
+"a": 1990
+},
+{
+"t": "Stormy & Funky Blues",
+"a": 1995
+}
+]
+},
+"Ornette Coleman": {
+"nom": "Ornette Coleman",
+"debut": "1930-03-09",
+"fin": "2015-06-11",
+"mbid": "169c0d1b-fcb8-4a43-9097-829aa7b39205",
+"deezer": 6531,
+"albums": [
+{
+"t": "Something Else!!!! The Music of Ornette Coleman",
+"a": 1958
+},
+{
+"t": "The Shape of Jazz to Come",
+"a": 1959
+},
+{
+"t": "Tomorrow Is the Question! The New Music of Ornette Coleman!",
+"a": 1959
+},
+{
+"t": "Change of the Century",
+"a": 1960
+},
+{
+"t": "Ornette on Tenor",
+"a": 1962
+},
+{
+"t": "Chappaqua Suite",
+"a": 1966,
+"d": 524248552
+},
+{
+"t": "The Empty Foxhole",
+"a": 1966
+},
+{
+"t": "New York Is Now!",
+"a": 1968,
+"d": 309072
+},
+{
+"t": "The Art of the Improvisers",
+"a": 1970
+},
+{
+"t": "Love Call",
+"a": 1971
+},
+{
+"t": "Twins",
+"a": 1971
+},
+{
+"t": "Science Fiction",
+"a": 1972
+},
+{
+"t": "Skies of America",
+"a": 1972
+},
+{
+"t": "To Whom Who Keeps a Record",
+"a": 1975
+},
+{
+"t": "Dancing in Your Head",
+"a": 1977,
+"d": 2376961
+},
+{
+"t": "Body Meta",
+"a": 1978
+},
+{
+"t": "Soapsuds, Soapsuds",
+"a": 1979
+},
+{
+"t": "Broken Shadows",
+"a": 1982
+},
+{
+"t": "Of Human Feelings",
+"a": 1982
+},
+{
+"t": "Song X",
+"a": 1986
+},
+{
+"t": "In All Languages",
+"a": 1987
+},
+{
+"t": "Virgin Beauty",
+"a": 1988
+},
+{
+"t": "The Paris Concert ’65",
+"a": 1991
+},
+{
+"t": "Tone Dialing",
+"a": 1995
+},
+{
+"t": "Sound Museum: Hidden Man",
+"a": 1996
+},
+{
+"t": "Sound Museum: Three Women",
+"a": 1996
+},
+{
+"t": "Ornette for Ever",
+"a": 2001
+},
+{
+"t": "For the Love of Ornette",
+"a": 2010
+}
+]
+},
+"Modern Jazz Quartet": {
+"nom": "The Modern Jazz Quartet",
+"debut": "1952",
+"fin": "1993",
+"mbid": "75472b2f-55ca-47bb-a192-5ac8601350ba",
+"deezer": 64312,
+"albums": [
+{
+"t": "Modern Jazz Quartet",
+"a": 1952
+},
+{
+"t": "Concorde",
+"a": 1955
+},
+{
+"t": "Jazzology",
+"a": 1955
+},
+{
+"t": "Django",
+"a": 1956
+},
+{
+"t": "Fontessa",
+"a": 1956
+},
+{
+"t": "Modern Jazz Quartet",
+"a": 1956
+},
+{
+"t": "Sonny Rollins With the Modern Jazz Quartet",
+"a": 1956
+},
+{
+"t": "The Modern Jazz Quartet",
+"a": 1957
+},
+{
+"t": "Patterns",
+"a": 1960
+},
+{
+"t": "Pyramid",
+"a": 1960
+},
+{
+"t": "Third Stream Music",
+"a": 1960
+},
+{
+"t": "The Modern Jazz Quartet & Orchestra",
+"a": 1961
+},
+{
+"t": "Lonely Woman",
+"a": 1962
+},
+{
+"t": "The Comedy",
+"a": 1962
+},
+{
+"t": "A Quartet Is a Quartet Is a Quartet",
+"a": 1964
+},
+{
+"t": "The Sheriff",
+"a": 1964
+},
+{
+"t": "The Modern Jazz Quartet Plays George Gershwin's 'Porgy and Bess'",
+"a": 1965
+},
+{
+"t": "Jazz Dialogue",
+"a": 1966
+},
+{
+"t": "Place Vendôme",
+"a": 1966
+},
+{
+"t": "Under the Jasmin Tree",
+"a": 1968
+},
+{
+"t": "Space",
+"a": 1969
+},
+{
+"t": "Plastic Dreams",
+"a": 1971
+},
+{
+"t": "The Legendary Profile",
+"a": 1972
+},
+{
+"t": "Blues on Bach",
+"a": 1974
+},
+{
+"t": "Aranjuez mon amour",
+"a": 1975
+},
+{
+"t": "Echoes",
+"a": 1984
+},
+{
+"t": "MJQ",
+"a": 1984
+},
+{
+"t": "Topsy: This One’s for Basie",
+"a": 1985
+},
+{
+"t": "Three Windows",
+"a": 1987
+},
+{
+"t": "Concert in Jazz",
+"a": 1988
+},
+{
+"t": "For Ellington",
+"a": 1988
+},
+{
+"t": "In Concert",
+"a": 1990
+},
+{
+"t": "La Ronde Suite",
+"a": 2001
+},
+{
+"t": "The Modern Jazz Quartet With Laurindo Almeida - Collaboration",
+"a": 2001
+},
+{
+"t": "Elegance",
+"a": 2005
+},
+{
+"t": "Yesterdays",
+"a": 2007
+},
+{
+"t": "Plays for Lovers",
+"a": 2010,
+"d": 191633612
+},
+{
+"t": "Pyramid + Patterns",
+"a": 2011
+}
+]
+},
+"Sarah Vaughan": {
+"nom": "Sarah Vaughan",
+"debut": "1924-03-27",
+"fin": "1990-04-03",
+"mbid": "351d8bdf-33a1-45e2-8c04-c85fad20da55",
+"deezer": 2393,
+"albums": [
+{
+"t": "Sarah Vaughan",
+"a": 1950
+},
+{
+"t": "Images",
+"a": 1954
+},
+{
+"t": "After Hours With Sarah Vaughan",
+"a": 1955
+},
+{
+"t": "In the Land of Hi-Fi",
+"a": 1955
+},
+{
+"t": "My Kinda Love",
+"a": 1955
+},
+{
+"t": "Sarah Vaughan",
+"a": 1955
+},
+{
+"t": "The Divine Sarah",
+"a": 1955
+},
+{
+"t": "At the Blue Note",
+"a": 1956
+},
+{
+"t": "Sassy",
+"a": 1956
+},
+{
+"t": "Sarah Vaughan Sings",
+"a": 1957
+},
+{
+"t": "Sarah Vaughan Sings George Gershwin",
+"a": 1957
+},
+{
+"t": "Sarah Vaughan and Billy Eckstine Sing the Best of Irving Berlin",
+"a": 1957,
+"d": 75024182
+},
+{
+"t": "Sings Broadway: Great Songs from Hit Shows",
+"a": 1957
+},
+{
+"t": "Wonderful Sarah",
+"a": 1957
+},
+{
+"t": "In a Romantic Mood",
+"a": 1958
+},
+{
+"t": "Vaughan and Violins",
+"a": 1958
+},
+{
+"t": "No Count Sarah",
+"a": 1959
+},
+{
+"t": "The Magic of Sarah Vaughan",
+"a": 1959
+},
+{
+"t": "Close to You",
+"a": 1960
+},
+{
+"t": "Dreamy",
+"a": 1960
+},
+{
+"t": "After Hours",
+"a": 1961
+},
+{
+"t": "Count Basie / Sarah Vaughan",
+"a": 1961
+},
+{
+"t": "My Heart Sings",
+"a": 1961
+},
+{
+"t": "The Divine One",
+"a": 1961
+},
+{
+"t": "Sassy Meets Shearing!",
+"a": 1962
+},
+{
+"t": "Snowbound",
+"a": 1962
+},
+{
+"t": "Sweet, Sultry and Swinging",
+"a": 1962,
+"d": 1080725792
+},
+{
+"t": "You’re Mine You",
+"a": 1962
+},
+{
+"t": "The Explosive Side of Sarah Vaughan",
+"a": 1963
+},
+{
+"t": "The Lonely Hours",
+"a": 1963
+},
+{
+"t": "Sweet ’n’ Sassy",
+"a": 1964
+},
+{
+"t": "Vaughan With Voices",
+"a": 1964
+},
+{
+"t": "Sarah + 2",
+"a": 1965
+},
+{
+"t": "Sarah Sings Soulfully",
+"a": 1965,
+"d": 1343074
+},
+{
+"t": "Sarah Vaughan Sings the Mancini Songbook",
+"a": 1965
+},
+{
+"t": "¡Viva! Vaughan",
+"a": 1965
+},
+{
+"t": "Pop Artistry",
+"a": 1966
+},
+{
+"t": "The New Scene",
+"a": 1966
+},
+{
+"t": "It’s a Man’s World",
+"a": 1967
+},
+{
+"t": "Sassy Swings Again",
+"a": 1967
+},
+{
+"t": "A Time",
+"a": 1971
+},
+{
+"t": "Feelin’ Good",
+"a": 1972
+},
+{
+"t": "Sings With the Hollywood All Stars",
+"a": 1973
+},
+{
+"t": "Come Out Swingin'",
+"a": 1974
+},
+{
+"t": "Sarah Vaughan & The Jimmy Rowles Quintet",
+"a": 1974
+},
+{
+"t": "Send in the Clowns",
+"a": 1974
+},
+{
+"t": "The Airmen of Note and Sarah Vaughn",
+"a": 1974
+},
+{
+"t": "How Long Has This Been Going On?",
+"a": 1978
+},
+{
+"t": "O Som Brasileiro De Sarah Vaughan",
+"a": 1978
+},
+{
+"t": "Duke Ellington Song Book, Volume 1",
+"a": 1980
+},
+{
+"t": "Duke Ellington Song Book, Volume 2",
+"a": 1980
+},
+{
+"t": "Copacabana",
+"a": 1981,
+"d": 160332
+},
+{
+"t": "Songs of the Beatles",
+"a": 1981
+},
+{
+"t": "“Crazy and Mixed Up”",
+"a": 1982
+},
+{
+"t": "The Planet Is Alive... Let It Live!",
+"a": 1985
+},
+{
+"t": "The Rodgers & Hart Songbook",
+"a": 1985
+},
+{
+"t": "Orchestra Arranged and Conducted by Michel Legrand",
+"a": 1986
+},
+{
+"t": "Brazilian Romance",
+"a": 1987
+},
+{
+"t": "Carols of Christmas",
+"a": 1989
+},
+{
+"t": "A Celebration of Duke",
+"a": 1990
+},
+{
+"t": "I’ll Be Seeing You: The Sarah Vaughan Memorial Album",
+"a": 1990
+},
+{
+"t": "Masterpieces of Sarah Vaughan",
+"a": 1990
+},
+{
+"t": "Sarah Vaughan with Michel Legrand",
+"a": 1990
+},
+{
+"t": "The Divine",
+"a": 1990
+},
+{
+"t": "The George Gershwin Songbook, Volume 1",
+"a": 1990
+},
+{
+"t": "The George Gershwin Songbook, Volume 2",
+"a": 1990
+},
+{
+"t": "I've Got It Good",
+"a": 1991
+},
+{
+"t": "Sarah Slightly Classical",
+"a": 1991
+},
+{
+"t": "Sassy Sings and Swings",
+"a": 1992
+},
+{
+"t": "Time & Again",
+"a": 1992
+},
+{
+"t": "Bird on the Wing",
+"a": 1993
+},
+{
+"t": "It’s You or No One",
+"a": 1993
+},
+{
+"t": "Soft & Sassy",
+"a": 1993
+},
+{
+"t": "I Love Brazil!",
+"a": 1994
+},
+{
+"t": "Sophisticated Lady",
+"a": 1995
+},
+{
+"t": "Divine Sarah",
+"a": 1996
+},
+{
+"t": "Sweet Affection",
+"a": 1996
+},
+{
+"t": "Send in the Clowns",
+"a": 1998
+},
+{
+"t": "Forever Gold",
+"a": 2002
+},
+{
+"t": "I Grandi Del Jazz: Sara Vaughan",
+"a": 2002
+},
+{
+"t": "Somewhere Over the Rainbow",
+"a": 2002
+},
+{
+"t": "Swingin’ Ladies of Jazz",
+"a": 2002
+},
+{
+"t": "You’re Not That Kind",
+"a": 2002
+},
+{
+"t": "Sarah Vaughan Sings the Standards",
+"a": 2003
+},
+{
+"t": "RTL JAZZ: La Collection",
+"a": 2004
+},
+{
+"t": "Sarah Vaughan - Great Moments 4",
+"a": 2005
+},
+{
+"t": "Shulie a Bop",
+"a": 2005
+},
+{
+"t": "With Clifford Brown: Complete Recordings",
+"a": 2005
+},
+{
+"t": "Sarah Vaughan Sings for Lovers",
+"a": 2006
+},
+{
+"t": "Lover Man",
+"a": 2007
+},
+{
+"t": "Our Kinda Love",
+"a": 2021,
+"d": 209691562
+},
+{
+"t": "Great Women of Song: Sarah Vaughan",
+"a": 2023
+}
+]
+},
+"Wayne Shorter": {
+"nom": "Wayne Shorter",
+"debut": "1933-08-25",
+"fin": "2023-03-02",
+"mbid": "2379937f-6e0d-46a2-b8ff-633fafd72002",
+"deezer": 5118,
+"albums": [
+{
+"t": "Introducing Wayne Shorter",
+"a": 1960,
+"d": 49030102
+},
+{
+"t": "Wayning Moments",
+"a": 1962,
+"d": 50683382
+},
+{
+"t": "Juju",
+"a": 1964,
+"d": 307846
+},
+{
+"t": "Night Dreamer",
+"a": 1964
+},
+{
+"t": "Speak No Evil",
+"a": 1965,
+"d": 300214
+},
+{
+"t": "The All Seeing Eye",
+"a": 1966
+},
+{
+"t": "Adam’s Apple",
+"a": 1967
+},
+{
+"t": "Schizophrenia",
+"a": 1969
+},
+{
+"t": "Super Nova",
+"a": 1970,
+"d": 307881
+},
+{
+"t": "Odyssey of Iska",
+"a": 1971,
+"d": 7434442
+},
+{
+"t": "Moto Grosso Feio",
+"a": 1974
+},
+{
+"t": "Native Dancer",
+"a": 1975,
+"d": 2923781
+},
+{
+"t": "The Soothsayer",
+"a": 1979
+},
+{
+"t": "Etcetera",
+"a": 1980,
+"d": 307825
+},
+{
+"t": "Atlantis",
+"a": 1985,
+"d": 2923761
+},
+{
+"t": "Blues A La Carte",
+"a": 1985
+},
+{
+"t": "Phantom Navigator",
+"a": 1987
+},
+{
+"t": "Joy Ryder",
+"a": 1988
+},
+{
+"t": "Second Genesis",
+"a": 1993
+},
+{
+"t": "A Tribute to Miles",
+"a": 1994
+},
+{
+"t": "High Life",
+"a": 1995
+},
+{
+"t": "Portrait",
+"a": 1996
+},
+{
+"t": "1+1",
+"a": 1997
+},
+{
+"t": "Alegría",
+"a": 2003,
+"d": 216477
+},
+{
+"t": "Emanon",
+"a": 2018,
+"d": 84228772
+}
+]
+},
+"Count Basie": {
+"nom": "Count Basie",
+"debut": "1904-08-21",
+"fin": "1984-04-26",
+"mbid": "0dbd6300-efdc-420b-857e-895e18fad317",
+"deezer": 7306,
+"albums": [
+{
+"t": "Basie Roars Again",
+"a": 1956
+},
+{
+"t": "King of Swing",
+"a": 1956
+},
+{
+"t": "Pop Goes The Basie",
+"a": 1956,
+"d": 6545953
+},
+{
+"t": "The Greatest! Count Basie Plays...Joe Williams Sings Standards",
+"a": 1956
+},
+{
+"t": "Basie Rides Again",
+"a": 1957
+},
+{
+"t": "Basie Plays Hefti",
+"a": 1958
+},
+{
+"t": "Sing Along With Basie",
+"a": 1958
+},
+{
+"t": "The Atomic Mr. Basie",
+"a": 1958,
+"d": 12015690
+},
+{
+"t": "Basie & Eckstine Incorporated",
+"a": 1959
+},
+{
+"t": "Count Basie and His Orchestra Swings / Tony Bennett Sings",
+"a": 1959,
+"d": 325131
+},
+{
+"t": "Just The Blues",
+"a": 1960
+},
+{
+"t": "String Along With Basie",
+"a": 1960
+},
+{
+"t": "The Count!",
+"a": 1960
+},
+{
+"t": "Count Basie / Sarah Vaughan",
+"a": 1961
+},
+{
+"t": "First Time! The Count Meets the Duke",
+"a": 1961
+},
+{
+"t": "Basie Picks the Winners",
+"a": 1965
+},
+{
+"t": "Big Band Scene '65",
+"a": 1965
+},
+{
+"t": "Count At The Organ",
+"a": 1965
+},
+{
+"t": "Sammy Davis & Count Basie: Our Shining Hour",
+"a": 1965
+},
+{
+"t": "Arthur Prysock / Count Basie",
+"a": 1966
+},
+{
+"t": "Basie Swingin' Voices Singin'",
+"a": 1966
+},
+{
+"t": "Inside Basie Outside",
+"a": 1966
+},
+{
+"t": "Count Basie Captures Walt Disney's The Happiest Millionaire",
+"a": 1967
+},
+{
+"t": "Manufacturers of Soul",
+"a": 1968
+},
+{
+"t": "The Board of Directors",
+"a": 1968,
+"d": 10522626
+},
+{
+"t": "The Board of Directors Annual Report",
+"a": 1968,
+"d": 10297354
+},
+{
+"t": "Count Basie + Voices",
+"a": 1972
+},
+{
+"t": "From Broadway To Paris",
+"a": 1973
+},
+{
+"t": "The Songs of Bessie Smith",
+"a": 1973
+},
+{
+"t": "The Bosses",
+"a": 1974
+},
+{
+"t": "Basie Jam",
+"a": 1975
+},
+{
+"t": "Sixteen Great Performances",
+"a": 1975
+},
+{
+"t": "“Satch” and “Josh”",
+"a": 1975
+},
+{
+"t": "Basie & Zoot",
+"a": 1976
+},
+{
+"t": "Grand Concert gravé en 1945",
+"a": 1977
+},
+{
+"t": "The Gifted Ones",
+"a": 1979
+},
+{
+"t": "Kansas City Shout",
+"a": 1980
+},
+{
+"t": "Kansas City 6",
+"a": 1981
+},
+{
+"t": "Bing ’n Basie",
+"a": 1986
+},
+{
+"t": "Get Together",
+"a": 1986
+},
+{
+"t": "Mostly Blues...and Some Others",
+"a": 1986
+},
+{
+"t": "Yessir, That's My Baby",
+"a": 1986
+},
+{
+"t": "Autumn in Paris",
+"a": 1988
+},
+{
+"t": "Basie and Friends",
+"a": 1988
+},
+{
+"t": "Basie Boogie",
+"a": 1989
+},
+{
+"t": "Count Basie Jam / Montreux '77",
+"a": 1989
+},
+{
+"t": "One O'Clock Jump",
+"a": 1989
+},
+{
+"t": "Basie One More Time",
+"a": 1991
+},
+{
+"t": "Loose Walk",
+"a": 1991
+},
+{
+"t": "+ The Big Band - Vol.1",
+"a": 1992
+},
+{
+"t": "Basie Jam #3",
+"a": 1992
+},
+{
+"t": "Basie's Basement",
+"a": 1992
+},
+{
+"t": "Compact Jazz: Count Basie Plays The Blues",
+"a": 1992
+},
+{
+"t": "Jazztime",
+"a": 1992
+},
+{
+"t": "Kansas City 7",
+"a": 1992
+},
+{
+"t": "Night Rider",
+"a": 1992
+},
+{
+"t": "Big Bands: Count Basie",
+"a": 1993
+},
+{
+"t": "Count Basie Swings, Joe Williams Sings",
+"a": 1993
+},
+{
+"t": "Count Basie and His Great Vocalists",
+"a": 1993
+},
+{
+"t": "The Timekeepers",
+"a": 1993
+},
+{
+"t": "Basie Boogie",
+"a": 1994
+},
+{
+"t": "Count Basie – The Very Best",
+"a": 1994
+},
+{
+"t": "Cute",
+"a": 1994
+},
+{
+"t": "Listen... You Shall Hear",
+"a": 1994
+},
+{
+"t": "Pop Classics",
+"a": 1995
+},
+{
+"t": "+ The Big Band - Vol.2",
+"a": 1996
+},
+{
+"t": "Afrique",
+"a": 1996
+},
+{
+"t": "Blues Alley",
+"a": 1996
+},
+{
+"t": "Farmers Market Barbecue",
+"a": 1996
+},
+{
+"t": "Kansas City 5",
+"a": 1996
+},
+{
+"t": "Me and You",
+"a": 1996
+},
+{
+"t": "Sophisticated Swing",
+"a": 1996
+},
+{
+"t": "Satch & Josh... Again",
+"a": 1998
+},
+{
+"t": "Swingsation",
+"a": 1998
+},
+{
+"t": "Cool Too",
+"a": 1999
+},
+{
+"t": "One O’Clock Jump",
+"a": 1999,
+"d": 667105081
+},
+{
+"t": "Too Marvelous for Words",
+"a": 1999
+},
+{
+"t": "April in Paris",
+"a": 2000
+},
+{
+"t": "Midnite Jazz & Blues: Blue & Sentimental",
+"a": 2000
+},
+{
+"t": "The Lang-Worth Transcriptions",
+"a": 2000
+},
+{
+"t": "Class of '54",
+"a": 2001
+},
+{
+"t": "I Grandi Del Jazz - Count Basie - Verve Jazz Masters 2",
+"a": 2002
+},
+{
+"t": "Kansas City Powerhouse",
+"a": 2002
+},
+{
+"t": "Chairman of the Board",
+"a": 2003
+},
+{
+"t": "Basie Jam 2",
+"a": 2006
+},
+{
+"t": "Satch and Josh....Again",
+"a": 2006
+},
+{
+"t": "Swingin' the Blues",
+"a": 2010
+},
+{
+"t": "Memories Ad-Lib",
+"a": 2015
+},
+{
+"t": "All That Jazz, Vol. 73: Lester Young \"Exercises in Swing\"",
+"a": 2016
+},
+{
+"t": "At The Piano",
+"a": 2024,
+"d": 623650071
+},
+{
+"t": "Four Classic Albums",
+"a": 2024
+}
+]
+},
+"Dave Brubeck": {
+"nom": "Dave Brubeck",
+"debut": "1920-12-06",
+"fin": "2012-12-05",
+"mbid": "de0222a6-e1c4-403d-8b01-3f66d505061b",
+"deezer": 4080,
+"albums": [
+{
+"t": "Brubeck Plays Brubeck",
+"a": 1956
+},
+{
+"t": "Brubeck à la mode",
+"a": 1960
+},
+{
+"t": "Time In",
+"a": 1966
+},
+{
+"t": "The Light in the Wilderness",
+"a": 1968
+},
+{
+"t": "The Gates of Justice",
+"a": 1970
+},
+{
+"t": "Summit Sessions",
+"a": 1971
+},
+{
+"t": "Truth Is Fallen",
+"a": 1972
+},
+{
+"t": "Two Generations of Brubeck",
+"a": 1973
+},
+{
+"t": "Brother, the Great Spirit Made Us All",
+"a": 1974
+},
+{
+"t": "1975: The Duets",
+"a": 1976,
+"d": 160564
+},
+{
+"t": "All the Things We Are",
+"a": 1976,
+"d": 87499
+},
+{
+"t": "La fiesta de la posada",
+"a": 1979
+},
+{
+"t": "I Giganti Del Jazz Vol. 40",
+"a": 1981
+},
+{
+"t": "The Quartet",
+"a": 1989
+},
+{
+"t": "Once When I Was Very Young",
+"a": 1991
+},
+{
+"t": "Quiet as the Moon",
+"a": 1991
+},
+{
+"t": "Plays and Plays and Plays",
+"a": 1992
+},
+{
+"t": "Trio Brubeck",
+"a": 1993
+},
+{
+"t": "Just You, Just Me",
+"a": 1994
+},
+{
+"t": "Re-Union",
+"a": 1994
+},
+{
+"t": "Take Five",
+"a": 1994
+},
+{
+"t": "Young Lions & Old Tigers",
+"a": 1995
+},
+{
+"t": "A Dave Brubeck Christmas",
+"a": 1996
+},
+{
+"t": "To Hope! A Celebration",
+"a": 1996
+},
+{
+"t": "Blue Rondo",
+"a": 1997
+},
+{
+"t": "Brubeck: Chromatic Fantasy / Stravinsky: Concertino / Weill: String Quartet no. 1, op. 8",
+"a": 1997
+},
+{
+"t": "In Their Own Sweet Way",
+"a": 1997
+},
+{
+"t": "Into the Light: Symphonic Expressions of the Spirit",
+"a": 1997,
+"d": 320016097
+},
+{
+"t": "Dave Brubeck Plays Standards",
+"a": 1998
+},
+{
+"t": "I'm in a Dancing Mood",
+"a": 2000
+},
+{
+"t": "One Alone: Solo Piano",
+"a": 2000
+},
+{
+"t": "Brubeck In Chattanooga",
+"a": 2002
+},
+{
+"t": "Classical Brubeck",
+"a": 2003
+},
+{
+"t": "Chromatic Fantasy Sonata / Rising Sun / The Salmon Strikes",
+"a": 2004
+},
+{
+"t": "Private Brubeck Remembers",
+"a": 2004
+},
+{
+"t": "Songs",
+"a": 2005
+},
+{
+"t": "Nocturnes",
+"a": 2006
+},
+{
+"t": "Indian Summer",
+"a": 2007
+},
+{
+"t": "Out of Nowhere",
+"a": 2007
+},
+{
+"t": "Take Five",
+"a": 2009
+},
+{
+"t": "Jazz Manifesto: Time Out / Gone with the Wind",
+"a": 2010
+},
+{
+"t": "Take Five (The Essential Dave Brubeck)",
+"a": 2010
+},
+{
+"t": "New World Quartets",
+"a": 2014
+},
+{
+"t": "Les Boys",
+"a": 2018,
+"d": 55554422
+},
+{
+"t": "Lullabies",
+"a": 2020
+},
+{
+"t": "Classics from the Master Tape C",
+"a": 2022,
+"d": 325387357
+}
+]
+},
+"Michel Petrucciani": {
+"nom": "Michel Petrucciani",
+"debut": "1962-12-28",
+"fin": "1999-01-06",
+"mbid": "2b75141c-05e9-42eb-ae63-6695d86cdc19",
+"deezer": 15978,
+"albums": [
+{
+"t": "Flash",
+"a": 1980
+},
+{
+"t": "Michel Petrucciani",
+"a": 1981
+},
+{
+"t": "Toot Sweet",
+"a": 1982
+},
+{
+"t": "Oracle’s Destiny",
+"a": 1983
+},
+{
+"t": "100 Hearts",
+"a": 1984
+},
+{
+"t": "Note ’n Notes",
+"a": 1984
+},
+{
+"t": "Cold Blues",
+"a": 1985
+},
+{
+"t": "Michel Plays Petrucciani",
+"a": 1988,
+"d": 317965
+},
+{
+"t": "Music",
+"a": 1989
+},
+{
+"t": "Date With Time",
+"a": 1991
+},
+{
+"t": "Playground",
+"a": 1991
+},
+{
+"t": "Promenade With Duke",
+"a": 1993
+},
+{
+"t": "Conference De Presse (With Eddie Louiss)",
+"a": 1994
+},
+{
+"t": "Marvellous",
+"a": 1994
+},
+{
+"t": "Petrucciani NHØP",
+"a": 1994
+},
+{
+"t": "Flamingo",
+"a": 1996
+},
+{
+"t": "Both Worlds",
+"a": 1997
+},
+{
+"t": "Conversations With Michel",
+"a": 2000
+},
+{
+"t": "Thanks For All",
+"a": 2004
+}
+]
+},
+"Weather Report": {
+"nom": "Weather Report",
+"debut": "1971",
+"fin": "1986",
+"mbid": "0f9997bd-e079-429e-8ccd-9378c9b0c746",
+"deezer": 2569,
+"albums": [
+{
+"t": "Weather Report",
+"a": 1971,
+"d": 115810
+},
+{
+"t": "I Sing the Body Electric",
+"a": 1972
+},
+{
+"t": "Sweetnighter",
+"a": 1973
+},
+{
+"t": "Mysterious Traveller",
+"a": 1974,
+"d": 97705
+},
+{
+"t": "Tale Spinnin’",
+"a": 1975
+},
+{
+"t": "Black Market",
+"a": 1976,
+"d": 1399882
+},
+{
+"t": "Heavy Weather",
+"a": 1977,
+"d": 112936
+},
+{
+"t": "Mr. Gone",
+"a": 1978,
+"d": 2923711
+},
+{
+"t": "Night Passage",
+"a": 1980,
+"d": 2923741
+},
+{
+"t": "Weather Report",
+"a": 1982,
+"d": 2923721
+},
+{
+"t": "Procession",
+"a": 1983
+},
+{
+"t": "Domino Theory",
+"a": 1984,
+"d": 77875
+},
+{
+"t": "Sportin’ Life",
+"a": 1985,
+"d": 121300
+},
+{
+"t": "This Is This",
+"a": 1986,
+"d": 121301
+}
+]
+},
+"Sonny Rollins": {
+"nom": "Sonny Rollins",
+"debut": "1930-09-07",
+"fin": "2026-05-25",
+"mbid": "3b47247e-5b57-49b6-a0ed-bad80243802a",
+"deezer": 5142,
+"albums": [
+{
+"t": "Blows for LP",
+"a": 1954
+},
+{
+"t": "Dig",
+"a": 1956,
+"d": 662295
+},
+{
+"t": "Moving Out",
+"a": 1956,
+"d": 390137
+},
+{
+"t": "Sonny Rollins Plus 4",
+"a": 1956
+},
+{
+"t": "Sonny Rollins With the Modern Jazz Quartet",
+"a": 1956
+},
+{
+"t": "Work Time",
+"a": 1956
+},
+{
+"t": "Saxophone Colossus",
+"a": 1957
+},
+{
+"t": "Sonny Rollins, Volume 1",
+"a": 1957
+},
+{
+"t": "Sonny Rollins, Volume 2",
+"a": 1957
+},
+{
+"t": "The Sound of Sonny",
+"a": 1957
+},
+{
+"t": "Way Out West",
+"a": 1957
+},
+{
+"t": "Duets",
+"a": 1958
+},
+{
+"t": "Freedom Suite",
+"a": 1958
+},
+{
+"t": "Sonny Rollins and the Big Brass",
+"a": 1958,
+"d": 88432832
+},
+{
+"t": "Tour de Force",
+"a": 1958
+},
+{
+"t": "Newk’s Time",
+"a": 1959
+},
+{
+"t": "Sonny Rollins and the Contemporary Leaders",
+"a": 1959
+},
+{
+"t": "Sonny Side Up",
+"a": 1959,
+"d": 72171572
+},
+{
+"t": "Sonny Boy",
+"a": 1961
+},
+{
+"t": "Shadow Waltz",
+"a": 1962
+},
+{
+"t": "The Bridge",
+"a": 1962
+},
+{
+"t": "What’s New?",
+"a": 1962,
+"d": 7003809
+},
+{
+"t": "3 in Jazz",
+"a": 1963
+},
+{
+"t": "Sonny Meets Hawk!",
+"a": 1963
+},
+{
+"t": "Now’s the Time!",
+"a": 1964
+},
+{
+"t": "Sonny Rollins on impulse!",
+"a": 1965
+},
+{
+"t": "The Standard Sonny Rollins",
+"a": 1965
+},
+{
+"t": "East Broadway Run Down",
+"a": 1966
+},
+{
+"t": "Sonny Rollins",
+"a": 1968
+},
+{
+"t": "Sonny Rollins’ Next Album",
+"a": 1972
+},
+{
+"t": "Horn Culture",
+"a": 1973
+},
+{
+"t": "Nucleus",
+"a": 1975
+},
+{
+"t": "Easy Living",
+"a": 1977
+},
+{
+"t": "The Way I Feel",
+"a": 1977
+},
+{
+"t": "Pure Gold Jazz",
+"a": 1978
+},
+{
+"t": "Don’t Ask",
+"a": 1979
+},
+{
+"t": "Island Lady",
+"a": 1980
+},
+{
+"t": "Love at First Sight",
+"a": 1980
+},
+{
+"t": "No Problem",
+"a": 1982
+},
+{
+"t": "Reel Life",
+"a": 1982,
+"d": 393802
+},
+{
+"t": "Sunny Days, Starry Nights",
+"a": 1984,
+"d": 160944
+},
+{
+"t": "Dancing in the Dark",
+"a": 1987,
+"d": 160948
+},
+{
+"t": "Falling in Love With Jazz",
+"a": 1989,
+"d": 160952
+},
+{
+"t": "Here’s to the People",
+"a": 1991,
+"d": 160960
+},
+{
+"t": "Oleo",
+"a": 1992
+},
+{
+"t": "Old Flames",
+"a": 1993,
+"d": 257400
+},
+{
+"t": "Sonny Rollins + 3",
+"a": 1996,
+"d": 160967
+},
+{
+"t": "Global Warming",
+"a": 1998,
+"d": 242198
+},
+{
+"t": "This Is What I Do",
+"a": 2000
+},
+{
+"t": "Toot Toot Tootsie",
+"a": 2001
+},
+{
+"t": "Sonny, Please",
+"a": 2006
+},
+{
+"t": "Sonny Rollins, Coleman Hawkins: Together at Newport 1963",
+"a": 2016
+},
+{
+"t": "Rollins in Holland",
+"a": 2020,
+"d": 220852242
+}
+]
+},
+"Chick Corea": {
+"nom": "Chick Corea",
+"debut": "1941-06-12",
+"fin": "2021-02-09",
+"mbid": "8446fcca-109e-4c6d-a2ff-5a269b32b4c2",
+"deezer": 8568,
+"albums": [
+{
+"t": "Now He Sings, Now He Sobs",
+"a": 1968,
+"d": 324407
+},
+{
+"t": "Tones for Joan's Bones",
+"a": 1968
+},
+{
+"t": "Is",
+"a": 1969
+},
+{
+"t": "Round Trip",
+"a": 1970
+},
+{
+"t": "A.R.C.",
+"a": 1971
+},
+{
+"t": "Going to the Rainbow",
+"a": 1971
+},
+{
+"t": "Piano Improvisations, Volume 1",
+"a": 1971
+},
+{
+"t": "Piano Improvisations, Volume 2",
+"a": 1971
+},
+{
+"t": "The Song of Singing",
+"a": 1971
+},
+{
+"t": "The Sun",
+"a": 1971
+},
+{
+"t": "Return to Forever",
+"a": 1972
+},
+{
+"t": "Sundance",
+"a": 1972
+},
+{
+"t": "Crystal Silence",
+"a": 1973
+},
+{
+"t": "Hymn of the Seventh Galaxy",
+"a": 1973
+},
+{
+"t": "Inner Space",
+"a": 1973
+},
+{
+"t": "Light as a Feather",
+"a": 1973,
+"d": 239959
+},
+{
+"t": "Piano Giants",
+"a": 1973
+},
+{
+"t": "Where Have I Known You Before",
+"a": 1974
+},
+{
+"t": "No Mystery",
+"a": 1975
+},
+{
+"t": "My Spanish Heart",
+"a": 1976,
+"d": 297326
+},
+{
+"t": "The Leprechaun",
+"a": 1976
+},
+{
+"t": "Circulus",
+"a": 1978
+},
+{
+"t": "Friends",
+"a": 1978,
+"d": 229547
+},
+{
+"t": "Secret Agent",
+"a": 1978
+},
+{
+"t": "The Mad Hatter",
+"a": 1978,
+"d": 6382139
+},
+{
+"t": "Delphi I",
+"a": 1979
+},
+{
+"t": "Duet",
+"a": 1979
+},
+{
+"t": "Mirror, Mirror",
+"a": 1980
+},
+{
+"t": "Tap Step",
+"a": 1980
+},
+{
+"t": "Three Quartets",
+"a": 1981
+},
+{
+"t": "Again and Again",
+"a": 1982
+},
+{
+"t": "Historia de la música rock - 54",
+"a": 1982
+},
+{
+"t": "The Griffith Park Collection",
+"a": 1982,
+"d": 4302571
+},
+{
+"t": "Touchstone",
+"a": 1982
+},
+{
+"t": "Trio Music",
+"a": 1982
+},
+{
+"t": "The Meeting",
+"a": 1983
+},
+{
+"t": "Children’s Songs",
+"a": 1984,
+"d": 253905
+},
+{
+"t": "Mozart: Double Concerto / Corea - Gulda: Compositions",
+"a": 1984,
+"d": 288783962
+},
+{
+"t": "Blanchard: New Earth Sonata / Telemann: Suite in A Minor (Overture/Air a L'Italien/Rejouissance)",
+"a": 1985
+},
+{
+"t": "Chick Corea & Bernie Wallace Trio",
+"a": 1985
+},
+{
+"t": "Septet",
+"a": 1985
+},
+{
+"t": "Voyage",
+"a": 1985
+},
+{
+"t": "Compact Jazz - The Seventies",
+"a": 1987,
+"d": 320375767
+},
+{
+"t": "Chick Corea featuring Lionel Hampton",
+"a": 1988
+},
+{
+"t": "Fiesta Piano Solo",
+"a": 1988
+},
+{
+"t": "Doppelkonzert / Krönungskonzert",
+"a": 1989
+},
+{
+"t": "Gershwin: 3 Preludes / 6 Songs / Corea: 20 Children's Songs",
+"a": 1990
+},
+{
+"t": "The Seventies",
+"a": 1993
+},
+{
+"t": "Expressions",
+"a": 1994
+},
+{
+"t": "Circle 2: Gathering",
+"a": 1996
+},
+{
+"t": "From Nothing: Solo Piano",
+"a": 1996
+},
+{
+"t": "The Beginning",
+"a": 1996
+},
+{
+"t": "The Mozart Sessions",
+"a": 1996
+},
+{
+"t": "Waltz for Bill Evans",
+"a": 1996
+},
+{
+"t": "Mystic Bridge",
+"a": 1997
+},
+{
+"t": "Native Sense: The New Duets",
+"a": 1997
+},
+{
+"t": "Remembering Bud Powell",
+"a": 1997
+},
+{
+"t": "Like Minds",
+"a": 1998
+},
+{
+"t": "Corea.Concerto",
+"a": 1999
+},
+{
+"t": "Corea: Spain & Piano Concerto No. 1",
+"a": 1999,
+"d": 96187
+},
+{
+"t": "Gymnopédie: The Classical Side of Tommy Smith",
+"a": 1999
+},
+{
+"t": "In Concert",
+"a": 2000
+},
+{
+"t": "Lyric Suite for Sextet",
+"a": 2000,
+"d": 118665
+},
+{
+"t": "A.R.C. / Children's Songs",
+"a": 2001
+},
+{
+"t": "Y Bolanzero",
+"a": 2001
+},
+{
+"t": "Converge",
+"a": 2002
+},
+{
+"t": "House of Jazz",
+"a": 2004
+},
+{
+"t": "The Song Is You",
+"a": 2004
+},
+{
+"t": "Solo Improvisations From Japan",
+"a": 2005
+},
+{
+"t": "Tradition de la transcription",
+"a": 2005
+},
+{
+"t": "The Ultimate Adventure",
+"a": 2006
+},
+{
+"t": "Dr. Joe",
+"a": 2007
+},
+{
+"t": "From Miles",
+"a": 2007
+},
+{
+"t": "The Boston Three Party",
+"a": 2007
+},
+{
+"t": "The Enchantment",
+"a": 2007
+},
+{
+"t": "The Mystery",
+"a": 2007
+},
+{
+"t": "Electric Chick",
+"a": 2008
+},
+{
+"t": "Voices",
+"a": 2008,
+"d": 9820974
+},
+{
+"t": "Further Explorations",
+"a": 2012
+},
+{
+"t": "Hot House",
+"a": 2012
+},
+{
+"t": "The Continents: Concerto for Jazz Quintet & Chamber Orchestra",
+"a": 2012
+},
+{
+"t": "The Vigil",
+"a": 2013
+},
+{
+"t": "Solo Piano - Portraits",
+"a": 2014
+},
+{
+"t": "Infinite Winds",
+"a": 2015
+},
+{
+"t": "What Game Shall We Play Today",
+"a": 2018
+},
+{
+"t": "The Spanish Heart Band - Antidote",
+"a": 2019,
+"d": 101230962
+},
+{
+"t": "Mirror Mirror",
+"a": 2021,
+"d": 249849652
+},
+{
+"t": "Resonance",
+"a": 2021,
+"d": 252513652
+},
+{
+"t": "Joe's Tango: Concerto for Trombone & Other Works",
+"a": 2023
+},
+{
+"t": "Sardinia",
+"a": 2023
+},
+{
+"t": "Remembrance",
+"a": 2024,
+"d": 548971652
+},
+{
+"t": "Brass Concertos",
+"a": 2025
+}
+]
+},
+"St Germain": {
+"nom": "St Germain",
+"debut": "1973",
+"fin": null,
+"mbid": "9a04dc8c-82f1-457a-a25a-3ff19e1b471e",
+"deezer": 1469025,
+"albums": [
+{
+"t": "Boulevard: The Complete Series",
+"a": 1995,
+"d": 4185101
+},
+{
+"t": "Tourist",
+"a": 2000,
+"d": 3491981
+},
+{
+"t": "St Germain",
+"a": 2015,
+"d": 871366882
+}
+]
+},
+"Sidney Bechet": {
+"nom": "Sidney Bechet",
+"debut": "1897-05-14",
+"fin": "1959-05-14",
+"mbid": "bf1b23ea-9b76-42cf-a5f6-4a691e81af5e",
+"deezer": 55667,
+"albums": [
+{
+"t": "Bechet Souvenirs",
+"a": 1951
+},
+{
+"t": "Sidney Bechet and His Blue Note Jazz Men",
+"a": 1951
+},
+{
+"t": "Ambiance Bechet",
+"a": 1952
+},
+{
+"t": "On Parade",
+"a": 1952
+},
+{
+"t": "Sidney Bechet",
+"a": 1952
+},
+{
+"t": "La Nuit est une sorcière",
+"a": 1953
+},
+{
+"t": "New Orleans in Paris",
+"a": 1953
+},
+{
+"t": "Duets",
+"a": 1956
+},
+{
+"t": "The Grand Master of the Soprano Saxophone and Clarinet",
+"a": 1956
+},
+{
+"t": "Jazz Classic Volume 2",
+"a": 1968
+},
+{
+"t": "Swings French Pop Songs",
+"a": 1970
+},
+{
+"t": "Souvenirs de La Nouvelle Orleans",
+"a": 1971
+},
+{
+"t": "Volume II",
+"a": 1976
+},
+{
+"t": "Back to Memphis",
+"a": 1978
+},
+{
+"t": "Vol 2",
+"a": 1980
+},
+{
+"t": "Parisian Encounter",
+"a": 1983
+},
+{
+"t": "Sidney Bechet and His American Friends",
+"a": 1986
+},
+{
+"t": "\"Rencontres\"",
+"a": 1988
+},
+{
+"t": "Jazz at Storyville",
+"a": 1988
+},
+{
+"t": "Jazz Portraits",
+"a": 1993
+},
+{
+"t": "Rendez-Vous Avec Sidney Bechet Et André Réwéliotty Et Son Orchestre",
+"a": 1997
+},
+{
+"t": "Bunk & Bechet in Boston",
+"a": 1999
+},
+{
+"t": "Blue Festival",
+"a": 2000
+},
+{
+"t": "Petite Fleur Quadriphonia",
+"a": 2005
+},
+{
+"t": "Complete Recordings",
+"a": 2010
+}
+]
+},
+"Ella Fitzgerald": {
+"nom": "Ella Fitzgerald",
+"debut": "1917-04-25",
+"fin": "1996-06-15",
+"mbid": "54799c0e-eb45-4eea-996d-c4d71a63c499",
+"deezer": 3280,
+"albums": [
+{
+"t": "Souvenir Album",
+"a": 1949
+},
+{
+"t": "Ella Sings Gershwin",
+"a": 1950,
+"d": 15732816
+},
+{
+"t": "Ella‐Songs in a Mellow Mood",
+"a": 1954
+},
+{
+"t": "Lullabies of Birdland",
+"a": 1955
+},
+{
+"t": "Sweet and Hot",
+"a": 1955
+},
+{
+"t": "Ella Fitzgerald Sings the Cole Porter Song Book",
+"a": 1956,
+"d": 264155572
+},
+{
+"t": "Ella Fitzgerald Sings the Rodgers and Hart Song Book",
+"a": 1956
+},
+{
+"t": "Ella and Louis",
+"a": 1956
+},
+{
+"t": "Ella Fitzgerald Sings the Duke Ellington Song Book",
+"a": 1957
+},
+{
+"t": "Ella Fitzgerald Sings the Duke Ellington Song Book, Volume 2",
+"a": 1957
+},
+{
+"t": "Ella and Her Fellas",
+"a": 1957
+},
+{
+"t": "Ella and Louis Again",
+"a": 1957
+},
+{
+"t": "Like Someone in Love",
+"a": 1957
+},
+{
+"t": "Porgy & Bess",
+"a": 1957,
+"d": 70494692
+},
+{
+"t": "Ella Fitzgerald Sings the Irving Berlin Song Book",
+"a": 1958,
+"d": 79089812
+},
+{
+"t": "The First Lady of Song",
+"a": 1958
+},
+{
+"t": "Ella Fitzgerald Sings the George and Ira Gershwin Song Book",
+"a": 1959,
+"d": 79879412
+},
+{
+"t": "Ella Fitzgerald Sings the Gershwin Song Book, Vol. 2",
+"a": 1959
+},
+{
+"t": "Ella Fitzgerald Sings the Gershwin Song Book, Volume 1",
+"a": 1959
+},
+{
+"t": "Ella Swings Lightly",
+"a": 1959
+},
+{
+"t": "Get Happy!",
+"a": 1959,
+"d": 69934252
+},
+{
+"t": "Sings Sweet Songs for Swingers",
+"a": 1959
+},
+{
+"t": "Ella Fitzgerald Sings Songs From Let No Man Write My Epitaph",
+"a": 1960
+},
+{
+"t": "Ella Wishes You a Swinging Christmas",
+"a": 1960,
+"d": 285292622
+},
+{
+"t": "Hello Love",
+"a": 1960
+},
+{
+"t": "Clap Hands, Here Comes Charlie!",
+"a": 1961,
+"d": 72079062
+},
+{
+"t": "Ella Fitzgerald Sings the Harold Arlen Song Book",
+"a": 1961,
+"d": 73029062
+},
+{
+"t": "Ella Swings Brightly With Nelson",
+"a": 1962
+},
+{
+"t": "Ella Swings Gently With Nelson",
+"a": 1962
+},
+{
+"t": "Ella Fitzgerald Sings the Jerome Kern Songbook",
+"a": 1963
+},
+{
+"t": "Ella Sings Broadway",
+"a": 1963
+},
+{
+"t": "Ella and Basie!",
+"a": 1963
+},
+{
+"t": "These Are the Blues",
+"a": 1963
+},
+{
+"t": "Hello, Dolly!",
+"a": 1964,
+"d": 229319
+},
+{
+"t": "Ella Fitzgerald Sings the Johnny Mercer Song Book",
+"a": 1965
+},
+{
+"t": "Ella at Duke’s Place",
+"a": 1966
+},
+{
+"t": "Whisper Not",
+"a": 1966
+},
+{
+"t": "Brighten the Corner",
+"a": 1967
+},
+{
+"t": "Ella Fitzgerald’s Christmas",
+"a": 1967,
+"d": 327428
+},
+{
+"t": "30 by Ella",
+"a": 1968
+},
+{
+"t": "Misty Blue",
+"a": 1968
+},
+{
+"t": "Ella",
+"a": 1969
+},
+{
+"t": "Things Ain’t What They Used to Be (and You Better Believe It)",
+"a": 1971
+},
+{
+"t": "Ella Loves Cole",
+"a": 1972
+},
+{
+"t": "Take Love Easy",
+"a": 1974
+},
+{
+"t": "Ella and Oscar",
+"a": 1976
+},
+{
+"t": "Fitzgerald and Pass… Again",
+"a": 1976,
+"d": 121930
+},
+{
+"t": "Dream Dancing: Ella Fitzgerald & Cole Porter",
+"a": 1978
+},
+{
+"t": "Lady Time",
+"a": 1978
+},
+{
+"t": "The George and Ira Gershwin Songbook",
+"a": 1978
+},
+{
+"t": "“Fine and Mellow”: Ella Fitzgerald Jams",
+"a": 1978
+},
+{
+"t": "Ella Abraça Jobim: Ella Fitzgerald Sings the Antonio Carlos Jobim Song Book",
+"a": 1981
+},
+{
+"t": "A Classy Pair",
+"a": 1982
+},
+{
+"t": "The Best Is Yet to Come",
+"a": 1982
+},
+{
+"t": "Nice Work If You Can Get It",
+"a": 1983
+},
+{
+"t": "Speak Love",
+"a": 1983
+},
+{
+"t": "“Easy Living”",
+"a": 1986
+},
+{
+"t": "All That Jazz",
+"a": 1989
+},
+{
+"t": "Let No Man Write My Epitaph",
+"a": 1990
+},
+{
+"t": "Ella Swings Brightly With Nelson",
+"a": 1993
+},
+{
+"t": "I Love Paris",
+"a": 1993
+},
+{
+"t": "Jazz Portraits Ella Fitzgerald",
+"a": 1993
+},
+{
+"t": "How High the Moon",
+"a": 1996
+},
+{
+"t": "Sings Christmas",
+"a": 1997
+},
+{
+"t": "Lullabies of Birdland / Sweet and Hot",
+"a": 1998
+},
+{
+"t": "That Old Black Magic",
+"a": 1998
+},
+{
+"t": "One O’Clock Jump",
+"a": 1999,
+"d": 667105081
+},
+{
+"t": "Rhythm Is My Business",
+"a": 1999
+},
+{
+"t": "I Want to Be Happy",
+"a": 2002
+},
+{
+"t": "Swing Easy",
+"a": 2002
+},
+{
+"t": "All My Life",
+"a": 2005
+},
+{
+"t": "It Ain’t Over…",
+"a": 2007
+},
+{
+"t": "Sings Cole Porter",
+"a": 2007
+},
+{
+"t": "Miss Ella’s Playhouse",
+"a": 2008
+},
+{
+"t": "This Is Christmas",
+"a": 2012
+},
+{
+"t": "Jazz at the Philharmonic: The Ella Fitzgerald Set",
+"a": 2016
+},
+{
+"t": "Live in Cologne, 1974 (live)",
+"a": 2016
+},
+{
+"t": "The Secret of Christmas",
+"a": 2022
+},
+{
+"t": "Ella Sings the Blues",
+"a": 2023,
+"d": 453436745
+},
+{
+"t": "The Christmas Songs",
+"a": 2024,
+"d": 668552221
+},
+{
+"t": "Jukebox Ella: The Complete Verve Singles, Volume 2",
+"a": 2025
+}
+]
+},
+"Miles Davis": {
+"nom": "Miles Davis",
+"debut": "1926-05-26",
+"fin": "1991-09-28",
+"mbid": "561d854a-6a28-4aa7-8c99-323e6ce46c2a",
+"deezer": 1910,
+"albums": [
+{
+"t": "Modern Jazz Trumpets",
+"a": 1951
+},
+{
+"t": "The New Sounds",
+"a": 1951
+},
+{
+"t": "The New Sounds",
+"a": 1951
+},
+{
+"t": "Young Man With a Horn",
+"a": 1952,
+"d": 66606132
+},
+{
+"t": "Blue Period",
+"a": 1953
+},
+{
+"t": "Miles Davis, Vol. 2",
+"a": 1953
+},
+{
+"t": "The Compositions of Al Cohn",
+"a": 1953
+},
+{
+"t": "Miles Davis With Sonny Rollins",
+"a": 1954
+},
+{
+"t": "Vol. 3",
+"a": 1954
+},
+{
+"t": "Blue Moods",
+"a": 1955,
+"d": 118516
+},
+{
+"t": "Miles Davis and Milt Jackson Quintet / Sextet",
+"a": 1955
+},
+{
+"t": "The Musings of Miles",
+"a": 1955
+},
+{
+"t": "Blue Haze",
+"a": 1956,
+"d": 118526
+},
+{
+"t": "Collectors’ Items",
+"a": 1956,
+"d": 120224
+},
+{
+"t": "Dig",
+"a": 1956,
+"d": 662295
+},
+{
+"t": "Bags’ Groove",
+"a": 1957,
+"d": 164818422
+},
+{
+"t": "Miles Ahead",
+"a": 1957,
+"d": 1211188
+},
+{
+"t": "’Round About Midnight",
+"a": 1957
+},
+{
+"t": "Milestones",
+"a": 1958,
+"d": 7096742
+},
+{
+"t": "Porgy and Bess",
+"a": 1958,
+"d": 39803981
+},
+{
+"t": "Kind of Blue",
+"a": 1959,
+"d": 1441464
+},
+{
+"t": "Miles Davis and the Modern Jazz Giants",
+"a": 1959
+},
+{
+"t": "Sketches of Spain",
+"a": 1960,
+"d": 7496510
+},
+{
+"t": "Quiet Nights",
+"a": 1963
+},
+{
+"t": "Seven Steps to Heaven",
+"a": 1963
+},
+{
+"t": "E.S.P.",
+"a": 1965
+},
+{
+"t": "Sorcerer",
+"a": 1967,
+"d": 64835872
+},
+{
+"t": "Miles in the Sky",
+"a": 1968
+},
+{
+"t": "Nefertiti",
+"a": 1968,
+"d": 395630197
+},
+{
+"t": "Filles de Kilimanjaro",
+"a": 1969,
+"d": 7498882
+},
+{
+"t": "In a Silent Way",
+"a": 1969,
+"d": 1210678
+},
+{
+"t": "Bitches Brew",
+"a": 1970,
+"d": 645702
+},
+{
+"t": "On the Corner",
+"a": 1972
+},
+{
+"t": "Big Fun",
+"a": 1974
+},
+{
+"t": "Get Up With It",
+"a": 1974,
+"d": 1211185
+},
+{
+"t": "Water Babies",
+"a": 1976
+},
+{
+"t": "The Man With the Horn",
+"a": 1981,
+"d": 6919003
+},
+{
+"t": "Star People",
+"a": 1983,
+"d": 377854787
+},
+{
+"t": "Decoy",
+"a": 1984
+},
+{
+"t": "You’re Under Arrest",
+"a": 1985,
+"d": 121293
+},
+{
+"t": "Tutu",
+"a": 1986,
+"d": 80531
+},
+{
+"t": "Amandla",
+"a": 1989
+},
+{
+"t": "Aura",
+"a": 1989,
+"d": 1408167
+},
+{
+"t": "Doo‐Bop",
+"a": 1992
+},
+{
+"t": "Spring",
+"a": 1992
+},
+{
+"t": "Social Music",
+"a": 1994
+},
+{
+"t": "What I Say? Volume 1",
+"a": 1994
+},
+{
+"t": "Miles Davis • Kind Of Blue",
+"a": 2010
+},
+{
+"t": "Sketches of Spain",
+"a": 2011,
+"d": 6149380
+},
+{
+"t": "Chicago Jazz Festival 1990",
+"a": 2016
+},
+{
+"t": "Rubberband",
+"a": 2019,
+"d": 109721072
+},
+{
+"t": "Boplicity '49 Cool Revolution",
+"a": 2020,
+"d": 181970382
+},
+{
+"t": "Aranjuez",
+"a": 2021,
+"d": 278825812
+}
+]
+},
+"Lisa Ekdahl": {
+"nom": "Lisa Ekdahl",
+"debut": "1971-07-29",
+"fin": null,
+"mbid": "560c4706-0868-4c89-be8b-b26fb7754aba",
+"deezer": 1054,
+"albums": [
+{
+"t": "Lisa Ekdahl",
+"a": 1994,
+"d": 334686
+},
+{
+"t": "When Did You Leave Heaven",
+"a": 1995
+},
+{
+"t": "Med kroppen mot jorden",
+"a": 1996
+},
+{
+"t": "Bortom det blå",
+"a": 1997
+},
+{
+"t": "Back to Earth",
+"a": 1998
+},
+{
+"t": "Sings Salvadore Poe",
+"a": 2000
+},
+{
+"t": "Olyckssyster",
+"a": 2004,
+"d": 76782
+},
+{
+"t": "Pärlor av glas",
+"a": 2006,
+"d": 75001
+},
+{
+"t": "Give Me That Slow Knowing Smile",
+"a": 2009
+},
+{
+"t": "Look to Your Own Heart",
+"a": 2014
+},
+{
+"t": "När alla vägar leder hem",
+"a": 2017,
+"d": 15384781
+},
+{
+"t": "More of the Good",
+"a": 2018,
+"d": 72251282
+},
+{
+"t": "Grand Songs",
+"a": 2021
+},
+{
+"t": "Bang Bang I Mitt Hjärta",
+"a": 2023
+}
+]
+},
+"Samara Joy": {
+"nom": "Samara Joy",
+"debut": "1999-11-11",
+"fin": null,
+"mbid": "bf9bd7ab-57f1-426e-bf4f-2da6103b9c17",
+"deezer": 112224542,
+"albums": [
+{
+"t": "Samara Joy",
+"a": 2021,
+"d": 225877862
+},
+{
+"t": "Linger Awhile",
+"a": 2022,
+"d": 440691907
+},
+{
+"t": "LINGER AWHILE LONGER (JAPAN SPECIAL EDITION)",
+"a": 2023
+},
+{
+"t": "Portrait",
+"a": 2024
+}
+]
+},
+"Sun Ra": {
+"nom": "Sun Ra",
+"debut": "1914-05-22",
+"fin": "1993-05-30",
+"mbid": "c27cac8e-4c4a-48c0-a4ba-41399b9c176d",
+"deezer": 9317,
+"albums": [
+{
+"t": "Jazz by Sun Ra",
+"a": 1957
+},
+{
+"t": "The Futuristic Sounds of Sun Ra",
+"a": 1962
+},
+{
+"t": "The Heliocentric Worlds of Sun Ra, Volume 1",
+"a": 1965,
+"d": 41486721
+},
+{
+"t": "Rocket Number Nine Take Off for the Planet Venus",
+"a": 1967
+},
+{
+"t": "Monorails and Satellites, Volume 2",
+"a": 1969
+},
+{
+"t": "Nothing Is…",
+"a": 1970
+},
+{
+"t": "Astro Black",
+"a": 1972
+},
+{
+"t": "Monorails and Satellites",
+"a": 1973
+},
+{
+"t": "Space Is the Place",
+"a": 1973
+},
+{
+"t": "The Antique Blacks",
+"a": 1974
+},
+{
+"t": "What's New?",
+"a": 1975
+},
+{
+"t": "Cosmos",
+"a": 1976
+},
+{
+"t": "The Soul Vibrations of Man",
+"a": 1977
+},
+{
+"t": "Lanquidity",
+"a": 1978
+},
+{
+"t": "New Steps",
+"a": 1978
+},
+{
+"t": "Omniverse",
+"a": 1979
+},
+{
+"t": "Visions",
+"a": 1979
+},
+{
+"t": "Of Mythic Worlds",
+"a": 1980
+},
+{
+"t": "Aurora Borealis",
+"a": 1981
+},
+{
+"t": "Oblique Parallax",
+"a": 1982
+},
+{
+"t": "Strange Celestial Road",
+"a": 1982
+},
+{
+"t": "Just Friends",
+"a": 1983
+},
+{
+"t": "Ra to the Rescue",
+"a": 1983
+},
+{
+"t": "Hiroshima",
+"a": 1985
+},
+{
+"t": "Outer Reach Intensity-Energy",
+"a": 1985
+},
+{
+"t": "When Spaceships Appear",
+"a": 1985
+},
+{
+"t": "Hidden Fire 1",
+"a": 1988
+},
+{
+"t": "Hidden Fire 2",
+"a": 1988
+},
+{
+"t": "Blue Delight",
+"a": 1989
+},
+{
+"t": "Purple Night",
+"a": 1990,
+"d": 10183156
+},
+{
+"t": "Solo Piano, Volume 1",
+"a": 1992
+},
+{
+"t": "Somewhere Else",
+"a": 1998
+},
+{
+"t": "Spaceways",
+"a": 1998
+},
+{
+"t": "Janus",
+"a": 1999
+},
+{
+"t": "Standards",
+"a": 2000
+},
+{
+"t": "The Great Lost Sun Ra Albums",
+"a": 2000
+},
+{
+"t": "Nuits de la Fondation Maeght Vol.1",
+"a": 2003
+},
+{
+"t": "Nuits de la Fondation Maeght Vol.2",
+"a": 2003
+},
+{
+"t": "Spaceship Lullaby",
+"a": 2003
+},
+{
+"t": "Heliocentric Worlds, Volume 3: The Lost Tapes",
+"a": 2005
+},
+{
+"t": "The Creator of the Universe",
+"a": 2007
+},
+{
+"t": "Live At The Horseshoe Tavern, Toronto 1978",
+"a": 2008
+},
+{
+"t": "Space Probe: A Tonal View of Times Tomorrow, Vol. 1",
+"a": 2011
+},
+{
+"t": "Sign Of The Myth",
+"a": 2014
+},
+{
+"t": "I Roam the Cosmos",
+"a": 2015
+},
+{
+"t": "Solo Piano Venice 1977",
+"a": 2015
+},
+{
+"t": "The Anthology Album",
+"a": 2015
+},
+{
+"t": "Crystal Spears",
+"a": 2018
+},
+{
+"t": "Sun Ra with Pharoah Sanders and Black Harold",
+"a": 2018,
+"d": 79186212
+},
+{
+"t": "The Cymbals / Symbols Sessions: New York City 1973",
+"a": 2018
+},
+{
+"t": "“Of Abstract Dreams”",
+"a": 2018
+},
+{
+"t": "Solo Piano at WKCR, 1977",
+"a": 2019
+},
+{
+"t": "Sleeping Beauty",
+"a": 2021
+},
+{
+"t": "Somewhere Over the Rainbow (Beyond Saturn)",
+"a": 2021
+},
+{
+"t": "Ellingtonia, Vol. 1",
+"a": 2022,
+"d": 324541187
+},
+{
+"t": "Berkeley Lecture, 1971",
+"a": 2024
+},
+{
+"t": "Inside The Light World: Sun Ra Meets The OVC",
+"a": 2024
+},
+{
+"t": "Kingdom of Discipline",
+"a": 2024,
+"d": 658350261
+},
+{
+"t": "Pink Elephants on Parade",
+"a": 2024,
+"d": 527068392
+},
+{
+"t": "Somewhere in Space",
+"a": 2024
+},
+{
+"t": "Hidden Fire",
+"a": 2025,
+"d": 793476011
+},
+{
+"t": "Elliptical Orbits",
+"a": 2026
+},
+{
+"t": "Somewhere Over The Rainbow",
+"a": 2026,
+"d": 968023351
+}
+]
+},
+"Art Blakey & The Jazz Messengers": {
+"nom": "Art Blakey",
+"debut": "1919-10-11",
+"fin": "1990-10-16",
+"mbid": "601e7466-eaf5-4a91-9909-ffd770b7e04a",
+"deezer": 3636,
+"albums": [
+{
+"t": "New Sounds",
+"a": 1952
+},
+{
+"t": "Introducing Paul Bley",
+"a": 1954
+},
+{
+"t": "Vol. 2",
+"a": 1954
+},
+{
+"t": "Sonny Rollins With the Modern Jazz Quartet",
+"a": 1956
+},
+{
+"t": "Orgy in Rhythm, Volume One",
+"a": 1957
+},
+{
+"t": "Orgy in Rhythm, Volume Two",
+"a": 1957
+},
+{
+"t": "Trio and Solo",
+"a": 1957
+},
+{
+"t": "Holiday for Skins, Volume 1",
+"a": 1958
+},
+{
+"t": "Holiday for Skins, Volume 2",
+"a": 1958
+},
+{
+"t": "Golden Boy",
+"a": 1963
+},
+{
+"t": "Hold On, I’m Coming",
+"a": 1966
+},
+{
+"t": "Art Blakey & His Jazz Messengers",
+"a": 1972
+},
+{
+"t": "Child's Dance",
+"a": 1972,
+"d": 104362
+},
+{
+"t": "Percussion Discussion",
+"a": 1976
+},
+{
+"t": "Drum Night At Birdland",
+"a": 1986
+},
+{
+"t": "Theory of Art",
+"a": 1987
+},
+{
+"t": "Blues March",
+"a": 1988
+},
+{
+"t": "Ritual: The Modern Jazz Messengers",
+"a": 1988
+},
+{
+"t": "Feel the Wind",
+"a": 1989,
+"d": 194078752
+},
+{
+"t": "Killer Joe",
+"a": 1991
+},
+{
+"t": "Art Blakey & Friends: Wynton Marsalis",
+"a": 1992
+},
+{
+"t": "1957 Second Edition",
+"a": 1995,
+"d": 41837041
+},
+{
+"t": "Art Blakey & His Jazz Messangers",
+"a": 1995
+},
+{
+"t": "Orgy In Rhythm",
+"a": 1997,
+"d": 321824
+},
+{
+"t": "Orgy in Rhythm, Volumes One & Two",
+"a": 1997
+},
+{
+"t": "Drums Around the Corner",
+"a": 1999
+},
+{
+"t": "Jody",
+"a": 1999
+},
+{
+"t": "Solo, Duo & Trio",
+"a": 2000
+},
+{
+"t": "Holiday for Skins",
+"a": 2006
+}
+]
+},
+"Esbjörn Svensson Trio (E.S.T.)": {
+"nom": "Esbjörn Svensson Trio",
+"debut": "1990",
+"fin": "2008",
+"mbid": "cfa7c6b1-bbb3-4f9a-a636-cbfafb9b4bcf",
+"deezer": 5807,
+"albums": [
+{
+"t": "When Everyone Has Gone",
+"a": 1993
+},
+{
+"t": "Esbjörn Svensson Trio Plays Monk",
+"a": 1996
+},
+{
+"t": "Kära du",
+"a": 1996
+},
+{
+"t": "Winter in Venice",
+"a": 1997
+},
+{
+"t": "From Gagarin’s Point of View",
+"a": 1999,
+"d": 67075882
+},
+{
+"t": "Good Morning Susie Soho",
+"a": 2000
+},
+{
+"t": "JazzFest Berlin 2001",
+"a": 2001
+},
+{
+"t": "Somewhere Else Before",
+"a": 2001
+},
+{
+"t": "Strange Place for Snow",
+"a": 2002
+},
+{
+"t": "Seven Days of Falling",
+"a": 2003
+},
+{
+"t": "Jag vill aldrig mer vara ful och ensam",
+"a": 2005
+},
+{
+"t": "Viaticum",
+"a": 2005
+},
+{
+"t": "Tuesday Wonderland",
+"a": 2006,
+"d": 6026618
+},
+{
+"t": "Leucocyte",
+"a": 2008
+},
+{
+"t": "301",
+"a": 2012
+},
+{
+"t": "E.S.T. Symphony",
+"a": 2016
+}
+]
+}
+}

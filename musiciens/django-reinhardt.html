@@ -13,16 +13,18 @@
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/polices/polices.css">
 <link rel="stylesheet" href="../assets/musicien.css">
+<link rel="stylesheet" href="../assets/favoris.css">
 </head>
 <body style="--c:#c58b55">
-<nav aria-label="Navigation"><a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="" width="34" height="34">Jazz</a><a href="../index.html#musiciens">Tous les noms</a><a href="../index.html#manouche">Chapitre 6 · Manouche</a></nav>
+<nav aria-label="Navigation"><a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="" width="34" height="34">Jazz</a><a href="../index.html#musiciens">Tous les noms</a><a href="../favoris.html">♥<span class="nb-fav"></span><span class="sr"> Mes favoris</span></a><a href="../index.html#manouche">Chapitre 6 · Manouche</a></nav>
 <main>
 <header class="top">
  <div class="who">
   <p class="meta">Guitare · 1910–1953</p>
   <h1 class="moyen">Django Reinhardt</h1>
   <p class="hook">Deux doigts blessés, et la guitare la plus rapide d’Europe.</p>
-  <a class="btn" href="#album">▶ Écouter l’album</a>
+  <a class="btn" href="#album">▶ Écouter l’album</a> <button type="button" class="coeur" aria-pressed="false" data-fav="{&quot;k&quot;: &quot;artiste&quot;, &quot;id&quot;: &quot;artiste:django-reinhardt&quot;, &quot;t&quot;: &quot;Django Reinhardt&quot;, &quot;s&quot;: &quot;Guitare, 1910–1953&quot;, &quot;u&quot;: &quot;musiciens/django-reinhardt.html&quot;, &quot;d&quot;: &quot;https://www.deezer.com/artist/1609&quot;, &quot;img&quot;: &quot;django-reinhardt&quot;}"></button>
+  <p class="courants"><a href="../courants/manouche.html" style="--k:#c58b55">Manouche</a></p>
  </div>
  <figure>
   <div class="scene" id="scene" tabindex="0" role="img" aria-label="Pochette originale de l’album The Great Artistry of Django Reinhardt en trois dimensions. Flèches gauche et droite pour la faire tourner.">
@@ -43,22 +45,28 @@
 <section class="anecdotes"><h2>Le saviez-vous ?</h2><ul><li><h3>Introuvable</h3><p>Il pouvait rater un concert pour une partie de pêche ou de billard. Et tout le monde lui pardonnait.</p></li><li><h3>Les mains dans les poches</h3><p>En 1946, il part jouer avec Duke Ellington sans emporter de guitare, persuadé que les marques américaines se battraient pour lui en offrir.</p></li></ul></section>
 <details class="plus"><summary><span>En savoir plus</span></summary>
  <div class="cols"><section class="histoire"><h2>La suite de l’histoire</h2><p>Pendant l’Occupation, le swing devient un air de liberté, et Django une vedette. Sa chanson <em>Nuages</em> est sur toutes les lèvres. Tsigane, il est pourtant en danger. Il tente de passer en Suisse, échoue, et s’en sort de justesse. Après la guerre, il découvre le bebop et la guitare électrique, puis se retire à Samois-sur-Seine, au bord de l’eau. Il y meurt à 43 ans.</p></section>
- <section><h2>En quatre dates</h2><ol><li><b>1928</b><span>L’incendie de sa roulotte</span></li><li><b>1934</b><span>Le Quintette du Hot Club de France</span></li><li><b>1940</b><span><em>Nuages</em></span></li><li><b>1946</b><span>Tournée avec Duke Ellington</span></li></ol></section></div>
+ <section><h2>Quatre dates qui comptent</h2><ol><li><b>1928</b><div><h3>L’incendie de sa roulotte</h3><p>Des fleurs en celluloïd, une bougie, et la caravane s’embrase. Dix-huit mois de soins, puis une guitare offerte par son frère pour occuper ses doigts.</p></div></li><li><b>1934</b><div><h3>Le Quintette du Hot Club de France</h3><p>Trois guitares, un violon, une contrebasse. Personne n’avait imaginé un orchestre de jazz sans tambour ni trompette.</p></div></li><li><b>1940</b><div><h3><em>Nuages</em></h3><p>Enregistrée dans Paris occupé. Pour toute une génération, cette mélodie flottante sera l’air de ces années-là.</p></div></li><li><b>1946</b><div><h3>Tournée avec Duke Ellington</h3><p>Une tournée américaine, avec l’orchestre qu’il admire le plus. Il arrive en retard à l’un des concerts de Carnegie Hall : il avait croisé un ami boxeur.</p></div></li></ol></section></div>
  <section class="anecdotes"><h2>Encore deux anecdotes</h2><ul><li><h3>Sans solfège</h3><p>Il ne lisait pas la musique et écrivait à peine. Il lui est arrivé de dicter des œuvres pour orchestre, note après note, à un ami musicien.</p></li><li><h3>Le festival du bord de Seine</h3><p>Chaque été, des guitaristes du monde entier se retrouvent près de Samois pour jouer sa musique jusqu’au matin.</p></li></ul></section>
 </details>
-<section class="ecoute" id="album">
- <div><h2>À écouter</h2><p class="titre">The Great Artistry of Django Reinhardt <span>1953</span></p><p>Django passe à la guitare électrique et regarde vers le bebop. L’un de ses tout derniers enregistrements.</p>
- <p class="liens"><a class="btn" href="https://www.deezer.com/album/543844" target="_blank" rel="noopener">Album entier sur Deezer</a><a class="btn vide" href="https://www.deezer.com/artist/1609" target="_blank" rel="noopener">Toute la discographie</a></p>
- <p class="note">Le lecteur joue des extraits de 30 secondes, souvent même si vous êtes connecté à Deezer : beaucoup de navigateurs lui cachent votre session. Pour les titres entiers, passez par les boutons ci-dessus.</p></div>
- <div><div class="onglets" role="group" aria-label="Choix du lecteur">
-  <button type="button" aria-pressed="true" data-src="https://widget.deezer.com/widget/dark/album/543844" data-link="https://www.deezer.com/album/543844">L’album phare</button>
-  <button type="button" aria-pressed="false" data-src="https://widget.deezer.com/widget/dark/artist/1609/top_tracks" data-link="https://www.deezer.com/artist/1609">Ses titres les plus connus</button></div>
- <div class="lecteur" id="lecteur"></div></div>
+<section class="disco" id="discographie"><h2>La discographie <span>4</span></h2>
+ <p class="note">Glissez de gauche à droite, touchez une pochette, écoutez.</p>
+ <div class="flux" id="flux" tabindex="0" role="listbox" aria-label="Albums de Django Reinhardt, du plus ancien au plus récent" style="--img:url(../assets/pochettes/django-reinhardt.svg)"></div>
+ <div class="choisi" aria-live="polite"><b id="d-titre"></b><span id="d-annee"></span></div>
+ <div class="pilote"><button type="button" id="d-prec" aria-label="Album précédent">←</button><input type="range" id="d-curseur" min="0" value="0" aria-label="Se déplacer dans la discographie"><button type="button" id="d-suiv" aria-label="Album suivant">→</button></div>
+ <p class="action"><button type="button" class="btn" id="d-ecouter">▶ Écouter cet album</button> <button type="button" class="coeur" id="d-coeur" aria-pressed="false" data-fav="{&quot;id&quot;:&quot;&quot;,&quot;t&quot;:&quot;&quot;}"></button></p>
+ <script type="application/json" id="albums">[{"t":"The Great Artistry of Django Reinhardt","a":1953,"p":1,"d":543844},{"t":"Django Reinhardt & Stéphane Grappelly","a":1971},{"t":"Quintet Of The Hot Club Of France","a":1974},{"t":"Django","a":2019}]</script>
 </section>
-<section class="suite"><h2>Dans la même veine</h2><ul><li data-g="debuts"><a href="sidney-bechet.html" style="--c:#d98a3a"><img src="../assets/pochettes/sidney-bechet.svg" alt="" width="400" height="400" loading="lazy"><b>Sidney Bechet</b><span>Saxophone soprano</span></a></li><li data-g="groupe"><a href="modern-jazz-quartet.html" style="--c:#7cc4e8"><img src="../assets/pochettes/modern-jazz-quartet.svg" alt="" width="400" height="400" loading="lazy"><b>Modern Jazz Quartet</b><span>Quartet</span></a></li><li data-g="swing"><a href="duke-ellington.html" style="--c:#2fb39b"><img src="../assets/pochettes/duke-ellington.svg" alt="" width="400" height="400" loading="lazy"><b>Duke Ellington</b><span>Piano, orchestre</span></a></li></ul></section>
+<section class="ecoute" id="album">
+ <div><h2>À écouter</h2><p class="titre" id="e-titre">The Great Artistry of Django Reinhardt <span>1953</span></p><p id="e-pourquoi">Django passe à la guitare électrique et regarde vers le bebop. L’un de ses tout derniers enregistrements.</p>
+ <p class="liens"><a class="btn" id="e-lien" href="https://www.deezer.com/album/543844" target="_blank" rel="noopener">Album entier sur Deezer</a><a class="btn vide" href="https://www.deezer.com/artist/1609" target="_blank" rel="noopener">Sa page sur Deezer</a></p>
+ <p class="note">Le lecteur joue des extraits de 30 secondes, souvent même si vous êtes connecté à Deezer : beaucoup de navigateurs lui cachent votre session. Pour les titres entiers, passez par les boutons ci-dessus.</p></div>
+ <div><div class="onglets" role="group" aria-label="Choix du lecteur"><button type="button" id="o-album" aria-pressed="true" data-src="https://widget.deezer.com/widget/dark/album/543844" data-link="https://www.deezer.com/album/543844">L’album phare</button><button type="button" aria-pressed="false" data-src="https://widget.deezer.com/widget/dark/artist/1609/top_tracks" data-link="https://www.deezer.com/artist/1609">Ses titres les plus connus</button></div><div class="lecteur" id="lecteur"></div></div>
+</section>
+<section class="suite"><h2>Dans la même veine</h2><ul><li data-g="debuts" data-k="nouvelle-orleans"><a href="sidney-bechet.html" style="--c:#d98a3a"><img src="../assets/pochettes/sidney-bechet.svg" alt="" width="400" height="400" loading="lazy"><b>Sidney Bechet</b><span>Saxophone soprano</span></a></li><li data-g="groupe" data-k="cool"><a href="modern-jazz-quartet.html" style="--c:#7cc4e8"><img src="../assets/pochettes/modern-jazz-quartet.svg" alt="" width="400" height="400" loading="lazy"><b>Modern Jazz Quartet</b><span>Quartet</span></a></li><li data-g="swing" data-k="swing"><a href="duke-ellington.html" style="--c:#2fb39b"><img src="../assets/pochettes/duke-ellington.svg" alt="" width="400" height="400" loading="lazy"><b>Duke Ellington</b><span>Piano, orchestre</span></a></li></ul></section>
 </main>
-<footer><a href="ella-fitzgerald.html">← Ella Fitzgerald</a><a href="mary-lou-williams.html">Mary Lou Williams →</a>
-<p>© 2026 Laurent Bouri, textes et pochettes originaux. La musique est diffusée par le lecteur officiel de Deezer, qui peut déposer des cookies.</p></footer>
+<footer><a href="art-tatum.html">← Art Tatum</a><a href="mary-lou-williams.html">Mary Lou Williams →</a>
+<p>© 2026 Laurent Bouri, textes et pochettes originaux. Discographie : MusicBrainz (CC0), albums studio. La musique est diffusée par le lecteur officiel de Deezer, qui peut déposer des cookies.</p></footer>
+<script src="../assets/favoris.js"></script>
 <script src="../assets/musicien.js"></script>
 </body>
 </html>

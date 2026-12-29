@@ -13,16 +13,18 @@
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/polices/polices.css">
 <link rel="stylesheet" href="../assets/musicien.css">
+<link rel="stylesheet" href="../assets/favoris.css">
 </head>
 <body style="--c:{{couleur}}">
-<nav aria-label="Navigation"><a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="" width="34" height="34">Jazz</a><a href="../index.html#musiciens">Tous les noms</a><a href="../index.html#{{chapitre}}">{{chapitre_nom}}</a></nav>
+<nav aria-label="Navigation"><a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="" width="34" height="34">Jazz</a><a href="../index.html#musiciens">Tous les noms</a><a href="../favoris.html">♥<span class="nb-fav"></span><span class="sr"> Mes favoris</span></a><a href="../index.html#{{chapitre}}">{{chapitre_nom}}</a></nav>
 <main>
 <header class="top">
  <div class="who">
   <p class="meta">{{role}} · {{dates}}</p>
   <h1 class="{{taille}}">{{nom}}</h1>
   <p class="hook">{{accroche}}</p>
-  <a class="btn" href="#album">▶ Écouter l’album</a>
+  <a class="btn" href="#album">▶ Écouter l’album</a> {{coeur}}
+  <p class="courants">{{courants}}</p>
  </div>
  <figure>
   <div class="scene" id="scene" tabindex="0" role="img" aria-label="Pochette originale de l’album {{album_attr}} en trois dimensions. Flèches gauche et droite pour la faire tourner.">
@@ -43,22 +45,28 @@
 <section class="anecdotes"><h2>Le saviez-vous ?</h2><ul>{{anecdotes}}</ul></section>
 <details class="plus"><summary><span>En savoir plus</span></summary>
  <div class="cols"><section class="histoire"><h2>La suite de l’histoire</h2><p>{{suite}}</p></section>
- <section><h2>En quatre dates</h2><ol>{{reperes}}</ol></section></div>
+ <section><h2>Quatre dates qui comptent</h2><ol>{{reperes}}</ol></section></div>
  <section class="anecdotes"><h2>Encore deux anecdotes</h2><ul>{{encore}}</ul></section>
 </details>
+<section class="disco" id="discographie"><h2>La discographie <span>{{nb}}</span></h2>
+ <p class="note">Glissez de gauche à droite, touchez une pochette, écoutez.</p>
+ <div class="flux" id="flux" tabindex="0" role="listbox" aria-label="Albums de {{nom}}, du plus ancien au plus récent" style="--img:url(../assets/pochettes/{{slug}}.svg)"></div>
+ <div class="choisi" aria-live="polite"><b id="d-titre"></b><span id="d-annee"></span></div>
+ <div class="pilote"><button type="button" id="d-prec" aria-label="Album précédent">←</button><input type="range" id="d-curseur" min="0" value="0" aria-label="Se déplacer dans la discographie"><button type="button" id="d-suiv" aria-label="Album suivant">→</button></div>
+ <p class="action"><button type="button" class="btn" id="d-ecouter">▶ Écouter cet album</button> <button type="button" class="coeur" id="d-coeur" aria-pressed="false" data-fav="{&quot;id&quot;:&quot;&quot;,&quot;t&quot;:&quot;&quot;}"></button></p>
+ <script type="application/json" id="albums">{{disco}}</script>
+</section>
 <section class="ecoute" id="album">
- <div><h2>À écouter</h2><p class="titre">{{album}} <span>{{annee}}</span></p><p>{{pourquoi}}</p>
- <p class="liens"><a class="btn" href="https://www.deezer.com/album/{{deezer}}" target="_blank" rel="noopener">Album entier sur Deezer</a><a class="btn vide" href="https://www.deezer.com/artist/{{artiste}}" target="_blank" rel="noopener">Toute la discographie</a></p>
+ <div><h2>À écouter</h2><p class="titre" id="e-titre">{{album}} <span>{{annee}}</span></p><p id="e-pourquoi">{{pourquoi}}</p>
+ <p class="liens"><a class="btn" id="e-lien" href="{{lien_album}}" target="_blank" rel="noopener">Album entier sur Deezer</a>{{lien_artiste}}</p>
  <p class="note">Le lecteur joue des extraits de 30 secondes, souvent même si vous êtes connecté à Deezer : beaucoup de navigateurs lui cachent votre session. Pour les titres entiers, passez par les boutons ci-dessus.</p></div>
- <div><div class="onglets" role="group" aria-label="Choix du lecteur">
-  <button type="button" aria-pressed="true" data-src="https://widget.deezer.com/widget/dark/album/{{deezer}}" data-link="https://www.deezer.com/album/{{deezer}}">L’album phare</button>
-  <button type="button" aria-pressed="false" data-src="https://widget.deezer.com/widget/dark/artist/{{artiste}}/top_tracks" data-link="https://www.deezer.com/artist/{{artiste}}">{{ses}} titres les plus connus</button></div>
- <div class="lecteur" id="lecteur"></div></div>
+ <div>{{onglets}}<div class="lecteur" id="lecteur"></div></div>
 </section>
 <section class="suite"><h2>Dans la même veine</h2><ul>{{voisins}}</ul></section>
 </main>
 <footer><a href="{{prev}}.html">← {{prev_nom}}</a><a href="{{suiv}}.html">{{suiv_nom}} →</a>
-<p>© 2026 Laurent Bouri, textes et pochettes originaux. La musique est diffusée par le lecteur officiel de Deezer, qui peut déposer des cookies.</p></footer>
+<p>© 2026 Laurent Bouri, textes et pochettes originaux. Discographie : MusicBrainz (CC0), albums studio. La musique est diffusée par le lecteur officiel de Deezer, qui peut déposer des cookies.</p></footer>
+<script src="../assets/favoris.js"></script>
 <script src="../assets/musicien.js"></script>
 </body>
 </html>

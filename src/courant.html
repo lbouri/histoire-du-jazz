@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{nom}} · Jazz, un siècle de liberté</title>
+<meta name="description" content="{{nom}} : {{scene}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{nom}} : {{titre}}">
+<meta property="og:description" content="{{scene}}">
+<meta property="og:image" content="https://lbouri.github.io/histoire-du-jazz/assets/apercu.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/polices/polices.css">
+<link rel="stylesheet" href="../assets/musicien.css">
+<link rel="stylesheet" href="../assets/favoris.css">
+</head>
+<body class="courant" style="--c:{{couleur}}">
+<nav aria-label="Navigation"><a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="" width="34" height="34">Jazz</a><a href="../index.html#carte">Tous les courants</a><a href="../favoris.html">♥<span class="nb-fav"></span><span class="sr"> Mes favoris</span></a><a href="../index.html#{{id}}">Chapitre {{num}}</a></nav>
+<main>
+<header class="ouverture">
+ <div class="ondes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+ <p class="meta">{{periode}} · {{lieu}}</p>
+ <h1>{{nom}}</h1>
+ <p class="hook">{{scene}}</p>
+</header>
+<div class="cols">
+ <section class="histoire"><h2>{{titre}}</h2>{{contexte}}</section>
+ <aside><h2>L’ambiance</h2><div class="gauges">{{jauges}}</div><div class="filiation">{{filiation}}</div></aside>
+</div>
+<section class="reperes"><h2>Comment le reconnaître</h2><ol>{{reperes}}</ol></section>
+{{ecoute}}
+<section class="frise"><h2>Quatre dates qui comptent</h2><ol class="dates">{{dates}}</ol></section>
+{{noms}}
+<section class="disques"><h2>Trois disques pour commencer</h2><ul>{{disques}}</ul></section>
+<section class="anecdotes"><h2>Le saviez-vous ?</h2><ul>{{anecdotes}}</ul></section>
+</main>
+<footer><a href="{{prev}}.html">← {{prev_nom}}</a><a href="{{suiv}}.html">{{suiv_nom}} →</a>
+<p>© 2026 Laurent Bouri, textes et pochettes originaux. La musique récente est diffusée par le lecteur officiel de Deezer, qui peut déposer des cookies.</p></footer>
+<script src="../assets/favoris.js"></script>
+<script src="../assets/courant.js"></script>
+</body>
+</html>
