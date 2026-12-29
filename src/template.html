@@ -345,6 +345,7 @@ function showPlayer(btn){
  f.src=s.dataset.src;
  f.title='Lecteur Deezer : '+s.dataset.title;f.allow='autoplay; encrypted-media; clipboard-write';
  btn.replaceWith(f);f.bouton=btn;loin.observe(f);
+ f.relancer=()=>{loin.unobserve(f);f.replaceWith(btn);showPlayer(btn)};
 }
 /* a player left far behind is taken away, unless it was used: twenty of them would weigh the page down */
 const loin=new IntersectionObserver(es=>es.forEach(({target:f,isIntersecting})=>{
@@ -357,8 +358,8 @@ const near=new IntersectionObserver(es=>es.forEach(({target:b,isIntersecting})=>
  if(isIntersecting)b.wait=setTimeout(()=>{near.unobserve(b);showPlayer(b)},250);
 }),{rootMargin:'250px 0px'});
 $$('.load').forEach(b=>{near.observe(b);b.addEventListener('click',()=>showPlayer(b))});
-/* using an outside player stops the site's own music */
-addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement?.tagName==='IFRAME'){document.activeElement.utilise=true;tour=false;au.pause()}}));
+/* one sound at a time (see commun.js); an outside player also ends the automatic sequence */
+if(typeof Son==='object')Son.suivre(au);addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement?.tagName==='IFRAME'){tour=false;au.pause()}}));
 /* some previews forbid outside players: say so and offer the direct link */
 document.addEventListener('securitypolicyviolation',e=>{
  if(!/frame|child|default/.test(e.effectiveDirective)||!e.blockedURI.includes('deezer'))return;

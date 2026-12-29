@@ -473,7 +473,7 @@ svg a text{paint-order:stroke;stroke:#0e0d0c;stroke-width:5px;stroke-linejoin:ro
  <button type="button" class="mini" id="close" aria-label="Fermer le lecteur">✕</button>
  <div id="bar"></div>
 </div>
-<script src="assets/commun.js?v=46d07719"></script>
+<script src="assets/commun.js?v=c9082674"></script>
 <script src="assets/chercher.js?v=a341b999" data-index="assets/recherche.js?v=b848ea0c"></script>
 <script>
 const T={"maple": {"title": "Maple Leaf Rag", "who": "Scott Joplin, rouleau de piano · 1916", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e9/Maple_Leaf_Rag_-_played_by_Scott_Joplin_1916_sample.ogg/Maple_Leaf_Rag_-_played_by_Scott_Joplin_1916_sample.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/e/e9/Maple_Leaf_Rag_-_played_by_Scott_Joplin_1916_sample.ogg"], "page": "https://commons.wikimedia.org/wiki/File:Maple_Leaf_Rag_-_played_by_Scott_Joplin_1916_sample.ogg"}, "livery": {"title": "Livery Stable Blues", "who": "Original Dixieland Jass Band · 1917", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/1/19/Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_%281917%29_with_hiss_reduction.ogg/Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_%281917%29_with_hiss_reduction.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/1/19/Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_%281917%29_with_hiss_reduction.ogg"], "page": "https://commons.wikimedia.org/wiki/File:Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_%281917%29_with_hiss_reduction.ogg"}, "dipper": {"title": "Dippermouth Blues", "who": "King Oliver's Creole Jazz Band · 1923", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e6/Dippermouth_Blues_-_KING_OLIVER%27S_JAZZ_BAND.flac/Dippermouth_Blues_-_KING_OLIVER%27S_JAZZ_BAND.flac.mp3", "https://upload.wikimedia.org/wikipedia/commons/e/e6/Dippermouth_Blues_-_KING_OLIVER%27S_JAZZ_BAND.flac"], "page": "https://commons.wikimedia.org/wiki/File:Dippermouth_Blues_-_KING_OLIVER%27S_JAZZ_BAND.flac"}, "downhearted": {"title": "Downhearted Blues", "who": "Bessie Smith · 1923", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/2/27/Bessie_Smith_-_Downhearted_Blues_%281923%29.ogg/Bessie_Smith_-_Downhearted_Blues_%281923%29.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/2/27/Bessie_Smith_-_Downhearted_Blues_%281923%29.ogg"], "page": "https://commons.wikimedia.org/wiki/File:Bessie_Smith_-_Downhearted_Blues_%281923%29.ogg"}, "stlouis": {"title": "St. Louis Blues", "who": "Bessie Smith et Louis Armstrong · 1925", "src": ["https://upload.wikimedia.org/wikipedia/commons/b/b2/Bessie_Smith_and_Louis_Armstrong_-_The_St._Louis_Blues_%281925%29.mp3"], "page": "https://commons.wikimedia.org/wiki/File:Bessie_Smith_and_Louis_Armstrong_-_The_St._Louis_Blues_%281925%29.mp3"}, "rhapsody": {"title": "Rhapsody in Blue", "who": "George Gershwin, orchestre de Paul Whiteman · 1924", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d7/Gershwin_-_Rhapsody_in_Blue_%281924%29.ogg/Gershwin_-_Rhapsody_in_Blue_%281924%29.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/d/d7/Gershwin_-_Rhapsody_in_Blue_%281924%29.ogg"], "page": "https://commons.wikimedia.org/wiki/File:Gershwin_-_Rhapsody_in_Blue_%281924%29.ogg"}}, ORDER=['maple','livery','downhearted','dipper','rhapsody','stlouis'];
@@ -547,6 +547,7 @@ function showPlayer(btn){
  f.src=s.dataset.src;
  f.title='Lecteur Deezer : '+s.dataset.title;f.allow='autoplay; encrypted-media; clipboard-write';
  btn.replaceWith(f);f.bouton=btn;loin.observe(f);
+ f.relancer=()=>{loin.unobserve(f);f.replaceWith(btn);showPlayer(btn)};
 }
 /* a player left far behind is taken away, unless it was used: twenty of them would weigh the page down */
 const loin=new IntersectionObserver(es=>es.forEach(({target:f,isIntersecting})=>{
@@ -559,8 +560,8 @@ const near=new IntersectionObserver(es=>es.forEach(({target:b,isIntersecting})=>
  if(isIntersecting)b.wait=setTimeout(()=>{near.unobserve(b);showPlayer(b)},250);
 }),{rootMargin:'250px 0px'});
 $$('.load').forEach(b=>{near.observe(b);b.addEventListener('click',()=>showPlayer(b))});
-/* using an outside player stops the site's own music */
-addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement?.tagName==='IFRAME'){document.activeElement.utilise=true;tour=false;au.pause()}}));
+/* one sound at a time (see commun.js); an outside player also ends the automatic sequence */
+if(typeof Son==='object')Son.suivre(au);addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement?.tagName==='IFRAME'){tour=false;au.pause()}}));
 /* some previews forbid outside players: say so and offer the direct link */
 document.addEventListener('securitypolicyviolation',e=>{
  if(!/frame|child|default/.test(e.effectiveDirective)||!e.blockedURI.includes('deezer'))return;

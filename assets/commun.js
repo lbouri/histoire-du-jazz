@@ -1,4 +1,4 @@
-/* Présent sur toutes les pages : favoris, et flèche pour remonter. */
+/* Présent sur toutes les pages : favoris, un seul son à la fois, et flèche pour remonter. */
 /* Favoris gardés dans ce navigateur (localStorage) : aucun compte, aucun cookie, rien n'est envoyé. */
 const Favoris = {
   cle: 'jazz-favoris',
@@ -33,6 +33,50 @@ document.addEventListener('click', e => {
 addEventListener('storage', () => Favoris.maj());
 addEventListener('pageshow', () => Favoris.maj());
 Favoris.maj();
+
+/* Un seul son à la fois : celui qu'on lance fait taire les autres.
+   Un lecteur Deezer annonce « play » et « pause », mais ne reçoit pas d'ordre du site :
+   pour l'arrêter, on le remplace par un lecteur neuf. */
+const Son = {
+  sites: new Set(),
+  suivre(audio) {
+    this.sites.add(audio);
+    audio.addEventListener('play', () => this.garder(audio));
+  },
+  garder(source) {
+    for (const a of this.sites) if (a !== source) a.pause();
+    document.querySelectorAll('iframe').forEach(f => {
+      if (f === source || !(f.parle ? f.joue : f.utilise)) return;
+      if (f.relancer) f.relancer(); else f.replaceWith(f.cloneNode());
+    });
+  },
+  ecouter(e) {
+    if (e.origin !== 'https://widget.deezer.com' || !/^(play|pause)$/.test(e.data?.action)) return;
+    const f = [...document.querySelectorAll('iframe')].find(x => x.contentWindow === e.source);
+    if (!f) return;
+    f.parle = true;
+    f.joue = e.data.action === 'play';
+    if (f.joue) { f.utilise = true; this.garder(f); }
+  },
+  /* secours pour un lecteur muet : le toucher lui donne le focus */
+  regarder() {
+    const f = document.activeElement;
+    if (f?.tagName !== 'IFRAME') return;
+    f.utilise = true;
+    if (!f.parle && f !== this.dernier) this.garder(f);
+    this.dernier = f;
+  }
+};
+document.querySelectorAll('audio').forEach(a => Son.suivre(a));
+addEventListener('message', e => Son.ecouter(e));
+let veille;
+addEventListener('blur', () => {
+  setTimeout(() => Son.regarder());
+  /* d'un lecteur à l'autre, la page ne reçoit plus rien : on regarde tant qu'elle n'a pas repris la main */
+  clearInterval(veille);
+  veille = setInterval(() => Son.regarder(), 250);
+});
+addEventListener('focus', () => { clearInterval(veille); Son.dernier = null; });
 
 /* Flèche en bas à droite, dès qu'on a descendu un écran. */
 const haut = document.createElement('button');

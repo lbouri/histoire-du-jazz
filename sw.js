@@ -1,6 +1,6 @@
 /* Le site s'ouvre comme une application : la page la plus fraîche d'abord, la copie gardée si le réseau manque. */
-const VERSION = '9e4530b4ab', FIXE = 'jazz-' + VERSION, PAGES = 'jazz-pages';
-const BASE = ["index.html", "favoris.html", "assets/chercher.css?v=2036a25b", "assets/chercher.js?v=a341b999", "assets/commun.css?v=bb06def5", "assets/commun.js?v=46d07719", "assets/courant.js?v=8b51eca9", "assets/musicien.css?v=6417d52f", "assets/musicien.js?v=1afecfdf", "assets/recherche.js?v=b848ea0c", "assets/polices/polices.css", "assets/logo.svg", "assets/icone-192.png", "assets/polices/fraunces-latin-400-italic.woff2", "assets/polices/fraunces-latin-600-normal.woff2", "assets/polices/fraunces-latin-900-normal.woff2", "assets/polices/inter-latin-400-normal.woff2", "assets/polices/inter-latin-600-normal.woff2"];
+const VERSION = '95c4d70463', FIXE = 'jazz-' + VERSION, PAGES = 'jazz-pages';
+const BASE = ["index.html", "favoris.html", "assets/chercher.css?v=2036a25b", "assets/chercher.js?v=a341b999", "assets/commun.css?v=bb06def5", "assets/commun.js?v=c9082674", "assets/courant.js?v=8b51eca9", "assets/musicien.css?v=6417d52f", "assets/musicien.js?v=1afecfdf", "assets/recherche.js?v=b848ea0c", "assets/polices/polices.css", "assets/logo.svg", "assets/icone-192.png", "assets/polices/fraunces-latin-400-italic.woff2", "assets/polices/fraunces-latin-600-normal.woff2", "assets/polices/fraunces-latin-900-normal.woff2", "assets/polices/inter-latin-400-normal.woff2", "assets/polices/inter-latin-600-normal.woff2"];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(FIXE).then(c => c.addAll(BASE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));

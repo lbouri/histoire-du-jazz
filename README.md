@@ -28,7 +28,7 @@ L'histoire du jazz racontée comme un récit, de 1880 à aujourd'hui, avec la mu
 - **Une recherche** par nom, album, année ou instrument, qui pardonne les fautes de frappe, et « Surprends-moi » pour un musicien au hasard
 - **Une icône sur l'écran d'accueil** : le site s'ouvre comme une application, et les pages déjà lues restent lisibles sans connexion
 - **Un sommaire flottant** sur l'accueil et une flèche pour remonter sur toutes les pages
-- **28 morceaux** au fil du récit, dont 6 enregistrements de 1916 à 1925 en écoute directe
+- **28 morceaux** au fil du récit, dont 6 enregistrements de 1916 à 1925 en écoute directe ; un seul son à la fois
 - Pensé d'abord pour le téléphone, utilisable au clavier, et calme si vous avez réduit les animations
 
 ## Modifier le site

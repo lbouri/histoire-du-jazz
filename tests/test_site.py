@@ -564,3 +564,58 @@ def test_hors_connexion(browser):
     page.wait_for_selector(".idees a")
     assert resultats(page, "monk")[0] == "Thelonious Monk"
     ctx.close()
+
+
+WIDGET = """<body style="margin:0"><button style="width:100%;height:100vh">lecture</button><script>
+let joue = false;
+const dire = () => { document.title = joue; parent.postMessage({action: joue ? 'play' : 'pause'}, '*'); };
+if (PARLE) dire();
+document.querySelector('button').onclick = () => { joue = !joue; document.title = joue; if (PARLE) dire(); };
+</script>"""
+
+
+@pytest.mark.parametrize("parle", ["true", "false"])
+def test_un_seul_son_a_la_fois(site, parle):
+    """Que le lecteur Deezer annonce ou non ce qu'il fait, un seul extrait joue."""
+    site.route("https://widget.deezer.com/**", lambda r: r.fulfill(body=WIDGET.replace("PARLE", parle), content_type="text/html"))
+
+    def en_lecture():
+        return [f.url for f in site.frames if "deezer" in f.url and f.title() == "true"]
+
+    def lancer(i):
+        cadre = site.locator("iframe").nth(i)
+        cadre.scroll_into_view_if_needed()
+        cadre.content_frame.locator("button").click()
+        site.wait_for_timeout(700)
+
+    site.goto(STYLES["europe"].as_uri())
+    for i in range(3):
+        site.locator(".frame").nth(i).scroll_into_view_if_needed()
+        site.wait_for_function(f"document.querySelectorAll('.frame iframe').length > {i}")
+    for i in (0, 1, 2, 0):
+        lancer(i)
+        assert len(en_lecture()) == 1
+
+    # sur l'accueil, la musique du site et les lecteurs Deezer se cèdent la place
+    site.goto(INDEX.as_uri())
+    site.evaluate("document.querySelector('#swing .frame').scrollIntoView({block: 'center', behavior: 'instant'})")
+    site.wait_for_selector("#swing iframe")
+    site.evaluate("play('maple')")
+    site.wait_for_function("!au.paused")
+    lancer(0)
+    assert site.evaluate("au.paused") and len(en_lecture()) == 1
+    site.click("#pp")
+    site.wait_for_function("!au.paused")
+    site.wait_for_timeout(500)
+    assert en_lecture() == []
+    assert site.locator("#swing iframe").count() == 1
+    assert site.js_errors == []
+
+
+def test_un_seul_son_entre_les_archives(site):
+    site.goto(STYLES["annees-folles"].as_uri())
+    assert site.locator("audio").count() == 3
+    for i in range(3):
+        site.evaluate(f"document.querySelectorAll('audio')[{i}].play()")
+        site.wait_for_timeout(300)
+        assert site.evaluate("[...document.querySelectorAll('audio')].map(a => !a.paused)") == [k == i for k in range(3)]
