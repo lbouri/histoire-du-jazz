@@ -1,0 +1,39 @@
+Copyright (c) 2026 Laurent Bouri (lbouri). Tous droits réservés.
+
+Ce dépôt est public pour être consulté. Ce n'est pas un projet open source.
+
+Sont couverts : le code, les textes, le logo, la bannière, les pochettes
+dessinées et la mise en page du site « Jazz, un siècle de liberté ».
+
+Vous pouvez :
+  - lire ce code et visiter le site ;
+  - partager un lien vers le site ou vers ce dépôt ;
+  - utiliser les fonctions de GitHub (consultation et fork sur GitHub), dans les
+    limites prévues par ses conditions d'utilisation ;
+  - citer de courts extraits en indiquant la source, comme la loi le permet.
+
+Sans accord écrit préalable, vous ne pouvez pas copier, modifier, republier,
+distribuer ou vendre tout ou partie de ce contenu.
+
+Pour demander une autorisation, ouvrez une « issue » sur
+https://github.com/lbouri/histoire-du-jazz
+
+Ne sont pas couverts, et gardent leurs propres droits :
+  - les polices Fraunces et Inter, sous licence SIL Open Font
+    (textes dans assets/polices/) ;
+  - les enregistrements diffusés par Wikimedia Commons ;
+  - la musique, les pochettes et les marques affichées par le lecteur Deezer ;
+  - les bibliothèques et outils tiers utilisés pour les tests.
+
+Ce contenu est fourni en l'état, sans aucune garantie.
+
+----------------------------------------------------------------------
+
+Copyright (c) 2026 Laurent Bouri (lbouri). All rights reserved.
+
+This repository is public for viewing only; it is not open source. No part of
+its code, texts or artwork may be copied, modified, republished, distributed or
+sold without prior written permission, except as allowed by law or by GitHub's
+Terms of Service. Third-party fonts, recordings, music and trademarks remain
+under their own terms. Provided "as is", without warranty of any kind.
+In case of discrepancy, the French text above prevails.

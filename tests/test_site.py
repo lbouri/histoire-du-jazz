@@ -1,4 +1,4 @@
-"""Tests du site, sans accès réseau : les sources audio, Spotify et Deezer sont simulées."""
+"""Tests du site, sans accès réseau : les sources audio et Deezer sont simulées."""
 import io
 import math
 import pathlib
@@ -52,7 +52,7 @@ def site(request, browser):
         url = route.request.url
         if "upload.wikimedia.org" in url:
             route.fulfill(body=WAV, content_type="audio/wav", headers={"Access-Control-Allow-Origin": "*"})
-        elif "open.spotify.com/embed" in url or "widget.deezer.com" in url:
+        elif "widget.deezer.com" in url:
             route.fulfill(body="<p>lecteur</p>", content_type="text/html")
         elif url.startswith("http"):
             route.abort()
@@ -79,6 +79,10 @@ def test_contenu_complet():
     assert len(re.findall(r'data-play="\w+"', HTML)) == 6
     assert len(re.findall(r'class="track spot"', HTML)) == 22
     assert "<!--" not in HTML, "Un repère du modèle n'a pas été remplacé"
+
+
+def test_un_seul_service_d_ecoute():
+    assert "spotify" not in "".join(p.read_text(encoding="utf-8") for p in [INDEX, *PAGES.values()]).lower()
 
 
 def test_chapitres_dans_l_ordre_chronologique():
@@ -166,16 +170,16 @@ def test_le_parcours_enchaine_apres_30_secondes(site):
     site.wait_for_function("key === 'livery' && !au.paused", timeout=15000)
 
 
-def test_spotify_s_affiche_au_defilement(site):
+def test_le_lecteur_s_affiche_au_defilement(site):
     site.wait_for_timeout(600)
     assert site.locator("iframe").count() == 0, "Aucun lecteur ne doit se charger en haut de page"
     site.locator("#swing .frame").scroll_into_view_if_needed()
     site.wait_for_selector("#swing iframe")
-    assert "open.spotify.com/embed/track/" in site.get_attribute("#swing iframe", "src")
+    assert "widget.deezer.com/widget/dark/track/" in site.get_attribute("#swing iframe", "src")
     assert site.locator("#fusion iframe").count() == 0, "Les lecteurs éloignés doivent attendre"
 
 
-def test_spotify_met_le_site_en_pause(site):
+def test_le_lecteur_met_le_site_en_pause(site):
     site.click('[data-play="stlouis"]')
     site.wait_for_function("!au.paused")
     site.locator("#swing .frame").scroll_into_view_if_needed()
@@ -206,16 +210,10 @@ def test_liens_directs_si_les_lecteurs_sont_bloques(browser, tmp_path):
     page.wait_for_selector('#s a[href*="commons.wikimedia.org"]')
     page.click("#close")
     page.locator("#swing .frame").scroll_into_view_if_needed()
-    page.wait_for_selector('#swing a.load[href*="open.spotify.com/track/"]')
+    page.wait_for_selector('#swing a.load[href*="www.deezer.com/track/"]')
     page.locator("#londres .frame").first.scroll_into_view_if_needed()
     page.wait_for_selector('#londres a.load[href*="www.deezer.com/track/"]')
     page.close()
-
-
-def test_deezer_s_affiche_au_defilement(site):
-    site.locator("#voix .frame").first.scroll_into_view_if_needed()
-    site.wait_for_selector("#voix iframe")
-    assert "widget.deezer.com/widget/dark/track/" in site.locator("#voix iframe").first.get_attribute("src")
 
 
 @pytest.mark.parametrize("slug", PAGES)

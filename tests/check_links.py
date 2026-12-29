@@ -1,4 +1,4 @@
-"""Vérifie en ligne que les enregistrements et les morceaux Spotify et Deezer existent toujours."""
+"""Vérifie en ligne que les enregistrements et les titres Deezer existent toujours."""
 import json
 import pathlib
 import re
@@ -14,13 +14,8 @@ AGENT = "histoire-du-jazz-link-check/1.0 (site statique ; verification mensuelle
 
 def targets():
     audio = sorted(set(re.findall(r'https://upload\.wikimedia\.org/[^"]+', HTML)))
-    spotify = sorted(set(re.findall(r'https://open\.spotify\.com/track/\w{22}', HTML)))
     deezer = sorted(set(re.findall(r'https://www\.deezer\.com/(?:album|track)/\d+', HTML)))
-    return (
-        audio
-        + ["https://open.spotify.com/oembed?url=" + urllib.parse.quote(u, safe="") for u in spotify]
-        + ["https://api.deezer.com/oembed?format=json&url=" + urllib.parse.quote(u, safe="") for u in deezer]
-    )
+    return audio + ["https://api.deezer.com/oembed?format=json&url=" + urllib.parse.quote(u, safe="") for u in deezer]
 
 
 def status(url):

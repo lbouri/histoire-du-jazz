@@ -23,14 +23,11 @@ def free(key,title,who,year,listen,spec):
     return f"""<article class="track" data-k="{key}"><button class="play" type="button" data-play="{key}" aria-label="Écouter {html.escape(title)}"><span></span></button>
 <div><h4>{title}</h4><p class="who">{who} · {year}</p></div><p class="tip">{listen}</p>
 <p class="src"><span class="tag">Domaine public (É.-U.)</span><a href="{page}" target="_blank" rel="noopener">Wikimedia Commons</a></p></article>"""
-def embed(title,who,year,listen,site,src,link):
-    return f"""<article class="track spot" data-src="{src}" data-link="{link}" data-site="{site}" data-title="{html.escape(title)}"><div class="wide"><h4>{title}</h4><p class="who">{who} · {year}</p></div><p class="tip">{listen}</p>
-<div class="frame"><button type="button" class="load">▶ Afficher le lecteur {site}</button></div>
-<p class="src"><span class="tag alt">Lecteur officiel</span><a href="{link}" target="_blank" rel="noopener">ouvrir sur {site}</a></p></article>"""
-def spot(title,who,year,listen,tid):
-    return embed(title,who,year,listen,'Spotify',f'https://open.spotify.com/embed/track/{tid}?theme=0',f'https://open.spotify.com/track/{tid}')
 def deez(title,who,year,listen,tid):
-    return embed(title,who,year,listen,'Deezer',f'https://widget.deezer.com/widget/dark/track/{tid}',f'https://www.deezer.com/track/{tid}')
+    link=f'https://www.deezer.com/track/{tid}'
+    return f"""<article class="track spot" data-src="https://widget.deezer.com/widget/dark/track/{tid}" data-link="{link}" data-title="{html.escape(title)}"><div class="wide"><h4>{title}</h4><p class="who">{who} · {year}</p></div><p class="tip">{listen}</p>
+<div class="frame"><button type="button" class="load">▶ Afficher le lecteur Deezer</button></div>
+<p class="src"><span class="tag alt">Lecteur officiel</span><a href="{link}" target="_blank" rel="noopener">ouvrir sur Deezer</a></p></article>"""
 TRACKS={}
 # identifiant, nom court, début, fin, couleur, lieu, titre, scène, récit, à l'oreille,
 # (tempo, complexité, envie de danser), musiciens, morceaux
@@ -61,47 +58,47 @@ E=[
  "La piste du Savoy tremble. Sur l’estrade, quinze musiciens jouent comme un seul.",
  ["En pleine crise économique, les big bands offrent de l’élan. Les sections de cuivres et d’anches se relancent ; entre deux vagues surgit un soliste.","En 1938, Benny Goodman joue à Carnegie Hall : la musique de danse gagne ses lettres de noblesse."],
  ['La contrebasse marque les quatre temps','Des riffs : de courtes phrases répétées'],(4,3,5),['Duke Ellington','Count Basie','Benny Goodman','Billie Holiday','Ella Fitzgerald','Glenn Miller'],
- [spot('Take the “A” Train','Duke Ellington',1941,'L’indicatif de l’orchestre, composé par Billy Strayhorn.','4PSSl2dWKhnNKFM0hUfMVy')]),
+ [deez('Take the “A” Train','Duke Ellington',1941,'L’indicatif de l’orchestre, composé par Billy Strayhorn.',560721)]),
 ('manouche','Manouche',1934,1953,'#c58b55','Paris','Trois doigts et des cordes',
  "Un guitariste à la main gauche brûlée invente une autre façon de swinguer.",
  ["Django Reinhardt ne peut plus utiliser librement deux doigts depuis l’incendie de sa roulotte en 1928. Il reconstruit entièrement sa technique.","Avec le violoniste Stéphane Grappelli, il forme le Quintette du Hot Club de France : un jazz européen, sans batterie."],
  ['La « pompe » de la guitare rythmique','Le violon et la guitare se passent la parole'],(4,3,4),['Django Reinhardt','Stéphane Grappelli'],
- [spot('Minor Swing','Quintette du Hot Club de France',1937,'Le morceau emblème du style.','0NDjQezJaEC1KX9TfwEfzf')]),
+ [deez('Minor Swing','Quintette du Hot Club de France',1937,'Le morceau emblème du style.',3132308)]),
 ('bebop','Bebop',1940,1955,'#4d86ff','Harlem · Minton’s Playhouse','La révolution de nuit',
  "Après les concerts, de jeunes musiciens se retrouvent et jouent si vite que les curieux renoncent.",
  ["Au Minton’s, on complique les accords et on accélère. Une grève des enregistrements (1942-1944) fait que cette mue se joue en grande partie loin des micros.","Quand le bebop arrive sur disque, le choc est total. Le jazz n’est plus d’abord une musique de danse : il demande qu’on l’écoute."],
  ['Tempo très rapide','Des phrases longues et imprévisibles','La batterie ponctue par surprise'],(5,5,2),['Charlie Parker','Dizzy Gillespie','Thelonious Monk','Bud Powell','Max Roach','Mary Lou Williams'],
- [spot('Ko-Ko','Charlie Parker',1945,'Le manifeste du bebop.','1Urir4jonMpCWC4T1FbemZ')]),
+ [deez('Ko-Ko','Charlie Parker',1945,'Le manifeste du bebop.',1928598767)]),
 ('cool','Cool',1949,1960,'#7cc4e8','New York · côte Ouest','Baisser la voix',
  "Et si l’on jouait moins fort, moins vite, avec plus d’air entre les notes ?",
  ["Autour de Miles Davis et de l’arrangeur Gil Evans, les séances de 1949-1950 (<em>Birth of the Cool</em>) ouvrent une voie plus feutrée.","En Californie puis dans le monde, ce son léger séduit un large public. En 1959, Dave Brubeck fait un tube avec une mesure à cinq temps."],
  ['Sonorités douces, peu de vibrato','Comptez « 1-2-3, 1-2 » sur Take Five'],(2,4,2),['Miles Davis','Chet Baker','Gerry Mulligan','Lennie Tristano','Dave Brubeck'],
- [spot('Take Five','Dave Brubeck Quartet',1959,'Composition du saxophoniste Paul Desmond.','1YQWosTIljIvxAgHWTp7KP')]),
+ [deez('Take Five','Dave Brubeck Quartet',1959,'Composition du saxophoniste Paul Desmond.',3571289)]),
 ('hard-bop','Hard bop',1953,1965,'#ee6352','New York · label Blue Note','Retour à l’église et au blues',
  "Le piano appelle, les cuivres répondent « amen ».",
  ["Une nouvelle génération garde la virtuosité du bop mais veut un son plus chaud, plus physique : blues et gospel reviennent au premier plan.","Les Jazz Messengers d’Art Blakey deviennent une école où passent des générations de jeunes talents."],
  ['Un rythme appuyé','Des thèmes que l’on peut chanter'],(3,4,4),['Art Blakey','Horace Silver','Clifford Brown','Sonny Rollins','Charles Mingus'],
- [spot('Moanin’','Art Blakey & The Jazz Messengers',1958,'Appel du piano, réponse de l’orchestre.','4Vkk3iD1VrENHJEACNddvt')]),
+ [deez('Moanin’','Art Blakey & The Jazz Messengers',1958,'Appel du piano, réponse de l’orchestre.',3105360)]),
 ('bossa','Bossa nova',1958,1968,'#4fc46a','La Havane · Rio · New York','Le jazz prend le soleil',
  "Une voix presque murmurée, une guitare, et le monde découvre Ipanema.",
  ["Le jazz regardait déjà vers le sud : en 1947, Dizzy Gillespie et le percussionniste cubain Chano Pozo avaient marié bebop et rythmes afro-cubains.","À la fin des années 1950 naît au Brésil la bossa nova. Sa rencontre avec le saxophone de Stan Getz en fait un succès planétaire."],
  ['La guitare joue en décalé','Le chant reste intime'],(2,3,4),['Antônio Carlos Jobim','João Gilberto','Stan Getz','Chano Pozo'],
- [spot('The Girl from Ipanema','Stan Getz, João et Astrud Gilberto',1964,'Douceur et balancement.','1mzKd4lul92VCIdehoP8rg')]),
+ [deez('The Girl from Ipanema','Stan Getz, João et Astrud Gilberto',1964,'Douceur et balancement.',1133394242)]),
 ('modal','Modal',1958,1967,'#8c86ff','New York · studio Columbia','Moins d’accords, plus d’espace',
  "Au printemps 1959, Miles Davis arrive en studio avec de simples esquisses.",
  ["Plutôt que de courir après les accords, les musiciens improvisent longuement sur quelques modes. Le temps semble s’étirer.","<em>Kind of Blue</em> devient l’un des albums de jazz les plus vendus. John Coltrane poussera ensuite cette liberté très loin."],
  ['L’introduction piano et contrebasse','Chaque soliste prend son temps'],(2,3,1),['Miles Davis','John Coltrane','Bill Evans'],
- [spot('So What','Miles Davis',1959,'Deux modes seulement.','3Cwhf9hf89L8qIRy0T6GFv')]),
+ [deez('So What','Miles Davis',1959,'Deux modes seulement.',2711778)]),
 ('free','Free',1959,1975,'#ff4d4d','New York · Five Spot','Sans filet',
  "Novembre 1959 : un saxophone en plastique divise le public d’un club new-yorkais.",
  ["Ornette Coleman abandonne les grilles d’accords. Certains crient à l’imposture, d’autres au génie.","Dans l’Amérique de la lutte pour les droits civiques, la liberté musicale prend aussi un sens politique."],
  ['La mélodie ne suit aucune grille','Les souffleurs s’écartent du tempo'],(4,5,1),['Ornette Coleman','Cecil Taylor','Albert Ayler','Sun Ra','John Coltrane'],
- [spot('Lonely Woman','Ornette Coleman',1959,'Une plainte libre sur une rythmique rapide.','23aDP04QX8MAHA99FLaPtN')]),
+ [deez('Lonely Woman','Ornette Coleman',1959,'Une plainte libre sur une rythmique rapide.',671852)]),
 ('fusion','Fusion',1969,1985,'#b866e8','Studios électriques','Le jazz se branche',
  "Claviers électriques, basse qui gronde, bandes magnétiques découpées au montage.",
  ["Avec <em>Bitches Brew</em> (enregistré en 1969), Miles Davis assume le choc du rock et du funk.","Ses anciens partenaires fondent les groupes phares du genre. Herbie Hancock fait danser une nouvelle génération."],
  ['La ligne de basse obsédante','Les couleurs du synthétiseur'],(3,4,4),['Herbie Hancock','Weather Report','Chick Corea','Mahavishnu Orchestra'],
- [spot('Chameleon','Herbie Hancock',1973,'Un classique du jazz-funk.','4Ce66JznW8QbeyTdSzdGwR')]),
+ [deez('Chameleon','Herbie Hancock',1973,'Un classique du jazz-funk.',1015296)]),
 ('acoustique','Retour acoustique',1980,1995,'#d8b45a','New York · Orange · Paris','Débranchez tout',
  "1980 : un trompettiste de 18 ans rejoint les Jazz Messengers. Il porte un costume, et il joue comme un maître.",
  ["Après dix ans d’électricité, une génération revient au son naturel du piano et de la contrebasse. Wynton Marsalis en est le porte-drapeau : on étudie les anciens, et on place la barre très haut.","En France, un pianiste d’un mètre de haut éblouit tout le monde. Michel Petrucciani joue vite, fort et joyeux, comme si chaque concert était le dernier."],

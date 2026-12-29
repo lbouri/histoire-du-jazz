@@ -8,6 +8,7 @@
   <img src="https://img.shields.io/badge/chapitres-20-ff6b3d" alt="20 chapitres">
   <img src="https://img.shields.io/badge/portraits-41-ffb23e" alt="41 portraits">
   <img src="https://img.shields.io/badge/langue-fran%C3%A7ais-7d8cff" alt="Langue : français">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-tous%20droits%20r%C3%A9serv%C3%A9s-e2467a" alt="Licence : tous droits réservés"></a>
 </p>
 
 <h3 align="center"><a href="https://lbouri.github.io/histoire-du-jazz/">▶ Ouvrir le site</a></h3>
@@ -58,9 +59,10 @@ Les tests tournent à chaque push, sur mobile et ordinateur, avec un réseau sim
 
 Dans **Settings → Pages**, choisir **Deploy from a branch**, puis `main` et `/ (root)`.
 
-## Droits et crédits
+## Licence, droits et crédits
 
+- **Code, textes et dessins : © 2026 Laurent Bouri, tous droits réservés.** Vous pouvez consulter le dépôt et partager le site, mais pas réutiliser son contenu sans accord. Détails dans [LICENSE](LICENSE).
 - Les 6 enregistrements anciens sont signalés comme étant dans le domaine public aux États-Unis et sont diffusés par Wikimedia Commons, dont la page est liée sous chaque morceau. Les règles peuvent différer dans d'autres pays.
-- Les autres morceaux restent protégés. Aucun n'est copié dans ce dépôt : ils passent par les lecteurs officiels de Spotify et de Deezer.
-- Les pochettes du site sont des dessins originaux. Les vraies n'apparaissent que dans ces lecteurs.
+- Les autres morceaux restent protégés. Aucun n'est copié dans ce dépôt : ils passent par le lecteur officiel de Deezer.
+- Les pochettes du site sont des dessins originaux. Les vraies n'apparaissent que dans ce lecteur.
 - Polices Fraunces et Inter, sous licence SIL Open Font (textes dans `assets/polices/`).
