@@ -22,7 +22,8 @@ L'histoire du jazz racontée comme un récit, de 1880 à aujourd'hui, avec la mu
 ## Au programme
 
 - **20 chapitres**, des chants de travail à la scène londonienne, et une carte des courants
-- **41 portraits**, de Scott Joplin à Samara Joy : un album en 3D à faire tourner, l'essentiel sur une carte, une histoire courte et deux anecdotes
+- **41 portraits**, de Scott Joplin à Samara Joy : un album en 3D à faire tourner, l'essentiel sur une carte, une histoire courte, des anecdotes, et plus de détails pour les curieux
+- **De quoi écouter partout** : l'album phare et les titres les plus connus de chacun, en extraits, avec un lien vers toute la discographie
 - **28 morceaux** au fil du récit, dont 6 enregistrements de 1916 à 1925 en écoute directe
 - Pensé d'abord pour le téléphone, utilisable au clavier, et calme si vous avez réduit les animations
 
@@ -34,6 +35,7 @@ L'histoire du jazz racontée comme un récit, de 1880 à aujourd'hui, avec la mu
 | --- | --- |
 | `src/build.py` | Chapitres, dates et morceaux |
 | `src/musiciens.py` | Portraits, albums et anecdotes |
+| `src/details.py` | « En savoir plus » : suite de l'histoire, dates, artiste sur Deezer |
 | `src/pochettes.py` | Dessin des pochettes |
 | `src/template.html` | Page d'accueil |
 | `src/musicien.html` | Modèle d'une page de musicien |
@@ -43,7 +45,7 @@ L'histoire du jazz racontée comme un récit, de 1880 à aujourd'hui, avec la mu
 python src/build.py
 ```
 
-Pour ajouter un musicien, copiez une entrée de `src/musiciens.py`, changez-la, puis relancez la commande. L'identifiant de l'album est le nombre à la fin de son adresse sur deezer.com.
+Pour ajouter un musicien, copiez une entrée de `src/musiciens.py` et une de `src/details.py`, changez-les, puis relancez la commande. Les identifiants de l'album et de l'artiste sont les nombres à la fin de leur adresse sur deezer.com.
 
 ## Tester
 

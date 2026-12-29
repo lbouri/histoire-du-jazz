@@ -14,7 +14,7 @@ AGENT = "histoire-du-jazz-link-check/1.0 (site statique ; verification mensuelle
 
 def targets():
     audio = sorted(set(re.findall(r'https://upload\.wikimedia\.org/[^"]+', HTML)))
-    deezer = sorted(set(re.findall(r'https://www\.deezer\.com/(?:album|track)/\d+', HTML)))
+    deezer = sorted(set(re.findall(r'https://www\.deezer\.com/(?:album|track|artist)/\d+', HTML)))
     return audio + ["https://api.deezer.com/oembed?format=json&url=" + urllib.parse.quote(u, safe="") for u in deezer]
 
 

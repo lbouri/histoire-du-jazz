@@ -46,21 +46,31 @@ new IntersectionObserver(([e]) => {
 poser();
 requestAnimationFrame(boucle);
 
-/* Lecteur : chargé à l'approche, remplacé par un lien si la page n'a pas le droit de l'afficher. */
-const zone = document.getElementById('lecteur');
+/* Deux lecteurs dans la même zone : l'album phare et les titres les plus connus. Chargés à l'approche. */
+const zone = document.getElementById('lecteur'), onglets = [...document.querySelectorAll('.onglets button')];
+let choix = onglets[0];
+function lecteur() {
+  const f = document.createElement('iframe');
+  f.src = choix.dataset.src;
+  f.title = 'Lecteur Deezer : ' + choix.textContent;
+  f.allow = 'encrypted-media; clipboard-write';
+  zone.replaceChildren(f);
+}
+onglets.forEach(b => b.addEventListener('click', () => {
+  if (b === choix && zone.firstChild) return;
+  choix = b;
+  onglets.forEach(x => x.setAttribute('aria-pressed', x === b));
+  lecteur();
+}));
 new IntersectionObserver((es, io) => {
   if (!es[0].isIntersecting) return;
   io.disconnect();
-  const f = document.createElement('iframe');
-  f.src = zone.dataset.src;
-  f.title = 'Lecteur Deezer : ' + zone.dataset.titre;
-  f.allow = 'encrypted-media; clipboard-write';
-  zone.replaceChildren(f);
+  if (!zone.firstChild) lecteur();
 }, { rootMargin: '300px 0px' }).observe(zone);
 document.addEventListener('securitypolicyviolation', e => {
   if (!e.blockedURI.includes('deezer')) return;
   const a = document.createElement('a');
-  a.href = zone.dataset.link;
+  a.href = choix.dataset.link;
   a.target = '_blank';
   a.rel = 'noopener';
   a.textContent = 'Lecteur bloqué ici · ouvrir dans Deezer ↗';

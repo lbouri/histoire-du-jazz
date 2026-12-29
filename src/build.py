@@ -4,6 +4,7 @@ Usage : python src/build.py
 """
 import html, json, pathlib
 
+from details import DETAILS
 from musiciens import ALIAS, MUSICIENS, PAR_SLUG
 from pochettes import pochette
 
@@ -27,7 +28,7 @@ def deez(title,who,year,listen,tid):
     link=f'https://www.deezer.com/track/{tid}'
     return f"""<article class="track spot" data-src="https://widget.deezer.com/widget/dark/track/{tid}" data-link="{link}" data-title="{html.escape(title)}"><div class="wide"><h4>{title}</h4><p class="who">{who} · {year}</p></div><p class="tip">{listen}</p>
 <div class="frame"><button type="button" class="load">▶ Afficher le lecteur Deezer</button></div>
-<p class="src"><span class="tag alt">Lecteur officiel</span><a href="{link}" target="_blank" rel="noopener">ouvrir sur Deezer</a></p></article>"""
+<p class="src"><span class="tag alt">Lecteur officiel</span><a href="{link}" target="_blank" rel="noopener">écouter en entier sur Deezer</a></p></article>"""
 TRACKS={}
 # identifiant, nom court, début, fin, couleur, lieu, titre, scène, récit, à l'oreille,
 # (tempo, complexité, envie de danser), musiciens, morceaux
@@ -202,6 +203,7 @@ CHAP={e[0]:(i,e[1],e[6]) for i,e in enumerate(E,1)}
 for i,mu in enumerate(MUSICIENS):
     prev,suiv=MUSICIENS[i-1],MUSICIENS[(i+1)%len(MUSICIENS)]
     titre,annee,did,pourquoi=mu['album']; num,court,_=CHAP[mu['chapitre']]
+    artiste,suite,reperes,encore=DETAILS[mu['slug']]
     ecrire(f"assets/pochettes/{mu['slug']}.svg",pochette(mu))
     ecrire(f"musiciens/{mu['slug']}.html",remplir('musicien.html',{
      '{{nom}}':mu['nom'],'{{slug}}':mu['slug'],'{{couleur}}':mu['couleur'],'{{dates}}':mu['dates'],'{{role}}':mu['role'],'{{accroche}}':mu['accroche'],
@@ -210,6 +212,9 @@ for i,mu in enumerate(MUSICIENS):
      '{{histoire}}':"".join(f"<p>{p}</p>" for p in mu['histoire']),
      '{{anecdotes}}':"".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a,b in mu['anecdotes']),
      '{{album}}':titre,'{{album_attr}}':html.escape(titre),'{{annee}}':annee,'{{deezer}}':did,'{{pourquoi}}':pourquoi,
+     '{{artiste}}':artiste,'{{suite}}':suite,'{{ses}}':'Leurs' if mu['groupe']=='groupe' else 'Ses',
+     '{{reperes}}':"".join(f"<li><b>{a}</b><span>{b}</span></li>" for a,b in reperes),
+     '{{encore}}':"".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a,b in encore),
      '{{chapitre}}':mu['chapitre'],'{{chapitre_nom}}':f'Chapitre {num} · {court}',
      '{{voisins}}':"".join(carte(PAR_SLUG[v],'') for v in mu['voisins']),
      '{{prev}}':prev['slug'],'{{prev_nom}}':prev['nom'],'{{suiv}}':suiv['slug'],'{{suiv_nom}}':suiv['nom']}))

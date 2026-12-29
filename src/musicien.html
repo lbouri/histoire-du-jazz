@@ -41,10 +41,19 @@
  <aside><h2>En bref</h2><dl>{{carte}}</dl></aside>
 </div>
 <section class="anecdotes"><h2>Le saviez-vous ?</h2><ul>{{anecdotes}}</ul></section>
+<details class="plus"><summary><span>En savoir plus</span></summary>
+ <div class="cols"><section class="histoire"><h2>La suite de l’histoire</h2><p>{{suite}}</p></section>
+ <section><h2>En quatre dates</h2><ol>{{reperes}}</ol></section></div>
+ <section class="anecdotes"><h2>Encore deux anecdotes</h2><ul>{{encore}}</ul></section>
+</details>
 <section class="ecoute" id="album">
- <div><h2>L’album à écouter</h2><p class="titre">{{album}} <span>{{annee}}</span></p><p>{{pourquoi}}</p>
- <p class="note">Choisissez un titre dans le lecteur : vous entendrez un extrait, ou le morceau entier avec un compte Deezer. <a href="https://www.deezer.com/album/{{deezer}}" target="_blank" rel="noopener">Ouvrir sur Deezer</a></p></div>
- <div class="lecteur" id="lecteur" data-src="https://widget.deezer.com/widget/dark/album/{{deezer}}" data-link="https://www.deezer.com/album/{{deezer}}" data-titre="{{album_attr}}"></div>
+ <div><h2>À écouter</h2><p class="titre">{{album}} <span>{{annee}}</span></p><p>{{pourquoi}}</p>
+ <p class="liens"><a class="btn" href="https://www.deezer.com/album/{{deezer}}" target="_blank" rel="noopener">Album entier sur Deezer</a><a class="btn vide" href="https://www.deezer.com/artist/{{artiste}}" target="_blank" rel="noopener">Toute la discographie</a></p>
+ <p class="note">Le lecteur joue des extraits de 30 secondes, souvent même si vous êtes connecté à Deezer : beaucoup de navigateurs lui cachent votre session. Pour les titres entiers, passez par les boutons ci-dessus.</p></div>
+ <div><div class="onglets" role="group" aria-label="Choix du lecteur">
+  <button type="button" aria-pressed="true" data-src="https://widget.deezer.com/widget/dark/album/{{deezer}}" data-link="https://www.deezer.com/album/{{deezer}}">L’album phare</button>
+  <button type="button" aria-pressed="false" data-src="https://widget.deezer.com/widget/dark/artist/{{artiste}}/top_tracks" data-link="https://www.deezer.com/artist/{{artiste}}">{{ses}} titres les plus connus</button></div>
+ <div class="lecteur" id="lecteur"></div></div>
 </section>
 <section class="suite"><h2>Dans la même veine</h2><ul>{{voisins}}</ul></section>
 </main>

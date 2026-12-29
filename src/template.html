@@ -222,7 +222,7 @@ svg a text{paint-order:stroke;stroke:#0e0d0c;stroke-width:5px;stroke-linejoin:ro
 </main>
 <footer>
  <p><strong>Crédits et droits.</strong> Les enregistrements marqués « Domaine public (É.-U.) » datent de 1916 à 1925 et sont diffusés par Wikimedia Commons.</p>
- <p>Les morceaux plus récents restent protégés : ils sont écoutés via le lecteur officiel de Deezer, sans copie sur ce site. Vous entendez un extrait, ou le morceau entier selon votre compte. Chaque lecteur se charge quand vous arrivez à son niveau, et Deezer peut alors déposer des cookies.</p>
+ <p>Les morceaux plus récents restent protégés : ils sont écoutés via le lecteur officiel de Deezer, sans copie sur ce site. Vous y entendez des extraits de 30 secondes ; les titres entiers demandent un abonnement Deezer. Chaque lecteur se charge quand vous arrivez à son niveau, et Deezer peut alors déposer des cookies.</p>
  <p>Textes, graphismes et pochettes du mur sont originaux : les vraies pochettes n’apparaissent que dans le lecteur Deezer. Polices Fraunces et Inter (licence SIL Open Font).</p>
  <p>© 2026 Laurent Bouri, tous droits réservés sur le code, les textes et les dessins.</p>
 </footer>
@@ -410,13 +410,15 @@ function goTo(id){
  if(location.hash!=='#'+id)try{history.pushState(null,'','#'+id)}catch{}
  el.scrollIntoView({behavior:'smooth',block:'start'});
  /* until arrival: finish the trip if the glide was cut. After arrival: only follow late layout shifts, never the reader */
- let last=-1,still=performance.now(),arrived=0;
+ const place=()=>el.getBoundingClientRect().top+scrollY,jump=()=>el.scrollIntoView({behavior:'instant',block:'start'});
+ let last=-1,still=performance.now(),arrived=0,spot=place(),shifted=-1e4;
  (function watch(now){
   if(!mine||me!==trip||(arrived&&now-arrived>1500))return;
-  const moved=scrollY!==last;
+  const moved=scrollY!==last,p=place();
+  if(Math.abs(p-spot)>3){spot=p;shifted=now}
   if(!away())arrived=arrived||now;
-  else if(arrived){if(moved)return;el.scrollIntoView({behavior:'instant',block:'start'})}
-  else if(!moved&&now-still>250)el.scrollIntoView({behavior:'instant',block:'start'});
+  else if(arrived){if(now-shifted>200)return;jump()}
+  else if(!moved&&now-still>250)jump();
   if(moved)still=now;
   last=scrollY;requestAnimationFrame(watch);
  })(performance.now());

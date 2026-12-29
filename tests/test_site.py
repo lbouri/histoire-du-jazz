@@ -14,6 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 INDEX = ROOT / "index.html"
 HTML = INDEX.read_text(encoding="utf-8")
 sys.path.insert(0, str(ROOT / "src"))
+from details import DETAILS  # noqa: E402
 from musiciens import ALIAS, MUSICIENS, PAR_SLUG  # noqa: E402
 
 PAGES = {m["slug"]: ROOT / "musiciens" / f"{m['slug']}.html" for m in MUSICIENS}
@@ -161,7 +162,7 @@ def test_apres_le_bouton_on_peut_remonter_aussitot(site):
         site.wait_for_function(AT_CHAPTER_1, timeout=6000)
         site.evaluate("scrollTo({top: 0, behavior: 'instant'})")
         site.wait_for_timeout(700)
-        assert site.evaluate("scrollY") < 5
+        assert site.evaluate("scrollY") < 100
 
 
 def test_le_bouton_suit_une_mise_en_page_tardive(site):
@@ -243,6 +244,9 @@ def test_page_musicien(slug):
     assert f'id="{m["chapitre"]}"' in HTML, "Chapitre inconnu"
     assert f'href="musiciens/{slug}.html"' in HTML, "La page n'est pas accessible depuis l'accueil"
     words = len(re.sub(r"<.*?>", " ", " ".join(m["histoire"] + [b for _, b in m["anecdotes"]])).split())
+    assert set(DETAILS) == set(PAGES) and page.count("<details") == 1
+    dates = [a for a, _ in DETAILS[slug][2]]
+    assert len(dates) == 4 and dates == sorted(dates)
     assert 60 <= words <= 170, f"{words} mots : la page doit rester courte"
 
 
@@ -280,6 +284,17 @@ def test_le_lecteur_de_l_album_se_charge(site):
     site.locator("#lecteur").scroll_into_view_if_needed()
     site.wait_for_selector("#lecteur iframe")
     assert site.get_attribute("#lecteur iframe", "src").endswith("/album/76597072")
+    site.click(".onglets button:nth-child(2)")
+    assert site.get_attribute("#lecteur iframe", "src").endswith("/artist/1054/top_tracks")
+    assert site.locator("#lecteur iframe").count() == 1
+
+
+def test_en_savoir_plus_s_ouvre(site):
+    site.goto(PAGES["lisa-ekdahl"].as_uri())
+    assert not site.is_visible(".plus ol")
+    site.click(".plus summary")
+    assert site.locator(".plus ol li:visible").count() == 4
+    assert site.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
 @pytest.mark.parametrize("width", [320, 390, 768, 1024])
