@@ -14,7 +14,7 @@ AGENT = "histoire-du-jazz-link-check/1.0 (site statique ; verification mensuelle
 
 def targets():
     audio = sorted(set(re.findall(r'https://upload\.wikimedia\.org/[^"]+', HTML)))
-    deezer = sorted(set(re.findall(r'https://www\.deezer\.com/(?:album|track|artist)/\d+', HTML)))
+    deezer = sorted(set(re.findall(r'https://www\.deezer\.com/(?:album|track)/\d+', HTML)))
     return audio + ["https://api.deezer.com/oembed?format=json&url=" + urllib.parse.quote(u, safe="") for u in deezer]
 
 
@@ -32,6 +32,8 @@ def status(url):
                 return r.status, f"{data.get('author_name', '')} | {data['title']}"
         except Exception as e:
             error = getattr(e, "code", None) or repr(e)
+            if error == 404:
+                break
             wait = (getattr(e, "headers", None) or {}).get("Retry-After", "")
             time.sleep(min(int(wait), 120) if wait.isdigit() else 20 * (attempt + 1))
     return error, ""

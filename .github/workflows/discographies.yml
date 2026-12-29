@@ -1,0 +1,26 @@
+name: Discographies
+
+on:
+  workflow_dispatch:
+    inputs:
+      noms:
+        description: "Nom|année;Nom|année (vide : tous les musiciens du site)"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  musicbrainz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python src/discographies.py "$NOMS"
+        env:
+          NOMS: ${{ inputs.noms }}
+      - name: Résultat compressé, à recopier dans src/discographies.json
+        run: gzip -9c src/discographies.json | base64 -w 4000 | sed 's/^/JSON:/'
