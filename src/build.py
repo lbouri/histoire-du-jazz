@@ -223,6 +223,9 @@ def ecrire(chemin,texte):
     (ROOT/chemin).parent.mkdir(parents=True,exist_ok=True)
     (ROOT/chemin).write_text(texte,encoding='utf-8')
 ecrire('index.html',remplir('template.html',{'<!--NAV-->':nav,'<!--MAP-->':"".join(m),'<!--ERAS-->':sections,'<!--MUR-->':mur,'<!--FILTRES-->':filtres,'<!--NB-->':len(MUSICIENS),'<!--LIVES-->':lives,'/*TRACKS*/':json.dumps(TRACKS,ensure_ascii=False)}))
+# largeur des lettres du titre (en em) : la taille s'adapte au mot le plus long, qui n'est jamais coupé
+LARGEURS={c:w for w,cs in {0.35: '.', 0.4: 'ijl', 0.45: '()t', 0.5: 'If', 0.55: 'rsz', 0.6: 'cevé', 0.65: 'JSabgoxyôö', 0.7: 'EFLdhknpu', 0.75: 'CTY', 0.8: 'ABGNPV', 0.85: 'DOQR', 0.9: 'Kw', 0.95: 'H', 1.0: 'M', 1.05: '&m', 1.15: 'W'}.items() for c in cs}
+def mot(nom): return round(max(sum(LARGEURS.get(c,.9) for c in m) for m in nom.split()),2)
 # une page par musicien ou groupe
 CHAP={e[0]:(i,e[1],e[6]) for i,e in enumerate(E,1)}
 def cle(t):
@@ -255,7 +258,7 @@ for i,mu in enumerate(MUSICIENS):
     ecrire(f"assets/pochettes/{mu['slug']}.svg",pochette(mu))
     ecrire(f"musiciens/{mu['slug']}.html",remplir('musicien.html',{
      '{{nom}}':mu['nom'],'{{slug}}':mu['slug'],'{{couleur}}':mu['couleur'],'{{dates}}':mu['dates'],'{{role}}':mu['role'],'{{accroche}}':mu['accroche'],
-     '{{taille}}':'court' if len(mu['nom'])<14 else 'moyen' if len(mu['nom'])<22 else 'long',
+     '{{mot}}':mot(mu['nom']),'{{taille}}':'court' if len(mu['nom'])<14 else 'moyen' if len(mu['nom'])<22 else 'long',
      '{{carte}}':"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k,v in mu['carte']),
      '{{histoire}}':"".join(f"<p>{p}</p>" for p in mu['histoire']),
      '{{anecdotes}}':"".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a,b in mu['anecdotes']),

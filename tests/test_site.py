@@ -361,13 +361,32 @@ def test_en_savoir_plus_s_ouvre(site):
     assert site.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
-@pytest.mark.parametrize("width", [320, 390, 768, 1024])
-def test_les_noms_longs_ne_debordent_pas(browser, width):
+# Un mot sur deux lignes donne plusieurs rectangles ; un mot trop large dépasse de son cadre.
+MOTS_COUPES = """sel => [...document.querySelectorAll(sel)].filter(e => {
+  const t = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), cadre = e.getBoundingClientRect().right + 1;
+  for (let n; n = t.nextNode();) for (const m of n.data.matchAll(/[^\\s-]+/g)) {
+    const r = document.createRange();
+    r.setStart(n, m.index);
+    r.setEnd(n, m.index + m[0].length);
+    const l = [...r.getClientRects()];
+    if (new Set(l.map(x => Math.round(x.top))).size > 1 || l.some(x => x.right > cadre)) return true;
+  }
+  return false;
+}).map(e => e.textContent)"""
+
+
+@pytest.mark.parametrize("width", [320, 360, 375, 390, 430, 768, 821, 1024, 1280])
+def test_aucun_nom_n_est_coupe(browser, width):
     page = browser.new_page(viewport={"width": width, "height": 780})
-    for slug in ("original-dixieland-jass-band", "jazz-messengers", "django-reinhardt", "wynton-marsalis"):
-        page.goto(PAGES[slug].as_uri())
+    page.route("http*://**", lambda r: r.abort())
+    for fichier in [*PAGES.values(), *STYLES.values()]:
+        page.goto(fichier.as_uri())
         page.evaluate("document.fonts.ready")
-        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth && document.querySelector('h1').scrollWidth <= document.querySelector('h1').clientWidth"), slug
+        assert page.evaluate(MOTS_COUPES, "h1, .suite b") == [], fichier.stem
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), fichier.stem
+    page.goto(INDEX.as_uri())
+    page.evaluate("document.fonts.ready")
+    assert page.evaluate(MOTS_COUPES, ".wall b, .lives .n") == []
     page.close()
 
 
