@@ -13,14 +13,14 @@
 .outils svg{flex:none}
 .outils span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .outils [data-action=chercher]{flex:1}
-.outils [data-action=surprise]{flex:0 0 auto;width:172px;justify-content:center;background:#23244a;border-color:#7d8cff80}
-.outils [data-action=surprise]:hover{background:#30326a}
-.outils [data-action=surprise] svg{color:#a5afff}
+.outils [data-action=surprise]{flex:0 0 auto;width:172px;justify-content:center;background:#3a2415;border-color:#d9a44180}
+.outils [data-action=surprise]:hover{background:#4d311d}
+.outils [data-action=surprise] svg{color:#f0cf8a}
 .recherche{position:fixed;inset:0;margin:0 auto;width:min(680px,100%);max-width:none;height:100dvh;max-height:none;padding:0;border:0;background:#12100e;color:#f4ecdc;font:400 1rem/1.4 In,system-ui,sans-serif;overflow:hidden}
 .recherche:not(.aide)[open]{display:flex;flex-direction:column}
 .recherche::backdrop{background:#000000b3}
 .recherche form{display:flex;align-items:center;gap:12px;margin:12px 12px 0;padding:0 6px 0 16px;height:56px;border-radius:99px;background:#26211d;border:1px solid #f4ecdc33;flex:none}
-.recherche form:focus-within{border-color:#ffb23e}
+.recherche form:focus-within{border-color:#d9a441}
 .recherche input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:inherit;font:400 1.08rem In,system-ui,sans-serif;-webkit-appearance:none;appearance:none}
 .recherche input::placeholder{color:#a89f8f}
 .recherche input::-webkit-search-cancel-button{display:none}

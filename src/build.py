@@ -311,7 +311,21 @@ for i,e in enumerate(E):
      '{{anecdotes}}':"".join(f"<li><h3>{x}</h3><p>{y}</p></li>" for x,y in anecdotes),
      '{{filiation}}':(f'<p><span>D’où ça vient</span>{avant}</p>' if avant else '')+(f'<p><span>Où ça mène</span>{apres}</p>' if apres else ''),
      '{{prev}}':prev[0],'{{prev_nom}}':prev[1],'{{suiv}}':suiv[0],'{{suiv_nom}}':suiv[1]}))
-ecrire('index.html',remplir('template.html',{'<!--NAV-->':nav,'<!--MAP-->':"".join(m),'<!--ERAS-->':sections,'<!--MUR-->':mur,'<!--FILTRES-->':filtres,'<!--PLAN-->':''.join(f'<li><a href="#{e[0]}" style="--c:{e[4]}"><b>{e[1]}</b><small>{e[2]}</small></a></li>' for e in E),'<!--NB-->':len(MUSICIENS),'<!--LIVES-->':lives,'/*TRACKS*/':json.dumps(TRACKS,ensure_ascii=False)}))
+# d'autres enregistrements d'époque, joués par le lecteur d'accueil
+for k,titre,qui,an,ou in (
+ ('downhome','Down Home Rag','Wilbur Sweatman',1913,t('6/65','Wilbur_C._Sweatman_-_Down_Home_Rag_%281913%29.ogg')),
+ ('memphis','The Memphis Blues','Victor Military Band',1914,t('9/9f','Victor_Military_Band-The_Memphis_Blues.ogg')),
+ ('onestep','Dixie Jass Band One-Step','Original Dixieland Jass Band',1917,t('0/00','OriginalDixielandJassBand_DixieJassBandOneStep1917.ogg')),
+ ('tigerrag','Tiger Rag','Original Dixieland Jazz Band',1918,t('e/ea','Tiger_Rag_ODJB.ogg')),
+ ('ringtail','Ringtail Blues','Wilbur Sweatman’s Jazz Band',1918,t('7/7f','RINGTAIL_BLUES_by_Wilbur_Sweatman%27s_Jazz_Band_1918.mp3','mp3')),
+ ('jazzme','Jazz Me Blues','Original Dixieland Jazz Band',1921,t('6/62','OriginalDixielandJassBand-JazzMeBlues.ogg')),
+ ('krooked','Krooked Blues','King Oliver’s Creole Jazz Band',1923,t('c/c6','King_Oliver%27s_Creole_Jazz_Band--_%22Krooked_Blues%22_%281923%29.ogg')),
+ ('31st','31st Street Blues','Fletcher Henderson',1923,t('6/6f','31st_Street_Blues_-_Henderson%27s_Club_Alabam%27_Orchestra_%281923%29.mp3','mp3')),
+ ('riverboat','Riverboat Shuffle','Bix Beiderbecke et les Wolverines',1924,t('3/31','Riverboat_Shuffle_-_Bix_Beiderbecke_%26_Wolverine_Orchestra_%281924%29.ogg')),
+ ('rainy','Rainy Weather Blues','Bessie Smith',1924,t('3/36','Rainy_weather_blues-Columbia_14037-D-Bessie_Smith.mp3','mp3')),
+): free(k,titre,qui,an,'',ou)
+RADIO=''.join(f'<li><a href="{html.escape(x["page"])}" target="_blank" rel="noopener">{x["title"]} <span>{x["who"]}</span></a></li>' for x in sorted(TRACKS.values(),key=lambda x:x['who'][-4:]))
+ecrire('index.html',remplir('template.html',{'<!--NAV-->':nav,'<!--MAP-->':"".join(m),'<!--ERAS-->':sections,'<!--MUR-->':mur,'<!--FILTRES-->':filtres,'<!--NB_RADIO-->':str(len(TRACKS)),'<!--RADIO-->':RADIO,'<!--PLAN-->':''.join(f'<li><a href="#{e[0]}" style="--c:{e[4]}"><b>{e[1]}</b><small>{e[2]}</small></a></li>' for e in E),'<!--NB-->':len(MUSICIENS),'<!--LIVES-->':lives,'/*TRACKS*/':json.dumps(TRACKS,ensure_ascii=False)}))
 # application : fiche d'identité et copie pour le hors connexion
 ecrire('manifest.webmanifest',json.dumps({
  'name':'Jazz, un siècle de liberté','short_name':'Jazz','description':'L’histoire du jazz à lire et à écouter.','lang':'fr','id':'./','start_url':'./','scope':'./',

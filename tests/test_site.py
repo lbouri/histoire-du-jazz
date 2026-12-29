@@ -422,7 +422,7 @@ def test_l_ecran_d_accueil_tient_en_entier(browser, width, height):
     page = browser.new_page(viewport={"width": width, "height": height})
     page.goto(INDEX.as_uri())
     page.evaluate("document.fonts.ready")
-    boxes = page.evaluate("['.kicker', '.start', '.acces', '.outils', '.outils :last-child'].map(s => { const r = document.querySelector('.hero ' + s).getBoundingClientRect(); return [r.top, r.bottom, r.left, r.right]; })")
+    boxes = page.evaluate("['.kicker', '.start', '.platine', '.acces', '.outils', '.outils :last-child'].map(s => { const r = document.querySelector('.hero ' + s).getBoundingClientRect(); return [r.top, r.bottom, r.left, r.right]; })")
     coupes = page.evaluate("[...document.querySelectorAll('.acces span, .outils span')].filter(s => s.scrollWidth > s.clientWidth + 1 && getComputedStyle(s).display !== 'inline' || s.getBoundingClientRect().right > s.parentElement.getBoundingClientRect().right).map(s => s.textContent)")
     page.close()
     assert boxes[0][0] >= 0 and boxes[-1][1] <= height - 8, boxes
@@ -620,3 +620,46 @@ def test_un_seul_son_entre_les_archives(site):
         site.evaluate(f"document.querySelectorAll('audio')[{i}].play()")
         site.wait_for_timeout(300)
         assert site.evaluate("[...document.querySelectorAll('audio')].map(a => !a.paused)") == [k == i for k in range(3)]
+
+
+def test_le_lecteur_de_l_accueil(site):
+    morceaux = site.evaluate("Object.fromEntries(Object.entries(T).map(([k, t]) => [t.title, t.who]))")
+    assert len(morceaux) == 16
+    assert morceaux[site.inner_text("#ht")] == site.inner_text("#hs")
+    assert site.evaluate("au.paused"), "Rien ne démarre sans un geste"
+    prevu = site.inner_text("#ht")
+    site.click("#hp")
+    site.wait_for_function("!au.paused")
+    assert site.inner_text("#ht") == prevu and site.get_attribute("#hp", "aria-label") == "Pause"
+    assert not site.is_visible("#pp"), "Un seul lecteur à l'écran"
+    # le dé change de morceau, sans répéter les derniers
+    vus = [prevu]
+    for _ in range(6):
+        site.click("#de")
+        site.wait_for_function("!au.paused")
+        vus.append(site.inner_text("#ht"))
+    assert len(set(vus)) == 7
+    # un morceau fini laisse la place au suivant
+    site.evaluate("au.dispatchEvent(new Event('ended'))")
+    site.wait_for_function(f"document.querySelector('#ht').textContent !== {json.dumps(vus[-1])} && !au.paused")
+    # plus bas dans la page, le même morceau se commande depuis la barre
+    site.evaluate("goTo('ragtime')")
+    site.wait_for_selector("#pp", state="visible")
+    assert site.inner_text("#t") == site.evaluate("document.querySelector('#ht').textContent")
+    site.click("#pp")
+    site.wait_for_function("au.paused && document.querySelector('#hp').getAttribute('aria-label') === 'Écouter'")
+    assert site.js_errors == []
+
+
+def test_le_lecteur_dit_quand_le_son_est_bloque(browser):
+    page = browser.new_page()
+    page.route(re.compile("^https?://"), lambda r: r.abort())
+    page.goto(INDEX.as_uri())
+    page.click("#hp")
+    page.wait_for_selector('#hs a[href*="commons.wikimedia.org"]')
+    page.close()
+
+
+def test_les_sources_du_lecteur():
+    liste = re.search(r'<details class="sources">(.*?)</details>', HTML, re.S)[1]
+    assert "Les 16 morceaux" in liste and len(set(re.findall(r'href="(https://commons[^"]+)"', liste))) == 16

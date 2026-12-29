@@ -20,8 +20,8 @@
 <link rel="preload" href="assets/polices/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/polices/polices.css">
 <style>
-:root{--ink:#f4ecdc;--soft:#c3baa8;--line:#f4ecdc1f;--tint:#ff6b3d}
-@property --tint{syntax:'<color>';inherits:true;initial-value:#ff6b3d}
+:root{--ink:#f4ecdc;--soft:#c3baa8;--line:#f4ecdc1f;--tint:#c08a3a;--or:#d9a441}
+@property --tint{syntax:'<color>';inherits:true;initial-value:#c08a3a}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:56px}
 body{background:#0e0d0c;color:var(--ink);font:400 17px/1.65 In,system-ui,sans-serif;overflow-x:hidden;padding-bottom:96px}
@@ -38,14 +38,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* the record sits in the free space at the top: out of the flow, so nothing moves */
 .vinyl{position:absolute;pointer-events:none;border-radius:50%;aspect-ratio:1;width:min(50vw,27vh);top:14px;right:-9vw;
  background:conic-gradient(from 20deg,transparent 4%,#ffffff26 11%,transparent 19% 52%,#ffffff1f 60%,transparent 68%),repeating-radial-gradient(circle,#211d1a 0 1.5px,#0b0a09 1.5px 4px);
- box-shadow:0 0 0 2px #000,0 0 70px 6px #e2467a40,0 0 130px 20px #ff6b3d26}
+ box-shadow:0 0 0 2px #000,0 0 0 3px #8a6428,0 0 70px 6px #d9a44138,0 0 130px 20px #7a4a2240}
 .vinyl svg{position:absolute;inset:27%;width:46%;height:46%;animation:spin 7s linear infinite}
 .vinyl text{font:900 15px Fr,Georgia,serif;letter-spacing:.16em;fill:#1a0f0a}
 @media(min-width:900px){.vinyl{width:min(33vw,56vh,460px);top:7vh;right:max(24px,calc(50vw - 590px))}}
 .hero>div{position:relative;max-width:1120px;width:100%;margin:auto}
 .kicker,.place{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:600}
 h1{font-size:clamp(4.6rem,31vw,22rem);font-size:clamp(4.6rem,min(31vw,38svh),22rem);font-weight:900;letter-spacing:-.05em;line-height:.88;
- background:linear-gradient(100deg,#f4ecdc 20%,#ffb23e 40%,#ff5d7a 55%,#7d8cff 70%,#f4ecdc 90%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 12s steps(180) infinite alternate;padding:0 .04em .06em 0}
+ background:linear-gradient(100deg,#f4ecdc 20%,#f0cf8a 38%,#d9a441 52%,#a06a35 68%,#f4ecdc 90%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 12s steps(180) infinite alternate;padding:0 .04em .06em 0}
 @keyframes shine{to{background-position:100% 0}}
 .lead{font:400 italic clamp(1.3rem,3vw,2rem)/1.4 Fr,Georgia,serif;max-width:30ch}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:30px}
@@ -56,14 +56,14 @@ h1{font-size:clamp(4.6rem,31vw,22rem);font-size:clamp(4.6rem,min(31vw,38svh),22r
 .start small{font-size:.76rem;color:#5b5247}
 .start b,.start small{white-space:nowrap}
 @media(max-width:385px){.start{gap:10px;padding-right:14px}.start b{font-size:1rem}.start small{font-size:.68rem}}
-.start::before,.start::after{content:"";position:absolute;inset:0;border-radius:99px;border:2px solid #ff6b3d;pointer-events:none;animation:ring 2.8s ease-out infinite}
-.start::after{border-color:#ffb23e;animation-delay:1.4s}
+.start::before,.start::after{content:"";position:absolute;inset:0;border-radius:99px;border:2px solid #d9a441;pointer-events:none;animation:ring 2.8s ease-out infinite}
+.start::after{border-color:#f0cf8a;animation-delay:1.4s}
 @keyframes ring{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(1.13,1.5);opacity:0}}
-.mini-disc{will-change:transform;width:48px;height:48px;flex:none;border-radius:50%;background:radial-gradient(circle,#0e0d0c 0 5%,transparent 6% 38%,#14110f 39%),conic-gradient(#ff6b3d 0 25%,#e2467a 0 50%,#ffb23e 0);animation:spin 3s linear infinite}
+.mini-disc{will-change:transform;width:48px;height:48px;flex:none;border-radius:50%;background:radial-gradient(circle,#0e0d0c 0 5%,transparent 6% 38%,#14110f 39%),conic-gradient(#6b4226 0 25%,#3a2415 0 50%,#d9a441 0);animation:spin 3s linear infinite}
 .go{font:600 1.35rem In,sans-serif;animation:hop 1.4s ease-in-out infinite}
 @keyframes hop{50%{transform:translateY(6px)}}
 .acces{flex-basis:100%;display:grid;grid-template-columns:repeat(3,minmax(0,170px));gap:10px;margin-top:4px}
-.acces a{display:flex;flex-direction:column;gap:8px;padding:13px 12px;border-radius:16px;text-decoration:none;font-weight:600;font-size:.86rem;line-height:1.22;background:color-mix(in srgb,var(--c) 14%,#14110fe0);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);transition:transform .25s,background .25s}
+.acces a{display:flex;flex-direction:column;gap:8px;padding:13px 12px;border-radius:16px;text-decoration:none;font-weight:600;font-size:.86rem;line-height:1.22;background:color-mix(in srgb,var(--c) 16%,#1a110be0);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);transition:transform .25s,background .25s}
 .acces a:hover{transform:translateY(-3px);background:color-mix(in srgb,var(--c) 26%,#14110f)}
 .acces a:active{transform:scale(.97)}
 .acces svg{width:32px;height:32px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -72,6 +72,27 @@ h1{font-size:clamp(4.6rem,31vw,22rem);font-size:clamp(4.6rem,min(31vw,38svh),22r
 @media(max-height:740px){.hero{padding-block:18px}.lead{font-size:clamp(1.1rem,min(3vw,3.4svh),1.7rem);line-height:1.32}.cta{margin-top:18px;gap:12px 26px}.acces a{padding:10px 11px;gap:6px;font-size:.82rem}.acces svg{width:27px;height:27px}.mini-disc{width:42px;height:42px}}
 @media(max-height:500px){.hero{padding-block:10px}.start small{display:none}.start{padding-block:6px}.mini-disc{width:36px;height:36px}.acces a{flex-direction:row;align-items:center}.acces svg{flex:none;width:24px;height:24px}}
 @media(max-width:350px) and (max-height:500px){.acces a{padding:9px 7px;gap:6px;font-size:.74rem}.acces svg{width:20px;height:20px}}
+.platine{position:relative;flex:1 1 300px;max-width:400px;min-width:0;display:flex;align-items:center;gap:12px;height:62px;padding:0 8px;border-radius:99px;overflow:hidden;background:linear-gradient(180deg,#2b1d12,#17100b);border:1px solid #d9a44173}
+.platine .play{width:46px;height:46px;background:linear-gradient(140deg,#f7dfa3,#d9a441 48%,#a87428)}
+.platine .play span{border-left-width:15px;border-block-width:10px}.platine .play.is span{border-left-width:5px;border-block-width:0}
+.platine .info{flex:1;min-width:0;line-height:1.25}
+.platine b,.platine small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.platine b{font:600 1.02rem Fr,Georgia,serif}
+.platine small{color:var(--soft);font-size:.78rem}
+#de{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#f4ecdc14;color:#f0cf8a;display:grid;place-items:center}
+#de:hover{background:#f4ecdc2b}
+#de svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}#de .p{fill:currentColor;stroke:none}
+#de.roule svg{animation:de .55s cubic-bezier(.3,.8,.4,1)}
+@keyframes de{50%{transform:rotate(220deg) scale(.8)}to{transform:rotate(360deg)}}
+#hb{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--or);transform-origin:left;transform:scaleX(0)}
+/* the home player already shows the track: the dock waits until it is out of sight */
+.pres-platine #dock.open{transform:translate(-50%,160%);visibility:hidden}
+#dock.radio #full{display:none}
+@media(max-width:700px){.cta{gap:12px}.platine{flex-basis:100%}}
+@media(max-width:700px) and (max-height:600px){.hero{padding-block:8px}h1{font-size:min(25vw,20svh)}.lead{font-size:1.05rem}.cta{margin-top:12px;gap:9px}.platine{height:54px}.platine .play{width:42px;height:42px}.start{padding-block:6px}.acces a{padding:9px 10px;gap:4px}.outils button{height:42px}}
+@media(max-width:385px){.acces a{padding-inline:8px;font-size:.77rem}}
+@media(min-width:701px) and (max-height:660px){h1{font-size:min(31vw,31svh)}}
+@media(max-width:700px) and (max-height:500px){.kicker{display:none}.lead{font-size:.98rem}.cta{margin-top:8px;gap:7px}.platine{height:50px}.acces a{justify-content:center;text-align:center}.acces svg{display:none}}
 .hero.off *,.hero.off *::before,.hero.off *::after{animation-play-state:paused!important}
 .sommaire{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:14;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .25s,transform .25s,visibility .25s}
 .descendu .sommaire{opacity:1;visibility:visible;transform:none}
@@ -198,6 +219,7 @@ footer p{max-width:75ch;margin-bottom:10px}
 #eq{width:90px;height:34px;flex:none}
 #dock .play{width:44px;height:44px;background:var(--ink)}
 .mini{background:none;border:0;font-size:1.3rem;padding:4px 8px;flex:none}
+.sources{margin:0 0 14px}.sources summary{cursor:pointer;min-height:32px}.sources ul{list-style:none;columns:2 260px;padding:6px 0}.sources a{display:block;padding:7px 0}
 #bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--tint);transform-origin:left;transform:scaleX(0)}
 .js .rv{opacity:0;transform:translateY(36px);transition:opacity .7s,transform .7s}
 .js .rv.seen{opacity:1;transform:none}
@@ -211,8 +233,8 @@ svg a text{paint-order:stroke;stroke:#0e0d0c;stroke-width:5px;stroke-linejoin:ro
 .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 </style>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="assets/commun.css?v=bb06def5">
-<link rel="stylesheet" href="assets/chercher.css?v=2036a25b">
+<link rel="stylesheet" href="assets/commun.css?v=50bac0d9">
+<link rel="stylesheet" href="assets/chercher.css?v=f1f053e6">
 </head>
 <body>
 <i class="fond vu" aria-hidden="true"></i><i class="fond" aria-hidden="true"></i>
@@ -220,7 +242,7 @@ svg a text{paint-order:stroke;stroke:#0e0d0c;stroke-width:5px;stroke-linejoin:ro
 <div class="hero">
  <canvas id="notes" aria-hidden="true"></canvas>
  <span class="vinyl" aria-hidden="true"><svg viewBox="0 0 200 200">
-  <circle cx="100" cy="100" r="99" fill="#ffb23e"/><path d="M1 100a99 99 0 0 1 198 0z" fill="#ff6b3d"/><path d="M100 1a99 99 0 0 1 99 99h-99z" fill="#e2467a"/>
+  <defs><linearGradient id="laiton" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7dfa3"/><stop offset=".45" stop-color="#d9a441"/><stop offset="1" stop-color="#9c6b22"/></linearGradient></defs><circle cx="100" cy="100" r="99" fill="url(#laiton)"/>
   <circle cx="100" cy="100" r="54" fill="#f4ecdc"/><g fill="#1a0f0a"><ellipse cx="77" cy="125" rx="11" ry="8"/><ellipse cx="118" cy="115" rx="11" ry="8"/><path d="M82 125V77l47-11v49h-6V84l-35 8v33z"/></g>
   <path id="arc" d="M100 100m-70 0a70 70 0 1 1 140 0a70 70 0 1 1-140 0" fill="none"/>
   <text><textPath href="#arc" textLength="425">JAZZ · 33 TOURS · JAZZ · UN SIÈCLE ·</textPath></text>
@@ -230,11 +252,12 @@ svg a text{paint-order:stroke;stroke:#0e0d0c;stroke-width:5px;stroke-linejoin:ro
   <h1>Jazz</h1>
   <p class="lead">L’histoire d’une musique née de la contrainte, et qui n’a cessé de réclamer sa liberté.</p>
   <div class="cta"><a class="start" id="start" href="#racines"><i class="mini-disc" aria-hidden="true"></i><span><b>Commencer l’aventure</b><small>Chapitre 1 · La Nouvelle-Orléans</small></span><i class="go" aria-hidden="true">↓</i></a>
-  <div class="acces"><a href="#musiciens" style="--c:#ffb23e"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19 9.500a7 7 0 0 1 0 13"/><path d="M19.500 5.300a11 11 0 0 1 0 21.400"/><rect x="4" y="6" width="15" height="20" rx="2.500"/><circle class="p" cx="11.500" cy="13" r="2.800"/><path d="M7 22c.4-3 2.200-4.300 4.500-4.300S15.600 19 16 22"/></svg><span>Les 62 grands noms</span></a><a href="#carte" style="--c:#2fb39b"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 8h7c5 0 5 8 10 8"/><path d="M7 8c5 0 4 16 10 16h7"/><circle class="p" cx="6.500" cy="8" r="2.800"/><circle class="p" cx="25" cy="16" r="2.800"/><circle class="p" cx="25" cy="24" r="2.800"/><path d="M16 6h9"/></svg><span>La carte des courants</span></a><a href="favoris.html" style="--c:#e2467a"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 26S5 19.500 5 12.300C5 8.800 7.700 6.500 10.600 6.500c2.300 0 4.300 1.400 5.400 3.700 1.100-2.300 3.100-3.700 5.400-3.700 2.900 0 5.600 2.300 5.600 5.800C27 19.500 16 26 16 26z"/><circle class="p" cx="13.300" cy="18.300" r="2.200"/><path d="M15.500 18.300v-6l4-1v3"/></svg><span>Mes favoris<i class="nb-fav"></i></span></a></div>
-  <div class="outils"><button type="button" data-action="chercher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg><span>Rechercher</span></button><button type="button" data-action="surprise"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><circle class="p" cx="8.500" cy="8.500" r="1.600"/><circle class="p" cx="12" cy="12" r="1.600"/><circle class="p" cx="15.500" cy="15.500" r="1.600"/></svg><span>Surprends-moi</span></button></div></div>
+  <div class="platine" role="group" aria-label="Écouter le jazz des débuts"><button type="button" class="play" id="hp" aria-label="Écouter"><span></span></button><div class="info"><b id="ht">Maple Leaf Rag</b><small id="hs">Scott Joplin, rouleau de piano · 1916</small></div><button type="button" id="de" aria-label="Un autre morceau au hasard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><circle class="p" cx="8.500" cy="8.500" r="1.600"/><circle class="p" cx="12" cy="12" r="1.600"/><circle class="p" cx="15.500" cy="15.500" r="1.600"/></svg></button><i id="hb"></i></div>
+  <div class="acces"><a href="#musiciens" style="--c:#e0ae55"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19 9.500a7 7 0 0 1 0 13"/><path d="M19.500 5.300a11 11 0 0 1 0 21.400"/><rect x="4" y="6" width="15" height="20" rx="2.500"/><circle class="p" cx="11.500" cy="13" r="2.800"/><path d="M7 22c.4-3 2.200-4.300 4.500-4.300S15.600 19 16 22"/></svg><span>Grands noms</span></a><a href="#carte" style="--c:#c48a55"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 8h7c5 0 5 8 10 8"/><path d="M7 8c5 0 4 16 10 16h7"/><circle class="p" cx="6.500" cy="8" r="2.800"/><circle class="p" cx="25" cy="16" r="2.800"/><circle class="p" cx="25" cy="24" r="2.800"/><path d="M16 6h9"/></svg><span>Les courants</span></a><a href="favoris.html" style="--c:#e6c58a"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 26S5 19.500 5 12.300C5 8.800 7.700 6.500 10.600 6.500c2.300 0 4.300 1.400 5.400 3.700 1.100-2.300 3.100-3.700 5.400-3.700 2.900 0 5.600 2.300 5.600 5.800C27 19.500 16 26 16 26z"/><circle class="p" cx="13.300" cy="18.300" r="2.200"/><path d="M15.500 18.300v-6l4-1v3"/></svg><span>Mes favoris<i class="nb-fav"></i></span></a></div>
+  <div class="outils"><button type="button" data-action="chercher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg><span>Rechercher</span></button><button type="button" data-action="surprise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.500l1.900 5.600 5.600 1.900-5.600 1.900L11 19.500l-1.900-5.600L3.500 12l5.600-1.900z"/><path d="M19 3v4M17 5h4M19 17v3M17.500 18.500h3"/></svg><span>Surprends-moi</span></button></div></div>
  </div>
 </div>
-<nav aria-label="Chapitres"><div><a href="#racines">Racines</a><a href="#ragtime">Ragtime</a><a href="#nouvelle-orleans">Nouvelle-Orléans</a><a href="#annees-folles">Jazz Age</a><a href="#swing">Swing</a><a href="#manouche">Manouche</a><a href="#bebop">Bebop</a><a href="#cool">Cool</a><a href="#hard-bop">Hard bop</a><a href="#bossa">Bossa nova</a><a href="#modal">Modal</a><a href="#free">Free</a><a href="#fusion">Fusion</a><a href="#acoustique">Retour acoustique</a><a href="#hip-hop">Jazz & rap</a><a href="#voix">Les voix</a><a href="#europe">Europe & électro</a><a href="#nouveau-groove">Nouveau groove</a><a href="#londres">Londres</a><a href="#aujourdhui">Aujourd’hui</a><a href="#musiciens">Musiciens</a></div><span class="icones"><button type="button" data-action="chercher" aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg></button><button type="button" data-action="surprise" aria-label="Surprends-moi : un musicien au hasard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><circle class="p" cx="8.500" cy="8.500" r="1.600"/><circle class="p" cx="12" cy="12" r="1.600"/><circle class="p" cx="15.500" cy="15.500" r="1.600"/></svg></button></span></nav>
+<nav aria-label="Chapitres"><div><a href="#racines">Racines</a><a href="#ragtime">Ragtime</a><a href="#nouvelle-orleans">Nouvelle-Orléans</a><a href="#annees-folles">Jazz Age</a><a href="#swing">Swing</a><a href="#manouche">Manouche</a><a href="#bebop">Bebop</a><a href="#cool">Cool</a><a href="#hard-bop">Hard bop</a><a href="#bossa">Bossa nova</a><a href="#modal">Modal</a><a href="#free">Free</a><a href="#fusion">Fusion</a><a href="#acoustique">Retour acoustique</a><a href="#hip-hop">Jazz & rap</a><a href="#voix">Les voix</a><a href="#europe">Europe & électro</a><a href="#nouveau-groove">Nouveau groove</a><a href="#londres">Londres</a><a href="#aujourdhui">Aujourd’hui</a><a href="#musiciens">Musiciens</a></div><span class="icones"><button type="button" data-action="chercher" aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg></button><button type="button" data-action="surprise" aria-label="Surprends-moi : un musicien au hasard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.500l1.900 5.600 5.600 1.900-5.600 1.900L11 19.500l-1.900-5.600L3.500 12l5.600-1.900z"/><path d="M19 3v4M17 5h4M19 17v3M17.500 18.500h3"/></svg></button></span></nav>
 <main>
 <section class="block" id="carte">
  <h2>La carte des courants</h2>
@@ -458,7 +481,8 @@ svg a text{paint-order:stroke;stroke:#0e0d0c;stroke-width:5px;stroke-linejoin:ro
 <div id="plan" role="navigation" aria-label="Sommaire" hidden><p><a href="#carte">La carte</a><a href="#musiciens">Les noms</a><a href="favoris.html">Favoris</a></p><ol><li><a href="#racines" style="--c:#d98a3a"><b>Racines</b><small>1880</small></a></li><li><a href="#ragtime" style="--c:#e8b12c"><b>Ragtime</b><small>1895</small></a></li><li><a href="#nouvelle-orleans" style="--c:#ff6b3d"><b>Nouvelle-Orléans</b><small>1900</small></a></li><li><a href="#annees-folles" style="--c:#e2467a"><b>Jazz Age</b><small>1920</small></a></li><li><a href="#swing" style="--c:#2fb39b"><b>Swing</b><small>1930</small></a></li><li><a href="#manouche" style="--c:#c58b55"><b>Manouche</b><small>1934</small></a></li><li><a href="#bebop" style="--c:#4d86ff"><b>Bebop</b><small>1940</small></a></li><li><a href="#cool" style="--c:#7cc4e8"><b>Cool</b><small>1949</small></a></li><li><a href="#hard-bop" style="--c:#ee6352"><b>Hard bop</b><small>1953</small></a></li><li><a href="#bossa" style="--c:#4fc46a"><b>Bossa nova</b><small>1958</small></a></li><li><a href="#modal" style="--c:#8c86ff"><b>Modal</b><small>1958</small></a></li><li><a href="#free" style="--c:#ff4d4d"><b>Free</b><small>1959</small></a></li><li><a href="#fusion" style="--c:#b866e8"><b>Fusion</b><small>1969</small></a></li><li><a href="#acoustique" style="--c:#d8b45a"><b>Retour acoustique</b><small>1980</small></a></li><li><a href="#hip-hop" style="--c:#ff7eb0"><b>Jazz & rap</b><small>1989</small></a></li><li><a href="#voix" style="--c:#f2a7b8"><b>Les voix</b><small>1993</small></a></li><li><a href="#europe" style="--c:#9fd3d9"><b>Europe & électro</b><small>1996</small></a></li><li><a href="#nouveau-groove" style="--c:#ffa14d"><b>Nouveau groove</b><small>2012</small></a></li><li><a href="#londres" style="--c:#ffd23e"><b>Londres</b><small>2015</small></a></li><li><a href="#aujourdhui" style="--c:#f4ecdc"><b>Aujourd’hui</b><small>2020</small></a></li></ol></div></div>
 <footer>
  <button type="button" class="poche" data-action="installer"><img src="assets/icone-192.png" alt="" width="56" height="56" loading="lazy"><span><b>Le jazz sur l’écran d’accueil</b><small>Une icône, et le site s’ouvre comme une application.</small></span></button>
- <p><strong>Crédits et droits.</strong> Les enregistrements marqués « Domaine public (É.-U.) » datent de 1916 à 1925 et sont diffusés par Wikimedia Commons.</p>
+ <p><strong>Crédits et droits.</strong> Les enregistrements marqués « Domaine public (É.-U.) » datent de 1913 à 1925 et sont diffusés par Wikimedia Commons.</p>
+ <details class="sources"><summary>Les 16 morceaux du lecteur d’accueil</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Wilbur_C._Sweatman_-_Down_Home_Rag_%281913%29.ogg" target="_blank" rel="noopener">Down Home Rag <span>Wilbur Sweatman · 1913</span></a></li><li><a href="https://commons.wikimedia.org/wiki/File:Victor_Military_Band-The_Memphis_Blues.ogg" target="_blank" rel="noopener">The Memphis Blues <span>Victor Military Band · 1914</span></a></li><li><a href="https://commons.wikimedia.org/wiki/File:Maple_Leaf_Rag_-_played_by_Scott_Joplin_1916_sample.ogg" target="_blank" rel="noopener">Maple Leaf Rag <span>Scott Joplin, rouleau de piano · 1916</span></a></li><li><a href="https://commons.wikimedia.org/wiki/File:Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_%281917%29_with_hiss_reduction.ogg" target="_blank" rel="noopener">Livery Stable Blues <span>Original Dixieland Jass Band · 1917</span></a></li><li><a href="https://commons.wikimedia.org/wiki/File:OriginalDixielandJassBand_DixieJassBandOneStep1917.ogg" target="_blank" rel="noopener">Dixie Jass Band One-Step <span>Original Dixieland Jass Band · 1917</span></a></li><li><a href="https://commons.wikimedia.org/wiki/File:Tiger_Rag_ODJB.ogg" target="_blank" rel="noopener">Tiger Rag <span>Original Dixieland Jazz Band · 1918</span></a></li><li><a href="https://commons.wikimedia.org/wiki/File:RINGTAIL_BLUES_by_Wilbur_Sweatman%27s_Jazz_Band_1918.mp3" target="_blank" rel="noopener">Ringtail Blues <span>Wilbur Sweatman’s Jazz Band · 1918</span></a></li><li><a href="https://commons.wikimedia.org/wiki/File:OriginalDixielandJassBand-JazzMeBlues.ogg" target="_blank" rel="noopener">Jazz Me Blues <span>Original Dixieland Jazz Band · 1921</span></a></li><li><a href="https://commons.wikimedia.org/wiki/File:Dippermouth_Blues_-_KING_OLIVER%27S_JAZZ_BAND.flac" target="_blank" rel="noopener">Dippermouth Blues <span>King Oliver's Creole Jazz Band · 1923</span></a></li><li><a href="https://commons.wikimedia.org/wiki/File:Bessie_Smith_-_Downhearted_Blues_%281923%29.ogg" target="_blank" rel="noopener">Downhearted Blues <span>Bessie Smith · 1923</span></a></li><li><a href="https://commons.wikimedia.org/wiki/File:King_Oliver%27s_Creole_Jazz_Band--_%22Krooked_Blues%22_%281923%29.ogg" target="_blank" rel="noopener">Krooked Blues <span>King Oliver’s Creole Jazz Band · 1923</span></a></li><li><a href="https://commons.wikimedia.org/wiki/File:31st_Street_Blues_-_Henderson%27s_Club_Alabam%27_Orchestra_%281923%29.mp3" target="_blank" rel="noopener">31st Street Blues <span>Fletcher Henderson · 1923</span></a></li><li><a href="https://commons.wikimedia.org/wiki/File:Gershwin_-_Rhapsody_in_Blue_%281924%29.ogg" target="_blank" rel="noopener">Rhapsody in Blue <span>George Gershwin, orchestre de Paul Whiteman · 1924</span></a></li><li><a href="https://commons.wikimedia.org/wiki/File:Riverboat_Shuffle_-_Bix_Beiderbecke_%26_Wolverine_Orchestra_%281924%29.ogg" target="_blank" rel="noopener">Riverboat Shuffle <span>Bix Beiderbecke et les Wolverines · 1924</span></a></li><li><a href="https://commons.wikimedia.org/wiki/File:Rainy_weather_blues-Columbia_14037-D-Bessie_Smith.mp3" target="_blank" rel="noopener">Rainy Weather Blues <span>Bessie Smith · 1924</span></a></li><li><a href="https://commons.wikimedia.org/wiki/File:Bessie_Smith_and_Louis_Armstrong_-_The_St._Louis_Blues_%281925%29.mp3" target="_blank" rel="noopener">St. Louis Blues <span>Bessie Smith et Louis Armstrong · 1925</span></a></li></ul></details>
  <p>Les morceaux plus récents restent protégés : ils sont écoutés via le lecteur officiel de Deezer, sans copie sur ce site. Vous y entendez des extraits de 30 secondes ; les titres entiers demandent un abonnement Deezer. Chaque lecteur se charge quand vous arrivez à son niveau, et Deezer peut alors déposer des cookies.</p>
  <p>Textes, graphismes et pochettes du mur sont originaux : les vraies pochettes n’apparaissent que dans le lecteur Deezer. Polices Fraunces et Inter (licence SIL Open Font).</p>
  <p>© 2026 Laurent Bouri, tous droits réservés sur le code, les textes et les dessins.</p>
@@ -476,33 +500,33 @@ svg a text{paint-order:stroke;stroke:#0e0d0c;stroke-width:5px;stroke-linejoin:ro
 <script src="assets/commun.js?v=4316ac46"></script>
 <script src="assets/chercher.js?v=a341b999" data-index="assets/recherche.js?v=b848ea0c"></script>
 <script>
-const T={"maple": {"title": "Maple Leaf Rag", "who": "Scott Joplin, rouleau de piano · 1916", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e9/Maple_Leaf_Rag_-_played_by_Scott_Joplin_1916_sample.ogg/Maple_Leaf_Rag_-_played_by_Scott_Joplin_1916_sample.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/e/e9/Maple_Leaf_Rag_-_played_by_Scott_Joplin_1916_sample.ogg"], "page": "https://commons.wikimedia.org/wiki/File:Maple_Leaf_Rag_-_played_by_Scott_Joplin_1916_sample.ogg"}, "livery": {"title": "Livery Stable Blues", "who": "Original Dixieland Jass Band · 1917", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/1/19/Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_%281917%29_with_hiss_reduction.ogg/Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_%281917%29_with_hiss_reduction.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/1/19/Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_%281917%29_with_hiss_reduction.ogg"], "page": "https://commons.wikimedia.org/wiki/File:Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_%281917%29_with_hiss_reduction.ogg"}, "dipper": {"title": "Dippermouth Blues", "who": "King Oliver's Creole Jazz Band · 1923", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e6/Dippermouth_Blues_-_KING_OLIVER%27S_JAZZ_BAND.flac/Dippermouth_Blues_-_KING_OLIVER%27S_JAZZ_BAND.flac.mp3", "https://upload.wikimedia.org/wikipedia/commons/e/e6/Dippermouth_Blues_-_KING_OLIVER%27S_JAZZ_BAND.flac"], "page": "https://commons.wikimedia.org/wiki/File:Dippermouth_Blues_-_KING_OLIVER%27S_JAZZ_BAND.flac"}, "downhearted": {"title": "Downhearted Blues", "who": "Bessie Smith · 1923", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/2/27/Bessie_Smith_-_Downhearted_Blues_%281923%29.ogg/Bessie_Smith_-_Downhearted_Blues_%281923%29.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/2/27/Bessie_Smith_-_Downhearted_Blues_%281923%29.ogg"], "page": "https://commons.wikimedia.org/wiki/File:Bessie_Smith_-_Downhearted_Blues_%281923%29.ogg"}, "stlouis": {"title": "St. Louis Blues", "who": "Bessie Smith et Louis Armstrong · 1925", "src": ["https://upload.wikimedia.org/wikipedia/commons/b/b2/Bessie_Smith_and_Louis_Armstrong_-_The_St._Louis_Blues_%281925%29.mp3"], "page": "https://commons.wikimedia.org/wiki/File:Bessie_Smith_and_Louis_Armstrong_-_The_St._Louis_Blues_%281925%29.mp3"}, "rhapsody": {"title": "Rhapsody in Blue", "who": "George Gershwin, orchestre de Paul Whiteman · 1924", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d7/Gershwin_-_Rhapsody_in_Blue_%281924%29.ogg/Gershwin_-_Rhapsody_in_Blue_%281924%29.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/d/d7/Gershwin_-_Rhapsody_in_Blue_%281924%29.ogg"], "page": "https://commons.wikimedia.org/wiki/File:Gershwin_-_Rhapsody_in_Blue_%281924%29.ogg"}}, ORDER=['maple','livery','downhearted','dipper','rhapsody','stlouis'];
+const T={"maple": {"title": "Maple Leaf Rag", "who": "Scott Joplin, rouleau de piano · 1916", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e9/Maple_Leaf_Rag_-_played_by_Scott_Joplin_1916_sample.ogg/Maple_Leaf_Rag_-_played_by_Scott_Joplin_1916_sample.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/e/e9/Maple_Leaf_Rag_-_played_by_Scott_Joplin_1916_sample.ogg"], "page": "https://commons.wikimedia.org/wiki/File:Maple_Leaf_Rag_-_played_by_Scott_Joplin_1916_sample.ogg"}, "livery": {"title": "Livery Stable Blues", "who": "Original Dixieland Jass Band · 1917", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/1/19/Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_%281917%29_with_hiss_reduction.ogg/Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_%281917%29_with_hiss_reduction.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/1/19/Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_%281917%29_with_hiss_reduction.ogg"], "page": "https://commons.wikimedia.org/wiki/File:Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_%281917%29_with_hiss_reduction.ogg"}, "dipper": {"title": "Dippermouth Blues", "who": "King Oliver's Creole Jazz Band · 1923", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e6/Dippermouth_Blues_-_KING_OLIVER%27S_JAZZ_BAND.flac/Dippermouth_Blues_-_KING_OLIVER%27S_JAZZ_BAND.flac.mp3", "https://upload.wikimedia.org/wikipedia/commons/e/e6/Dippermouth_Blues_-_KING_OLIVER%27S_JAZZ_BAND.flac"], "page": "https://commons.wikimedia.org/wiki/File:Dippermouth_Blues_-_KING_OLIVER%27S_JAZZ_BAND.flac"}, "downhearted": {"title": "Downhearted Blues", "who": "Bessie Smith · 1923", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/2/27/Bessie_Smith_-_Downhearted_Blues_%281923%29.ogg/Bessie_Smith_-_Downhearted_Blues_%281923%29.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/2/27/Bessie_Smith_-_Downhearted_Blues_%281923%29.ogg"], "page": "https://commons.wikimedia.org/wiki/File:Bessie_Smith_-_Downhearted_Blues_%281923%29.ogg"}, "stlouis": {"title": "St. Louis Blues", "who": "Bessie Smith et Louis Armstrong · 1925", "src": ["https://upload.wikimedia.org/wikipedia/commons/b/b2/Bessie_Smith_and_Louis_Armstrong_-_The_St._Louis_Blues_%281925%29.mp3"], "page": "https://commons.wikimedia.org/wiki/File:Bessie_Smith_and_Louis_Armstrong_-_The_St._Louis_Blues_%281925%29.mp3"}, "rhapsody": {"title": "Rhapsody in Blue", "who": "George Gershwin, orchestre de Paul Whiteman · 1924", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d7/Gershwin_-_Rhapsody_in_Blue_%281924%29.ogg/Gershwin_-_Rhapsody_in_Blue_%281924%29.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/d/d7/Gershwin_-_Rhapsody_in_Blue_%281924%29.ogg"], "page": "https://commons.wikimedia.org/wiki/File:Gershwin_-_Rhapsody_in_Blue_%281924%29.ogg"}, "downhome": {"title": "Down Home Rag", "who": "Wilbur Sweatman · 1913", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/6/65/Wilbur_C._Sweatman_-_Down_Home_Rag_%281913%29.ogg/Wilbur_C._Sweatman_-_Down_Home_Rag_%281913%29.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/6/65/Wilbur_C._Sweatman_-_Down_Home_Rag_%281913%29.ogg"], "page": "https://commons.wikimedia.org/wiki/File:Wilbur_C._Sweatman_-_Down_Home_Rag_%281913%29.ogg"}, "memphis": {"title": "The Memphis Blues", "who": "Victor Military Band · 1914", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9f/Victor_Military_Band-The_Memphis_Blues.ogg/Victor_Military_Band-The_Memphis_Blues.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/9/9f/Victor_Military_Band-The_Memphis_Blues.ogg"], "page": "https://commons.wikimedia.org/wiki/File:Victor_Military_Band-The_Memphis_Blues.ogg"}, "onestep": {"title": "Dixie Jass Band One-Step", "who": "Original Dixieland Jass Band · 1917", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/0/00/OriginalDixielandJassBand_DixieJassBandOneStep1917.ogg/OriginalDixielandJassBand_DixieJassBandOneStep1917.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/0/00/OriginalDixielandJassBand_DixieJassBandOneStep1917.ogg"], "page": "https://commons.wikimedia.org/wiki/File:OriginalDixielandJassBand_DixieJassBandOneStep1917.ogg"}, "tigerrag": {"title": "Tiger Rag", "who": "Original Dixieland Jazz Band · 1918", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ea/Tiger_Rag_ODJB.ogg/Tiger_Rag_ODJB.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/e/ea/Tiger_Rag_ODJB.ogg"], "page": "https://commons.wikimedia.org/wiki/File:Tiger_Rag_ODJB.ogg"}, "ringtail": {"title": "Ringtail Blues", "who": "Wilbur Sweatman’s Jazz Band · 1918", "src": ["https://upload.wikimedia.org/wikipedia/commons/7/7f/RINGTAIL_BLUES_by_Wilbur_Sweatman%27s_Jazz_Band_1918.mp3"], "page": "https://commons.wikimedia.org/wiki/File:RINGTAIL_BLUES_by_Wilbur_Sweatman%27s_Jazz_Band_1918.mp3"}, "jazzme": {"title": "Jazz Me Blues", "who": "Original Dixieland Jazz Band · 1921", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/6/62/OriginalDixielandJassBand-JazzMeBlues.ogg/OriginalDixielandJassBand-JazzMeBlues.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/6/62/OriginalDixielandJassBand-JazzMeBlues.ogg"], "page": "https://commons.wikimedia.org/wiki/File:OriginalDixielandJassBand-JazzMeBlues.ogg"}, "krooked": {"title": "Krooked Blues", "who": "King Oliver’s Creole Jazz Band · 1923", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c6/King_Oliver%27s_Creole_Jazz_Band--_%22Krooked_Blues%22_%281923%29.ogg/King_Oliver%27s_Creole_Jazz_Band--_%22Krooked_Blues%22_%281923%29.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/c/c6/King_Oliver%27s_Creole_Jazz_Band--_%22Krooked_Blues%22_%281923%29.ogg"], "page": "https://commons.wikimedia.org/wiki/File:King_Oliver%27s_Creole_Jazz_Band--_%22Krooked_Blues%22_%281923%29.ogg"}, "31st": {"title": "31st Street Blues", "who": "Fletcher Henderson · 1923", "src": ["https://upload.wikimedia.org/wikipedia/commons/6/6f/31st_Street_Blues_-_Henderson%27s_Club_Alabam%27_Orchestra_%281923%29.mp3"], "page": "https://commons.wikimedia.org/wiki/File:31st_Street_Blues_-_Henderson%27s_Club_Alabam%27_Orchestra_%281923%29.mp3"}, "riverboat": {"title": "Riverboat Shuffle", "who": "Bix Beiderbecke et les Wolverines · 1924", "src": ["https://upload.wikimedia.org/wikipedia/commons/transcoded/3/31/Riverboat_Shuffle_-_Bix_Beiderbecke_%26_Wolverine_Orchestra_%281924%29.ogg/Riverboat_Shuffle_-_Bix_Beiderbecke_%26_Wolverine_Orchestra_%281924%29.ogg.mp3", "https://upload.wikimedia.org/wikipedia/commons/3/31/Riverboat_Shuffle_-_Bix_Beiderbecke_%26_Wolverine_Orchestra_%281924%29.ogg"], "page": "https://commons.wikimedia.org/wiki/File:Riverboat_Shuffle_-_Bix_Beiderbecke_%26_Wolverine_Orchestra_%281924%29.ogg"}, "rainy": {"title": "Rainy Weather Blues", "who": "Bessie Smith · 1924", "src": ["https://upload.wikimedia.org/wikipedia/commons/3/36/Rainy_weather_blues-Columbia_14037-D-Bessie_Smith.mp3"], "page": "https://commons.wikimedia.org/wiki/File:Rainy_weather_blues-Columbia_14037-D-Bessie_Smith.mp3"}}, ORDER=['maple','livery','downhearted','dipper','rhapsody','stlouis'];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const au=new Audio(), dock=$('#dock');
 let key=null,tries=[],tour=false,ctx,analyser,data;
 au.preload='none';
-const say=m=>$('#s').textContent=m;
+const say=m=>{$('#s').textContent=m;$('#hs').textContent=m};
 function paint(){
  const on=!au.paused;
  dock.classList.toggle('on',on);
  $$('[data-play]').forEach(b=>{const is=on&&b.dataset.play===key;b.classList.toggle('is',is);b.closest('.track').classList.toggle('now',b.dataset.play===key)});
- $('#pp').classList.toggle('is',on);
+ $('#pp').classList.toggle('is',on);$('#hp').classList.toggle('is',on);$('#hp').setAttribute('aria-label',on?'Pause':'Écouter');dock.classList.toggle('radio',radio);
 }
 /* Each file is tried with cross-origin access first (needed for the live visualiser), then without. */
 function attempt(){
  const x=tries.shift();
  if(!x){
-  tour=false;paint();
+  tour=radio=false;paint();
   const a=document.createElement('a');a.href=T[key].page;a.target='_blank';a.rel='noopener';a.textContent='Son bloqué ici · écouter sur Wikimedia ↗';
-  $('#s').replaceChildren(a);return}
+  $('#s').replaceChildren(a);$('#hs').replaceChildren(a.cloneNode(true));return}
  if(x.cors)au.crossOrigin='anonymous';else au.removeAttribute('crossorigin');
  au.src=x.u;
  au.play().catch(e=>{if(e.name==='NotAllowedError')say('Touchez ▶ pour lancer')});
 }
 function play(k){
  key=k;const t=T[k];
- $('#t').textContent=t.title;say(t.who);dock.classList.add('open');document.body.classList.add('lecture');$('#bar').style.transform='scaleX(0)';
+ $('#t').textContent=$('#ht').textContent=t.title;say(t.who);dock.classList.add('open');document.body.classList.add('lecture');$('#bar').style.transform=$('#hb').style.transform='scaleX(0)';
  const live=matchMedia('(pointer:fine)').matches&&!!window.AudioContext;
  /* phones: plain playback, so the first try stays tied to the tap */
  tries=live?t.src.map(u=>({u,cors:true})):[];
@@ -522,25 +546,42 @@ au.addEventListener('playing',()=>{
  paint();draw();
 });
 au.addEventListener('pause',paint);
-function next(){const i=ORDER.indexOf(key);play(ORDER[(i+1)%ORDER.length])}
+/* home player: whole pieces, one after the other, drawn at random without repeating the last ones */
+let radio=false,tires=[];
+function hasard(){
+ const libres=Object.keys(T).filter(k=>!tires.includes(k)&&k!==key),k=libres[Math.floor(Math.random()*libres.length)];
+ tires=[k,...tires].slice(0,Math.floor(Object.keys(T).length/2));return k;
+}
+const prevu=hasard();$('#ht').textContent=T[prevu].title;$('#hs').textContent=T[prevu].who;
+$('#hp').addEventListener('click',()=>{tour=false;radio=true;toggle(key||prevu)});
+$('#de').addEventListener('click',()=>{
+ tour=false;radio=true;const d=$('#de');d.classList.remove('roule');void d.offsetWidth;d.classList.add('roule');play(hasard());
+});
+new IntersectionObserver(([e])=>document.body.classList.toggle('pres-platine',e.isIntersecting)).observe($('.platine'));
+if('mediaSession' in navigator)try{
+ au.addEventListener('playing',()=>{navigator.mediaSession.metadata=new MediaMetadata({title:T[key].title,artist:T[key].who,album:'Jazz, un siècle de liberté',artwork:[{src:'assets/icone-512.png',sizes:'512x512',type:'image/png'}]})});
+ navigator.mediaSession.setActionHandler('nexttrack',()=>next());
+}catch(e){/* no lock-screen controls */}
+function next(){if(radio){play(hasard());return}const i=ORDER.indexOf(key);play(ORDER[(i+1)%ORDER.length])}
 function finish(){
+ if(radio){play(hasard());return}
  if(tour&&ORDER.indexOf(key)<ORDER.length-1){next();return}
  tour=false;au.pause();au.currentTime=0;$('#bar').style.transform='scaleX(0)';
 }
 au.addEventListener('timeupdate',()=>{
- const whole=$('#whole').checked,len=whole?au.duration:30;
+ const whole=radio||$('#whole').checked,len=whole?au.duration:30;
  if(!len)return;
- $('#bar').style.transform=`scaleX(${Math.min(1,au.currentTime/len)})`;
+ $('#bar').style.transform=$('#hb').style.transform=`scaleX(${Math.min(1,au.currentTime/len)})`;
  au.volume=whole?1:Math.max(0,Math.min(1,(30-au.currentTime)/2));
  if(!whole&&au.currentTime>=30)finish();
 });
 au.addEventListener('ended',finish);
 const toggle=k=>{if(k===key&&au.src){au.paused?au.play():au.pause()}else play(k)};
-$$('[data-play]').forEach(b=>b.addEventListener('click',()=>{tour=false;toggle(b.dataset.play)}));
+$$('[data-play]').forEach(b=>b.addEventListener('click',()=>{tour=radio=false;toggle(b.dataset.play)}));
 $('#pp').addEventListener('click',()=>toggle(key));
 $('#next').addEventListener('click',next);
-$('#close').addEventListener('click',()=>{tour=false;au.pause();dock.classList.remove('open');document.body.classList.remove('lecture')});
-$('#tour').addEventListener('click',()=>{tour=true;au.volume=1;play(ORDER[0])});
+$('#close').addEventListener('click',()=>{tour=radio=false;au.pause();dock.classList.remove('open');document.body.classList.remove('lecture')});
+$('#tour').addEventListener('click',()=>{tour=true;radio=false;au.volume=1;play(ORDER[0])});
 function showPlayer(btn){
  if(!btn.isConnected)return;
  const s=btn.closest('.spot'),f=document.createElement('iframe');
@@ -604,7 +645,7 @@ function waves(now){
 $('.hero').addEventListener('pointermove',e=>{mx=e.clientX/W;my=e.clientY/innerHeight});
 new IntersectionObserver(([e])=>{const was=heroOn;heroOn=e.isIntersecting;$('.hero').classList.toggle('off',!heroOn);if(heroOn&&!was&&!calm){requestAnimationFrame(drawNotes)}}).observe($('.hero'));
 /* characters radiating from the record: they light up as each wave passes, then fade away */
-const vinyl=$('.vinyl'),GLYPHS=['·','-','+','*','♩','♪','♫','♯'],INKS=['#ff6b3d','#ffb23e','#e2467a','#7d8cff','#2fb39b'];
+const vinyl=$('.vinyl'),GLYPHS=['·','-','+','*','♩','♪','♫','♯'],INKS=['#d9a441','#f0cf8a','#a8743a','#f4ecdc','#8a5a2e'];
 /* every character is painted once on a sheet, then copied: far cheaper than writing text each time */
 const COULEURS=[...INKS,'#f4ecdc'],planche=document.createElement('canvas');
 function peindrePlanche(d){
@@ -621,7 +662,7 @@ function layNotes(){
  vinyl.style.width=w<900?Math.max(84,Math.min(w*.5,box($('.hero .kicker')).t-14))+'px':'';
  const v=box(vinyl);rec={x:(v.l+v.r)/2,y:(v.t+v.b)/2,r:(v.r-v.l)/2};
  /* keep the words readable: characters stay faint behind them */
- const range=document.createRange(),words=$$('.hero .kicker,.hero h1,.hero .lead,.start,.acces a,.outils span').map(e=>{range.selectNodeContents(e);return box(range)});
+ const range=document.createRange(),words=$$('.hero .kicker,.hero h1,.hero .lead,.start,.platine,.acces a,.outils span').map(e=>{range.selectNodeContents(e);return box(range)});
  const reach=Math.max(w*.62,h*.75);cells=[];
  for(let y=8,j=0;y<h;y+=16,j++)for(let x=6,i=0;x<w;x+=13,i++){
   const dx=x-rec.x,dy=y-rec.y,dist=Math.hypot(dx,dy)-rec.r;
@@ -695,7 +736,7 @@ function onScroll(){
  if(!calm)for(const i of [n,n+1]){const el=ghosts.get(secs[i]);if(el)el.style.transform=`translateY(${(y-tops[i])*.18}px)`}
  const s=n<0?null:secs[n];
  if(s===cur)return;cur=s;
- const c=(s&&s.dataset.c)||'#ff6b3d';document.body.style.setProperty('--tint',c);
+ const c=(s&&s.dataset.c)||'#c08a3a';document.body.style.setProperty('--tint',c);
  const [avant,apres]=fonds;avant.style.setProperty('--tint',getComputedStyle(avant).getPropertyValue('--tint'));apres.style.setProperty('--tint',c);apres.classList.add('vu');avant.classList.remove('vu');fonds.reverse();
  links.forEach(l=>{const on=s&&l.hash==='#'+s.id;l.classList.toggle('on',!!on);if(on)row.scrollTo({left:l.offsetLeft-row.clientWidth/2+l.clientWidth/2})});
  const ici=s&&$$('#plan a').find(a=>a.hash==='#'+s.id);
