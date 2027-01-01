@@ -879,7 +879,7 @@ def test_studio_ne_croit_pas_n_importe_quel_lien(studio):
 
 
 def test_studio_les_idees(studio):
-    for i in range(1, 5):
+    for i in range(1, 9):
         studio.click("#b-morceaux")
         studio.click(f"[data-idee='{i}']")
         studio.wait_for_timeout(150)
@@ -946,6 +946,81 @@ def test_studio_tient_a_l_ecran(browser, serveur, width, height):
         assert mesure["scene"] >= 118, (ins, mesure)
         assert page.evaluate("(() => { const r = document.querySelector('#instruments [aria-selected=true]').getBoundingClientRect(); return r.left >= -1 && r.right <= innerWidth + 1; })()"), ins
     page.close()
+
+
+def test_studio_mode_facile(studio):
+    """Un style, le groupe part en boucle, et chaque pastille touchée s'écrit."""
+    assert studio.is_visible(".notes") and studio.locator("dialog[open]").count() == 0, "Rien ne s'impose au musicien"
+    studio.click("#b-debute")
+    studio.click("#idees button:has-text('Blues en fa')")
+    studio.wait_for_function("SonStudio.lecture.en && SonStudio.lecture.pas > 12", timeout=15000)
+    assert not studio.is_visible(".notes") and studio.locator(".pastilles button").count() == 10
+    # toutes les pastilles sont dans la gamme du style
+    assert studio.evaluate("[...document.querySelectorAll('.pastilles [data-p]')].every(b => Studio.m.palette.includes(b.dataset.p % 12))")
+    studio.wait_for_selector(".pastilles .brille")
+    studio.locator(".pastilles button").nth(4).click()
+    studio.wait_for_timeout(400)
+    studio.locator(".pastilles button").nth(6).click()
+    n = len(notes(studio, "saxophone"))
+    assert n == 2 and all(t % 6 == 0 for t, _, _ in notes(studio, "saxophone"))
+    assert studio.locator(".nom-note").count() > 0
+    studio.click("#refaire")
+    assert notes(studio, "saxophone") == []
+    # la boucle continue, et le dé écrit une phrase dans la gamme
+    assert studio.evaluate("SonStudio.lecture.en")
+    studio.click("#phrase")
+    ecrit = notes(studio, "saxophone")
+    assert len(ecrit) >= 4 and {p % 12 for _, _, p in ecrit} <= {5, 8, 10, 11, 0, 3}
+    studio.click("#lire")
+    # le choix est retenu, et l'on revient à tous les outils quand on veut
+    studio.reload()
+    assert studio.locator(".pastilles button").count() == 10 and len(notes(studio, "saxophone")) == len(ecrit)
+    studio.click("#b-mode")
+    assert studio.is_visible(".notes") and studio.locator(".pastilles").count() == 0
+
+
+def test_studio_facile_guide_chaque_mesure(studio):
+    """Dans chaque style, à chaque mesure, au moins une pastille brille."""
+    studio.evaluate("localStorage.setItem('jazz-studio-facile', '1')")
+    studio.reload()
+    for i in range(1, 9):
+        studio.click("#b-style")
+        studio.click(f"[data-idee='{i}']")
+        studio.wait_for_function("SonStudio.lecture.en", timeout=15000)
+        studio.click("#lire")
+        muettes = studio.evaluate("""() => Array.from({length: Studio.m.mesures}, (_, k) => k).filter(k => { Studio.eclairer(-2); Studio.eclairer(k); return !document.querySelector('.pastilles .brille'); })""")
+        assert muettes == [], (i, muettes)
+
+
+def test_studio_sauvegarde_et_impression(studio):
+    studio.fill("#titre", "Nuit blanche")
+    toucher(studio, 60, 63, 67)
+    instrument(studio, "contrebasse")
+    studio.locator('#jeu [data-p="33"]').first.click()
+    studio.click("#b-garder")
+    assert studio.locator("#apercu svg .n").count() == 4
+    with studio.expect_download() as d:
+        studio.click("#x-fichier")
+    assert d.value.suggested_filename.replace("_", " ") == "Nuit blanche.jazz.json"
+    chemin = d.value.path()
+    # imprimer un seul instrument, avec le nom des notes
+    studio.evaluate("void (window.print = () => { window.imprime = (window.imprime || 0) + 1; })")
+    studio.select_option("#x-quoi", "piano")
+    studio.evaluate("document.querySelector('#x-noms').checked = true")
+    studio.click("#x-pdf")
+    assert studio.evaluate("imprime") == 1
+    assert studio.evaluate("[...document.querySelectorAll('#impression .nom-note')].map(t => t.textContent)") == ["Do", "Mi♭", "Sol"]
+    assert studio.evaluate("document.querySelector('#impression h1').textContent") == "Nuit blanche"
+    studio.click("#garder .fermer")
+    # on efface tout, puis on rouvre la sauvegarde
+    studio.evaluate("document.querySelector('#x-vider').click(); document.querySelector('#x-vider').click()")
+    assert notes(studio, "piano") == []
+    studio.set_input_files("#fichier", files=[{"name": "x.json", "mimeType": "application/json", "buffer": pathlib.Path(chemin).read_bytes()}])
+    studio.wait_for_function("Studio.m.pistes.piano.notes.length === 3")
+    assert len(notes(studio, "contrebasse")) == 1
+    studio.set_input_files("#fichier", files=[{"name": "y.json", "mimeType": "application/json", "buffer": b"{}"}])
+    studio.wait_for_function("document.querySelector('#mot').textContent.includes('pas une sauvegarde')")
+    assert len(notes(studio, "piano")) == 3
 
 
 def test_le_studio_se_trouve_depuis_l_accueil(site):

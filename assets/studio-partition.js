@@ -1,6 +1,7 @@
 /* La partition du studio : des notes (pas, durée, hauteur) vers de la vraie notation, en SVG. */
 const Partition = (() => {
   const S = 8, T = 12;                 // interligne ; pas par temps
+  const options = { noms: false, couleurs: null };   // aides du mode facile et de l'impression
   const MARGE = 20, FIN = 8;           // espace avant et après les notes d'une mesure
   const TETES = { ronde: '\uE0A2', blanche: '\uE0A3', noire: '\uE0A4', croix: '\uE0A9', losange: '\uE0DB', balai: '\uE0CF' };
   const ALT = { '-1': '\uE260', 0: '\uE261', 1: '\uE262' };
@@ -154,8 +155,8 @@ const Partition = (() => {
           o += signe(c, q.x, yb - (q.v === 0 ? 3 : 2) * S, 'pause');
           continue;
         }
-        o += note(q, y, yb, p, ech);
-        if (!q.suite && !bat) {
+        o += note(q, y, yb, p, ech, m.cle);
+        if (!q.suite && !bat && !options.noms) {
           const v = NUANCES.reduce((a, b) => Math.abs(b[0] - q.g.n[0].v) < Math.abs(a[0] - q.g.n[0].v) ? b : a);
           if (v[0] !== nuance && Math.abs(q.g.n[0].v - montree) > .09) {
             montree = q.g.n[0].v; o += signe(v[1], q.x - 3, yb + (p.cle.startsWith('fa') ? 4.3 : 4.1) * S, 'nuance'); nuance = v[0]; }
@@ -182,9 +183,10 @@ const Partition = (() => {
     return o;
   }
 
-  function note(q, y, yb, p, ech) {
+  function note(q, y, yb, p, ech, arm) {
     const { h, sens } = q, g = q.g, tx = q.x, type = q.v === 0 ? 'ronde' : q.v === 1 ? 'blanche' : 'noire';
-    let o = `<g class="n${q.suite ? ' suite' : ''}" data-i="${h.map(k => k.n.i)}" data-y="${h.map(k => y(k.d).toFixed(0))}" data-t="${g.t}"><rect class="zone" x="${(tx - 8).toFixed(1)}" y="${(y(h.at(-1).d) - 16).toFixed(1)}" width="${Math.max(26, Math.min(34, q.d * ech)).toFixed(1)}" height="${(y(h[0].d) - y(h.at(-1).d) + 32).toFixed(1)}"/>`;
+    const teinte = options.couleurs && !p.fixe ? options.couleurs[h.at(-1).n.p % 12] : '';
+    let o = `<g${teinte ? ` style="color:${teinte}"` : ''} class="n${q.suite ? ' suite' : ''}" data-i="${h.map(k => k.n.i)}" data-y="${h.map(k => y(k.d).toFixed(0))}" data-t="${g.t}"><rect class="zone" x="${(tx - 8).toFixed(1)}" y="${(y(h.at(-1).d) - 16).toFixed(1)}" width="${Math.max(26, Math.min(34, q.d * ech)).toFixed(1)}" height="${(y(h[0].d) - y(h.at(-1).d) + 32).toFixed(1)}"/>`;
     /* deux têtes voisines ne tiennent pas l'une sur l'autre : on en décale une */
     let avant = -9, decale = false, droite = 0, col = 0, dernier = -99;
     for (const k of sens > 0 ? h : [...h].reverse()) {
@@ -212,6 +214,8 @@ const Partition = (() => {
         o += `<path class="liaison" d="M${(tx + 7).toFixed(1)} ${y0.toFixed(1)}Q${((tx + 7 + x2) / 2).toFixed(1)} ${(y0 + 7 * s).toFixed(1)} ${x2.toFixed(1)} ${y0.toFixed(1)}"/>`;
       }
     }
+    /* une aide pour lire : le nom de la note la plus haute, sous la portée */
+    if (options.noms && !q.suite && !p.fixe) o += `<text class="nom-note" x="${(tx + 4.7).toFixed(1)}" y="${Math.max(yb + 25, y(h[0].d) + 18).toFixed(1)}">${nommer(h.at(-1).n.p, arm, false)}</text>`;
     if (q.v > 0) {
       const sx = tx + (sens > 0 ? 8.9 : .6), dep = sens > 0 ? y(h[0].d) - 1 : y(h.at(-1).d) + 1;
       const bout = q.bout ?? (sens > 0 ? Math.min(y(h.at(-1).d) - 3.5 * S, yb - 2 * S) : Math.max(y(h[0].d) + 3.5 * S, yb - 2 * S));
@@ -250,8 +254,8 @@ const Partition = (() => {
   }
 
   /* la page imprimée : des systèmes de quelques mesures, toutes les pistes l'une sous l'autre */
-  function imprimer(m, largeur = 1000) {
-    const qui = Object.keys(m.pistes).filter(i => m.pistes[i].notes.length), M = m.metre * T, o = [];
+  function imprimer(m, seule = '', largeur = 1000) {
+    const qui = Object.keys(m.pistes).filter(i => m.pistes[i].notes.length && (!seule || i === seule)), M = m.metre * T, o = [];
     const dernier = Math.ceil(Math.max(1, ...qui.flatMap(i => m.pistes[i].notes.map(n => n.t + n.d))) / M), bout = Math.min(m.mesures, dernier);
     const fin = { ...m, mesures: bout };
     for (let a = 0; a < bout; a += 4) {
@@ -272,5 +276,5 @@ const Partition = (() => {
   }
   const NOMS_INS = { piano: 'Piano', contrebasse: 'Contrebasse', batterie: 'Batterie', saxophone: 'Saxophone ténor', guitare: 'Guitare', trompette: 'Trompette', vibraphone: 'Vibraphone' };
 
-  return { S, NOMS_INS, FUTS, NUANCES, epeler, nommer, repere, rangee, tete, hauteur, bases, largeurTete, imprimer, decouper, accords };
+  return { S, options, NOMS_INS, FUTS, NUANCES, epeler, nommer, repere, rangee, tete, hauteur, bases, largeurTete, imprimer, decouper, accords };
 })();

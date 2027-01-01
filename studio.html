@@ -16,12 +16,14 @@
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="assets/polices/portee.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/polices/polices.css">
-<link rel="stylesheet" href="assets/studio.css?v=b205f970">
+<link rel="stylesheet" href="assets/studio.css?v=2dc096a3">
 </head>
 <body>
 <header class="haut-page">
  <a class="logo" href="index.html" aria-label="Retour au site"><img src="assets/logo.svg" alt="" width="32" height="32"><span>Le studio</span></a>
  <input id="titre" maxlength="60" placeholder="Sans titre" aria-label="Titre du morceau" autocomplete="off">
+ <button type="button" id="b-mode" aria-pressed="false" title="Mode facile : choisissez un style, toutes les notes vont ensemble">Facile</button>
+ <button type="button" class="rond" id="b-garder" aria-label="Garder, imprimer, partager"><svg viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg></button>
  <button type="button" class="rond" id="b-morceaux" aria-label="Mes morceaux et idées de départ"><svg viewBox="0 0 24 24"><path d="M4 7h6l2 2h8v10H4z"/></svg></button>
  <button type="button" class="rond" id="b-reglages" aria-label="Réglages et mixage" aria-expanded="false" aria-controls="reglages"><svg viewBox="0 0 24 24"><path d="M5 4v6M5 14v6M12 4v2M12 10v10M19 4v9M19 17v3M2.500 12h5M9.500 8h5M16.500 15h5"/></svg></button>
 </header>
@@ -33,13 +35,14 @@
   <button type="button" class="rond enr" id="enregistrer" aria-label="Enregistrer en jouant" aria-pressed="false"><i></i></button>
   <button type="button" class="rond" id="boucle" aria-label="Jouer en boucle" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M17 3l3.500 3.500L17 10M20 6.500H8a5 5 0 0 0-5 5M7 21l-3.500-3.500L7 14M4 17.500h12a5 5 0 0 0 5-5"/></svg></button>
   <button type="button" class="rond" id="metro" aria-label="Métronome" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8.500 3h7L19 21H5zM6.500 15h11M12 15l6-10"/></svg></button>
+  <button type="button" id="b-style"><small>Style</small><b></b></button>
   <div class="tempo" role="group" aria-label="Tempo"><button type="button" data-tempo="-4" aria-label="Plus lent">−</button><output id="tempo"><b>120</b><small>Medium</small></output><button type="button" data-tempo="4" aria-label="Plus rapide">+</button></div>
   <button type="button" class="rond" id="annuler" aria-label="Annuler"><svg viewBox="0 0 24 24"><path d="M8 5L3.500 9.500 8 14M4 9.500h10.500a5.500 5.500 0 0 1 0 11H9"/></svg></button>
   <button type="button" class="rond" id="retablir" aria-label="Rétablir"><svg viewBox="0 0 24 24"><path d="M16 5l4.500 4.500L16 14M20 9.500H9.500a5.500 5.500 0 0 0 0 11H15"/></svg></button>
  </section>
  <section id="scene" aria-label="Partition">
   <div id="partition" tabindex="0"><div id="feuille"></div></div>
-  <div id="vide"><p>La page est blanche.</p><p>Jouez une note : elle s’écrit ici.</p><button type="button" id="b-idee">Partir d’une idée</button></div>
+  <div id="vide"><p>La page est blanche.</p><p>Jouez une note : elle s’écrit ici.</p><button type="button" id="b-idee">Partir d’une idée</button> <button type="button" id="b-debute">Je débute</button></div>
   <div id="retouche" role="toolbar" aria-label="Modifier la note" hidden><b id="r-nom"></b><button type="button" data-r="haut" aria-label="Monter d’un demi-ton">↑</button><button type="button" data-r="bas" aria-label="Descendre d’un demi-ton">↓</button><button type="button" data-r="avant" aria-label="Avancer dans le temps">←</button><button type="button" data-r="apres" aria-label="Reculer dans le temps">→</button><button type="button" data-r="sup" aria-label="Supprimer la note"><svg viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg></button><button type="button" data-r="fin" aria-label="Terminer">✓</button></div>
   <p id="compte" aria-hidden="true"></p>
  </section>
@@ -75,25 +78,33 @@
   <label for="g-cle">Tonalité<select id="g-cle"></select></label>
   <fieldset><legend>Papier</legend><div class="choix" id="g-papier"><button type="button" data-v="nuit">Nuit</button><button type="button" data-v="creme">Crème</button></div></fieldset>
  </section>
- <section><h2>Garder et partager</h2>
-  <button type="button" class="large" id="x-lien">Copier un lien vers ce morceau</button>
-  <button type="button" class="large" id="x-wav">Enregistrer le son (WAV)</button>
-  <button type="button" class="large" id="x-midi">Enregistrer en MIDI</button>
-  <button type="button" class="large" id="x-pdf">Imprimer ou PDF</button>
+ <section>
+  <label class="case-a-cocher"><input type="checkbox" id="g-noms"> Écrire le nom des notes</label>
   <button type="button" class="large" id="x-clavier" hidden>Brancher un clavier MIDI</button>
   <button type="button" class="large danger" id="x-vider">Effacer toutes les notes</button>
  </section>
  <p class="merci">Vrais instruments enregistrés, offerts en domaine public (CC0) par Versilian Studios et Karoryfer. Vos morceaux restent dans ce navigateur.</p>
 </aside>
 <dialog id="morceaux" aria-label="Mes morceaux"><button type="button" class="fermer" aria-label="Fermer">✕</button><h2>Commencer</h2><div class="idees" id="idees"></div><h2>Mes morceaux</h2><ul id="liste"></ul></dialog>
+<dialog id="garder" aria-label="Garder, imprimer, partager"><button type="button" class="fermer" aria-label="Fermer">✕</button>
+ <h2>Garder</h2><p class="note" id="garde-ou"></p>
+ <div class="deux"><button type="button" class="large" id="x-fichier">Télécharger la sauvegarde<small>Un petit fichier à rouvrir ici, même sur un autre appareil</small></button><button type="button" class="large" id="x-ouvrir">Rouvrir une sauvegarde<small>Le morceau s’ajoute à vos morceaux</small></button></div>
+ <input type="file" id="fichier" accept=".json,application/json" hidden>
+ <h2>Imprimer</h2>
+ <div class="ligne"><label for="x-quoi">Partition<select id="x-quoi"></select></label><label class="case-a-cocher"><input type="checkbox" id="x-noms"> Avec le nom des notes</label></div>
+ <div id="apercu" aria-hidden="true"></div>
+ <button type="button" class="large plein" id="x-pdf">Imprimer ou enregistrer en PDF</button>
+ <h2>Partager</h2>
+ <div class="deux"><button type="button" class="large" id="x-lien">Copier un lien<small>Qui l’ouvre reçoit sa copie</small></button><button type="button" class="large" id="x-wav"><span>Le son</span><small>Fichier audio WAV</small></button><button type="button" class="large" id="x-midi">Fichier MIDI<small>Pour un logiciel de musique</small></button></div>
+</dialog>
 <p id="mot" role="status"></p>
 <canvas id="eclats" aria-hidden="true"></canvas>
 <div id="impression"></div>
 <noscript><p class="sans">Le studio a besoin de JavaScript pour jouer et écrire.</p></noscript>
 <script type="application/json" id="sons">{"piano":{"u":"assets/sons/piano.mp3?v=49cbebf3","d":0.1004,"p":[[31.98,0.1,3.4],[35.98,3.62,3.4],[39.98,7.14,3.4],[43.98,10.66,3.4],[48.0,14.18,3.4],[51.98,17.7,3.4],[56.0,21.22,3.4],[59.98,24.74,3.4],[64.02,28.26,3.4],[68.0,31.78,3.4],[72.02,35.3,3.4],[75.98,38.82,3.4],[79.98,42.34,3.4],[84.04,45.86,3.4],[88.06,49.38,3.4]]},"contrebasse":{"u":"assets/sons/contrebasse.mp3?v=9e8f4c52","d":0.1034,"p":[[27.96,0.1,2.2],[31.02,2.42,2.2],[34.02,4.74,2.2],[36.0,7.06,2.2],[40.02,9.38,2.2],[42.02,11.7,2.2],[45.4,14.02,2.2],[49.04,16.34,2.2],[52.02,18.66,2.2],[55.72,20.98,2.131]]},"guitare":{"u":"assets/sons/guitare.mp3?v=5c892f59","d":0.1009,"p":[[40.06,0.1,2.8],[42.02,3.02,2.8],[45.06,5.94,2.8],[48.06,8.8599,2.8],[51.0,11.7799,2.8],[53.98,14.6999,2.8],[57.04,17.6199,2.8],[60.0,20.5398,2.8],[63.04,23.4598,2.8],[66.0,26.3798,2.8],[69.04,29.2998,2.8],[72.02,32.2198,2.8],[75.1,35.1397,2.8],[77.98,38.0597,2.8]]},"saxophone":{"u":"assets/sons/saxophone.mp3?v=a12f957a","d":0.108,"p":[[45.96,0.1,4.2],[48.04,4.42,4.2],[50.06,8.74,4.2],[52.06,13.06,4.2],[54.0,17.38,4.2],[57.92,21.7,4.2],[60.0,26.02,4.2],[62.06,30.34,4.2],[63.98,34.66,4.2],[65.9,38.98,4.2],[70.0,43.3,4.2],[71.98,47.62,4.2],[74.06,51.94,4.2],[75.9,56.26,4.2]]},"trompette":{"u":"assets/sons/trompette.mp3?v=372606ad","d":0.1008,"p":[[52.88,0.1,4.2],[57.02,4.42,4.2],[60.0,8.74,4.2],[62.98,13.06,4.2],[64.98,17.38,4.2],[67.0,21.7,4.2],[70.0,26.02,4.2],[73.98,30.34,4.2],[77.04,34.66,4.2],[81.0,38.98,4.2],[84.0,43.3,4.2]]},"sourdine":{"u":"assets/sons/sourdine.mp3?v=61b243ba","d":0.1011,"p":[[57.98,0.1,4.2],[59.98,4.42,4.2],[62.98,8.74,4.2],[68.0,13.06,4.2],[70.0,17.38,4.2],[73.96,21.7,4.2],[77.02,26.02,4.2],[80.96,30.34,4.2]]},"vibraphone":{"u":"assets/sons/vibraphone.mp3?v=5f3dae8c","d":0.1037,"p":[[53.0,0.1,3.4],[56.98,3.62,3.4],[59.98,7.14,3.4],[64.0,10.66,3.4],[67.0,14.18,3.4],[71.0,17.7,3.4],[74.0,21.22,3.4],[77.0,24.74,3.4],[81.0,28.26,3.4],[84.0,31.78,3.4],[88.0,35.3,3.4]]},"batterie":{"u":"assets/sons/batterie.mp3?v=2bf05322","d":0.1029,"p":[["grosse-",0.1,0.9],["grosse+",1.12,0.9],["claire-",2.14,0.9],["claire+",3.16,0.9],["rim-",4.18,0.5],["rim+",4.8,0.5],["tom1-",5.42,1.3],["tom1+",6.84,1.3],["tom2-",8.26,1.6],["tom2+",9.98,1.6],["charley-",11.7,0.4],["charley+",12.22,0.4],["ouvert-",12.74,1.6],["ouvert+",14.46,1.6],["pied-",16.18,0.4],["pied+",16.7,0.4],["ride-",17.22,2.6],["ride+",19.94,2.6],["dome-",22.66,2.4],["dome+",25.18,2.4],["crash-",27.7,3.2],["crash+",31.02,3.2],["balai-",34.34,0.9],["balai+",35.36,0.9]]}}</script>
 <script src="assets/studio-son.js?v=799864a3"></script>
-<script src="assets/studio-partition.js?v=1033ff1d"></script>
-<script src="assets/studio-idees.js?v=34fb9018"></script>
-<script src="assets/studio.js?v=b0d7c787"></script>
+<script src="assets/studio-partition.js?v=7bb9cc8d"></script>
+<script src="assets/studio-idees.js?v=4535ed0d"></script>
+<script src="assets/studio.js?v=f6a9bcad"></script>
 </body>
 </html>

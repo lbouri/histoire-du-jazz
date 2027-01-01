@@ -26,7 +26,7 @@ L'histoire du jazz racontée comme un récit, de 1880 à aujourd'hui, avec la mu
 - **La discographie en 3D** : les albums passent de gauche à droite, on touche, on écoute
 - **Des favoris** gardés dans le navigateur, sans compte ni cookie
 - **Un lecteur dès l'accueil** : seize enregistrements de 1913 à 1925, en entier, et un dé pour en changer au hasard
-- **Le studio** : piano, contrebasse, batterie, saxophone, guitare, trompette et vibraphone à jouer du bout des doigts ; chaque note s'écrit sur la partition, les pistes se superposent, et le morceau se partage par lien, WAV, MIDI ou PDF
+- **Le studio** : piano, contrebasse, batterie, saxophone, guitare, trompette et vibraphone à jouer du bout des doigts ; chaque note s'écrit sur la partition, les pistes se superposent, et le morceau se garde, s'imprime ou se partage (fichier, PDF, lien, WAV, MIDI). Un mode facile, optionnel, permet de jouer sans rien savoir : un style, un groupe qui tourne, des pastilles qui vont toutes ensemble
 - **Une recherche** par nom, album, année ou instrument, qui pardonne les fautes de frappe, et « Surprends-moi » pour un musicien au hasard
 - **Une icône sur l'écran d'accueil** : le site s'ouvre comme une application, et les pages déjà lues restent lisibles sans connexion
 - **Un sommaire flottant** sur l'accueil et une flèche pour remonter sur toutes les pages

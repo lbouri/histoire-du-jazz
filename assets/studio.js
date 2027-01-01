@@ -26,7 +26,7 @@
 
   /* ---------- morceau ---------- */
   function neuf(base = {}) {
-    const m = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), titre: '', tempo: 120, swing: 60, metre: 4, mesures: 8, cle: 0, gamme: '', ambiance: 'club', volume: .8, papier: 'nuit', zoom: innerWidth < 700 ? 1 : 1.15, actif: 'piano', pistes: {} };
+    const m = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), titre: '', tempo: 120, swing: 60, metre: 4, mesures: 8, cle: 0, gamme: '', ambiance: 'club', volume: .8, papier: 'nuit', noms: false, style: '', palette: [], zoom: innerWidth < 700 ? 1 : 1.15, actif: 'piano', pistes: {} };
     for (const [k, i] of Object.entries(INS)) m.pistes[k] = { vol: .85, pan: { piano: -.15, guitare: .25, vibraphone: .3, saxophone: .05, trompette: -.05 }[k] || 0, muet: false, solo: false, c: i.c, son: '', notes: [] };
     return Object.assign(m, base);
   }
@@ -46,6 +46,10 @@
     m.volume = nb(x.volume, 0, 1, .8);
     m.papier = un(x.papier, ['nuit', 'creme'], 'nuit');
     m.zoom = nb(x.zoom, .6, 2.4, m.zoom);
+    m.noms = !!x.noms;
+    m.style = Idees.some(i => i.nom === x.style) ? x.style : '';
+    m.palette = Array.isArray(x.palette) ? [...new Set(x.palette.filter(p => Number.isInteger(p) && p >= 0 && p < 12))] : [];
+    if (m.palette.length < 5) m.palette = [];
     m.actif = un(x.actif, Object.keys(INS), 'piano');
     let reste = 6000;
     for (const k of Object.keys(INS)) {
@@ -65,20 +69,22 @@
   }
 
   const CLE = 'jazz-compositions';
-  let biblio = [], m, passe = [], futur = [], curseur = 0, choix = null, ecrire = true, duree = 12, pointe = false, triolet = false, superposer = false, enreg = false, boucle = false, metro = false, intensite = .6, accord = '', dernier = null;
+  let biblio = [], m, passe = [], futur = [], curseur = 0, choix = null, ecrire = true, duree = 12, pointe = false, triolet = false, superposer = false, enreg = false, boucle = false, metro = false, intensite = .6, accord = '', dernier = null, facile = false, prise = null;
   function lireBiblio() {
     try { const b = JSON.parse(localStorage.getItem(CLE)); biblio = Array.isArray(b?.liste) ? b.liste.slice(0, 60).map(relire) : []; return biblio.find(x => x.id === b.courant); } catch { return null; }
   }
   const aDesNotes = x => Object.values(x.pistes).some(p => p.notes.length);
   let minuteur;
-  function garder() {
+  function garder() { clearTimeout(minuteur); minuteur = setTimeout(sauver, 300); }
+  function sauver() {
     clearTimeout(minuteur);
-    minuteur = setTimeout(() => {
-      const i = biblio.findIndex(x => x.id === m.id);
-      if (i >= 0) biblio[i] = m; else if (aDesNotes(m) || m.titre) biblio.unshift(m);
-      try { localStorage.setItem(CLE, JSON.stringify({ courant: m.id, liste: biblio })); } catch { dire('Plus de place dans ce navigateur : effacez un ancien morceau.'); }
-    }, 300);
+    const i = biblio.findIndex(x => x.id === m.id);
+    if (i >= 0) biblio[i] = m; else if (aDesNotes(m) || m.titre) biblio.unshift(m);
+    try { localStorage.setItem(CLE, JSON.stringify({ courant: m.id, liste: biblio })); } catch { dire('Plus de place dans ce navigateur : effacez un ancien morceau.'); }
   }
+  /* fermer la page juste après une note ne doit pas la perdre */
+  addEventListener('pagehide', () => sauver());
+  document.addEventListener('visibilitychange', () => { if (document.hidden) sauver(); });
   let parle;
   function dire(t, long = 2600) { const o = $('#mot'); o.textContent = t; o.classList.add('vu'); clearTimeout(parle); parle = setTimeout(() => o.classList.remove('vu'), long); }
 
@@ -104,6 +110,8 @@
   const grille = () => triolet ? 4 : duree >= 12 ? 12 : duree;
 
   function dessiner() {
+    P.options.noms = m.noms || facile;
+    P.options.couleurs = facile ? couleursNotes() : null;
     rep = P.repere(m, ech());
     const lt = P.largeurTete(m), lg = m.mesures * rep.L + 2, ins = visibles();
     feuille.style.width = lt + lg + 40 + 'px';
@@ -121,14 +129,14 @@
     }
     feuille.classList.toggle('creme', m.papier === 'creme');
     scene.classList.toggle('creme', m.papier === 'creme');
-    $('#vide').hidden = aDesNotes(m) || enreg;
+    $('#vide').hidden = aDesNotes(m) || enreg || facile;
     placerCurseur();
     marquerChoix();
   }
   function placerCurseur() {
     $$('.curseur', feuille).forEach(c => c.remove());
     const r = $(`.rang[data-ins="${m.actif}"]`, feuille);
-    if (!r || !ecrire || A.lecture.en || curseur >= A.longueur(m)) return;
+    if (!r || !ecrire || facile || A.lecture.en || curseur >= A.longueur(m)) return;
     const c = el('i', { className: 'curseur' });
     c.style.left = P.largeurTete(m) + rep.x(curseur) - 5 + 'px';
     c.style.width = Math.max(14, Math.min(pas(), m.metre * T - curseur % (m.metre * T)) * ech() - 3) + 'px';
@@ -165,11 +173,12 @@
   }
   function inscrire(ins, hauteurs, src) {
     const maintenant = performance.now();
-    if (enreg && A.lecture.en) {
-      const { brut } = A.position(), g = grille() > 6 ? 6 : grille();
+    if ((enreg || facile) && A.lecture.en) {
+      const { brut } = A.position(), g = facile || grille() > 6 ? 6 : grille();
       if (brut < -g) return null;
       const total = A.longueur(m), t = Math.round(A.droit(Math.max(0, brut), m.swing) / g) * g, tt = t >= total ? (boucle ? t % total : null) : t;
       if (tt === null) return null;
+      if (facile) nouvellePrise(ins, tt);
       const notes = hauteurs.map(p => poser(ins, p, tt, g, intensite));
       notes.forEach(n => (A.lecture.tus ||= new Set()).add(n));
       change();
@@ -192,13 +201,13 @@
   const tenues = new Map(), voixSeule = {};
   function presser(id, ins, p, depuis) {
     A.reveiller();
-    const piste = m.pistes[ins], g = A.reseau(m), hs = ins === 'batterie' ? [p] : ACCORDS[INS[ins].accords ? accord : ''][1].map(i => p + i).filter(h => h <= INS[ins].haut);
+    const piste = m.pistes[ins], g = A.reseau(m), hs = ins === 'batterie' ? [p] : ACCORDS[INS[ins].accords && !facile ? accord : ''][1].map(i => p + i).filter(h => h <= INS[ins].haut);
     if (!A.banques[A.banque(ins, piste)]) preparer(ins);
     if (A.MONO[ins]) voixSeule[ins]?.arreter(A.temps, .05);
     const voix = hs.map(h => A.jouer(g, ins, piste, h, intensite, A.temps, null)).filter(Boolean);
     if (A.MONO[ins]) voixSeule[ins] = voix[0];
     hs.forEach((h, i) => allumer(ins, h, 0, i ? null : depuis));
-    const ecrit = ecrire || enreg ? inscrire(ins, hs, depuis) : null;
+    const ecrit = (facile ? A.lecture.en : ecrire || enreg) ? inscrire(ins, hs, depuis) : null;
     tenues.set(id, { ins, hs, voix, t0: A.temps, ecrit });
     if (ecrit) envoler(ins, ecrit, depuis);
     else if (depuis) { const r = depuis.getBoundingClientRect(); etincelles(r.left + r.width / 2, r.top + r.height * .6, piste.c, 8); }
@@ -210,9 +219,9 @@
     x.hs.forEach(h => eteindre(x.ins, h));
     if (x.ins !== 'batterie') {
       /* une touche effleurée donne quand même une vraie note */
-      const mini = enreg ? .12 : Math.min(1.1, pas() * A.secondes(m));
+      const mini = enreg || (facile && A.lecture.en) ? .16 : Math.min(1.1, pas() * A.secondes(m));
       x.voix.forEach(v => v.arreter(Math.max(A.temps, x.t0 + mini)));
-      if (enreg && x.ecrit?.g && A.lecture.en) {
+      if (x.ecrit?.g && A.lecture.en) {
         const fin = Math.round(A.droit(Math.max(0, A.position().brut), m.swing) / x.ecrit.g) * x.ecrit.g, debut = Math.round(A.droit(Math.max(0, x.ecrit.t0), m.swing) / x.ecrit.g) * x.ecrit.g;
         x.ecrit.notes.forEach(n => { n.d = Math.max(x.ecrit.g, fin - debut); });
         change();
@@ -242,10 +251,10 @@
   async function lire(avecEnreg = false) {
     A.reveiller();
     const qui = Object.entries(m.pistes).filter(([k, p]) => p.notes.length || (avecEnreg && k === m.actif)).map(([k]) => k);
-    if (!qui.length) { dire('Jouez d’abord quelques notes.'); return; }
+    if (!qui.length) { if (facile) ouvrirListe(); else dire('Jouez d’abord quelques notes.'); return; }
     choisir(null);
     $('#lire').classList.add('attente');
-    await Promise.all(qui.map(preparer));
+    await Promise.all([...new Set([...qui, ...(facile ? [m.actif] : [])])].map(preparer));
     $('#lire').classList.remove('attente');
     const fin = Math.max(...qui.flatMap(k => m.pistes[k].notes.map(n => n.t + n.d)), 0), M = m.metre * T;
     let de = Math.floor((avecEnreg ? curseur : curseur >= Math.min(fin, A.longueur(m)) ? 0 : curseur) / M) * M;
@@ -254,8 +263,9 @@
     if (enreg) avantChange();
     curseurAvant = de;
     /* hors boucle, on s'arrête après la dernière mesure écrite */
-    A.lancer(m, de, { boucle, bout: enreg ? A.longueur(m) : Math.min(A.longueur(m), Math.ceil(fin / M) * M), metronome: metro || enreg, decompte: enreg ? M : 0, fin: stop });
+    A.lancer(m, de, { boucle: boucle || facile, bout: enreg || facile ? A.longueur(m) : Math.min(A.longueur(m), Math.ceil(fin / M) * M), metronome: metro || enreg, decompte: enreg ? M : 0, fin: stop });
     document.body.classList.add('lecture');
+    prise = null;
     dernier = null;
     dessiner();
     etats();
@@ -275,6 +285,7 @@
     dessiner();
     etats();
     garder();
+    if (facile) conseil();
   }
   function suivre() {
     const L = A.lecture;
@@ -282,6 +293,7 @@
     const { brut, t } = A.position(), tl = $('.tetelecture', feuille), lt = P.largeurTete(m), x = lt + rep.x(brut < 0 ? L.base : t);
     $('#compte').textContent = '';
     if (enreg && A.temps < L.depart) $('#compte').textContent = Math.max(1, m.metre - Math.ceil((L.depart - A.temps) / (A.secondes(m) * T)) + 1);
+    if (facile) eclairer(Math.floor(t / (m.metre * T)));
     if (tl) tl.style.transform = `translateX(${x.toFixed(1)}px)`;
     const l = vitre.clientWidth, but = Math.max(0, x - lt - (l - lt) * .38);
     if (Math.abs(vitre.scrollLeft - but) > l * 1.2) vitre.scrollLeft = but; else vitre.scrollLeft += (but - vitre.scrollLeft) * (calme ? 1 : .14);
@@ -403,6 +415,7 @@
     jeu.style.setProperty('--i', c);
     jeu.className = i.genre + (i.lames ? ' lames' : '') + ' ' + ins;
     let tete = '', corps = '';
+    if (facile) { afficherFacile(ins, i); return; }
     if (i.genre === 'clavier' || i.genre === 'vent') {
       const place = i.genre === 'vent' ? L - (L < 600 ? 104 : 250) : L, n = borne(Math.floor(place / (L < 600 ? i.genre === 'vent' ? 44 : 39 : i.genre === 'vent' ? 56 : 48)), 6, 29);
       let de = vues[ins] ?? i.vue;
@@ -619,6 +632,9 @@
     $('#g-volume').value = Math.round(m.volume * 100);
     $('#g-ambiance').value = m.ambiance;
     $('#g-cle').value = m.cle;
+    $('#g-noms').checked = m.noms;
+    $('#b-style b').textContent = m.style || 'Choisir';
+    $('#b-mode').setAttribute('aria-pressed', facile);
     $$('#g-metre button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === m.metre));
     $$('#g-papier button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === m.papier));
   }
@@ -686,6 +702,7 @@
   $('#g-cle').addEventListener('change', e => { m.cle = +e.target.value; afficherJeu(); change(); });
   $('#g-papier').addEventListener('click', e => { if (e.target.dataset.v) { m.papier = e.target.dataset.v; change(); } });
   $('#titre').addEventListener('input', e => { m.titre = e.target.value; document.title = (m.titre || 'Le studio') + ' · Composez votre jazz'; garder(); });
+  $('#g-noms').addEventListener('change', e => { m.noms = e.target.checked; change(); });
   function panneau(v) { document.body.classList.toggle('panneau', v); $('#b-reglages').setAttribute('aria-expanded', v); setTimeout(() => { afficherJeu(); }, 30); }
   clic('#b-reglages', () => panneau(!document.body.classList.contains('panneau')));
   clic('#reglages .fermer', () => panneau(false));
@@ -730,22 +747,26 @@
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 60000);
   }
-  const seulement = f => () => aDesNotes(m) ? f() : dire('La partition est encore blanche.');
+  const seulement = f => () => aDesNotes(m) ? f() : direIci('La partition est encore blanche.');
+  /* un message reste visible au-dessus d'une fenêtre ouverte */
+  const direIci = (t, l) => { const d = $('dialog[open]'); (d || document.body).append($('#mot')); dire(t, l); };
   clic('#x-lien', seulement(async () => {
     const u = await lien();
-    try { await navigator.clipboard.writeText(u); dire('Lien copié. Celui qui l’ouvre reçoit une copie du morceau.'); } catch { prompt('Copiez ce lien :', u); }
+    try { await navigator.clipboard.writeText(u); direIci('Lien copié. Celui qui l’ouvre reçoit une copie du morceau.'); } catch { prompt('Copiez ce lien :', u); }
   }));
   clic('#x-wav', seulement(async () => {
-    const b = $('#x-wav'), t = b.textContent;
-    b.disabled = true; b.textContent = 'Préparation du son…';
-    try { await donner(A.wav(await A.rendre(m)), nomFichier('wav')); } catch { dire('Le son n’a pas pu être préparé.'); }
-    b.disabled = false; b.textContent = t;
+    const b = $('#x-wav'), s = $('span', b), t = s.textContent;
+    b.disabled = true; s.textContent = 'Préparation du son…';
+    try { await donner(A.wav(await A.rendre(m)), nomFichier('wav')); } catch { direIci('Le son n’a pas pu être préparé.'); }
+    b.disabled = false; s.textContent = t;
   }));
   clic('#x-midi', seulement(() => donner(A.midi(m), nomFichier('mid'))));
   clic('#x-pdf', seulement(() => {
+    P.options.noms = $('#x-noms').checked; P.options.couleurs = null;
     const h = el('header', {}, el('h1', { textContent: m.titre || 'Sans titre' }), el('p', { textContent: `♩ = ${m.tempo}${m.swing > 9 ? ' · swing' : ''}` }));
     $('#impression').replaceChildren(h);
-    $('#impression').insertAdjacentHTML('beforeend', P.imprimer(m) + '<footer>Composé dans Le studio · lbouri.github.io/histoire-du-jazz</footer>');
+    $('#impression').insertAdjacentHTML('beforeend', P.imprimer(m, $('#x-quoi').value) + '<footer>Composé dans Le studio · lbouri.github.io/histoire-du-jazz</footer>');
+    dessiner();
     print();
   }));
   let sur = 0;
@@ -781,7 +802,7 @@
   /* ---------- mes morceaux ---------- */
   function ouvrirMorceau(x) {
     if (A.lecture.en) stop();
-    clearTimeout(minuteur);
+    sauver();
     m = x; passe = []; futur = []; curseur = 0; dernier = null; choix = null;
     $('#retouche').hidden = true;
     for (const k of Object.keys(vues)) delete vues[k];
@@ -795,8 +816,9 @@
   function listeMorceaux() {
     $('#idees').replaceChildren(...Idees.map((i, k) => {
       const b = el('button', { type: 'button' }, el('b', { textContent: i.nom }), el('small', { textContent: i.texte }));
+      if (facile && !i.faire) b.hidden = true;
       b.addEventListener('click', () => {
-        const d = i.faire?.(), x = neuf();
+        const d = i.faire?.(), x = neuf({ style: i.faire ? i.nom : '' });
         if (d) {
           const { pistes, sons, ...r } = d;
           Object.assign(x, r);
@@ -805,7 +827,8 @@
         }
         $('#morceaux').close();
         ouvrirMorceau(x);
-        if (d) dire('À vous : touchez ▶ pour écouter, puis ajoutez votre ' + INS[x.actif].nom.toLowerCase() + '.', 4200);
+        if (d && facile) { boucle = false; lire(); }
+        else if (d) dire('À vous : touchez ▶ pour écouter, puis ajoutez votre ' + INS[x.actif].nom.toLowerCase() + '.', 4200);
       });
       b.dataset.idee = k;
       return b;
@@ -826,11 +849,153 @@
       return el('li', {}, o, s);
     }) : [el('li', { className: 'rien', textContent: 'Vos morceaux se gardent ici tout seuls, dans ce navigateur.' })]));
   }
-  const ouvrirListe = () => { const i = biblio.findIndex(x => x.id === m.id); if (i < 0 && aDesNotes(m)) biblio.unshift(m); listeMorceaux(); $('#morceaux').showModal(); };
+  const ouvrirListe = () => {
+    if (facile && A.lecture.en) stop();
+    const i = biblio.findIndex(x => x.id === m.id); if (i < 0 && aDesNotes(m)) biblio.unshift(m); listeMorceaux(); $('#morceaux').showModal(); };
   clic('#b-morceaux', ouvrirListe);
   clic('#b-idee', ouvrirListe);
+  clic('#b-debute', () => changerMode(true));
+  clic('#b-mode', () => changerMode(!facile));
+  clic('#b-style', ouvrirListe);
   clic('#morceaux .fermer', () => $('#morceaux').close());
   $('#morceaux').addEventListener('click', e => { if (e.target.id === 'morceaux') e.target.close(); });
+
+  /* ---------- garder, rouvrir, imprimer ---------- */
+  function ouvrirGarder() {
+    if (A.lecture.en) stop();
+    $('#garde-ou').textContent = aDesNotes(m) ? `« ${m.titre || 'Sans titre'} » est déjà gardé dans ce navigateur, à chaque note. Pour être tranquille, téléchargez aussi une sauvegarde : un navigateur peut faire le ménage.` : 'Dès la première note, le morceau se garde tout seul dans ce navigateur.';
+    const l = Object.keys(INS).filter(k => m.pistes[k].notes.length);
+    $('#x-quoi').replaceChildren(el('option', { value: '', textContent: 'Tout le groupe' }), ...l.map(k => el('option', { value: k, textContent: INS[k].nom + ' seul' + (/e$/.test(INS[k].nom) && k !== 'vibraphone' && k !== 'saxophone' ? 'e' : '') })));
+    $('#x-noms').checked = m.noms || facile;
+    apercu();
+    $('#garder').showModal();
+  }
+  function apercu() {
+    const avant = { ...P.options };
+    Object.assign(P.options, { noms: $('#x-noms').checked, couleurs: null });
+    $('#apercu').innerHTML = aDesNotes(m) ? P.imprimer(m, $('#x-quoi').value).split('</svg>')[0] + '</svg>' : '';
+    Object.assign(P.options, avant);
+  }
+  $('#x-quoi').addEventListener('change', apercu);
+  $('#x-noms').addEventListener('change', apercu);
+  clic('#b-garder', ouvrirGarder);
+  clic('#garder .fermer', () => $('#garder').close());
+  $('#garder').addEventListener('click', e => { if (e.target.id === 'garder') e.target.close(); });
+  $('#garder').addEventListener('close', () => document.body.append($('#mot')));
+  clic('#x-fichier', seulement(() => donner(new Blob([JSON.stringify({ studio: 1, ...m }, null, 1)], { type: 'application/json' }), nomFichier('jazz.json'))));
+  clic('#x-ouvrir', () => $('#fichier').click());
+  $('#fichier').addEventListener('change', async e => {
+    const f = e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    try {
+      if (f.size > 3e6) throw new Error('trop gros');
+      const x = JSON.parse(await f.text());
+      if (!x?.pistes) throw new Error('autre fichier');
+      const r = relire(x);
+      r.id = neuf().id;
+      $('#garder').close();
+      ouvrirMorceau(r);
+      dire('« ' + (r.titre || 'Sans titre') + ' » est rouvert.');
+    } catch { direIci('Ce fichier n’est pas une sauvegarde du studio.'); }
+  });
+
+  /* ---------- mode facile ----------
+     On choisit un style, le groupe tourne en boucle, et l'on tape des pastilles : toutes vont ensemble.
+     Ce qui est joué s'écrit ; rejouer une mesure la remplace. */
+  const TEINTES = ['#f0c35a', '#e88464', '#f4ecdc', '#9fd0c4', '#d89a63', '#c3aee0', '#a9c878'];
+  const DEPART = { piano: 60, contrebasse: 33, saxophone: 53, guitare: 55, trompette: 58, vibraphone: 62 };
+  const palette = () => m.palette.length ? m.palette : [0, 2, 4, 7, 9].map(x => ((x + m.cle * 7) % 12 + 12) % 12);
+  function couleursNotes() { const o = {}; palette().forEach((p, i) => { o[p] = TEINTES[i % 7]; }); return o; }
+  function pastilles(ins) {
+    const i = INS[ins], l = [], ps = palette();
+    for (let p = DEPART[ins]; p <= i.haut && l.length < 10; p++) if (ps.includes(p % 12)) l.push(p);
+    for (let p = DEPART[ins] - 1; p >= i.bas && l.length < 10; p--) if (ps.includes(p % 12)) l.unshift(p);
+    return l;
+  }
+  function afficherFacile(ins, i) {
+    const c = couleursNotes();
+    jeu.className = 'facile ' + i.genre + ' ' + ins;
+    const corps = i.genre === 'futs'
+      ? `<div class="kit">${Object.entries(FUTS).map(([k, [nom, x, y, w, g]]) => `<button type="button" tabindex="-1" class="${g}" data-p="${k}" style="left:${x}%;top:${y}%;width:${w}%" aria-label="${nom}"><span>${nom}</span></button>`).join('')}</div>`
+      : `<div class="pastilles">${pastilles(ins).map((p, j) => `<button type="button" tabindex="-1" data-p="${p}" style="--t:${c[p % 12]};--r:${j < 5 ? 2 : 1}" aria-label="${P.nommer(p, m.cle)}"><span>${P.nommer(p, m.cle, false)}</span></button>`).join('')}</div>`;
+    jeu.innerHTML = `<div class="jeu-tete"><p class="conseil" id="conseil"></p><button type="button" class="petit" id="phrase"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><circle class="p" cx="8.500" cy="8.500" r="1.600"/><circle class="p" cx="12" cy="12" r="1.600"/><circle class="p" cx="15.500" cy="15.500" r="1.600"/></svg>Une phrase</button><button type="button" class="petit" id="refaire">Retirer</button></div><div class="corps">${corps}</div>`;
+    mesureEclairee = -1;
+    eclairer(0);
+    conseil();
+    $('#phrase').addEventListener('click', phrase);
+    $('#refaire').addEventListener('click', () => { if (!passe.length) { dire('Rien à retirer.'); return; } revenir(passe, futur); prise = null; conseil(); });
+  }
+  function conseil() {
+    const c = $('#conseil');
+    if (!c) return;
+    const mien = m.pistes[m.actif].notes.length && passe.length;
+    c.textContent = !aDesNotes(m) ? 'Choisissez un style.' : A.lecture.en ? (m.actif === 'batterie' ? 'Tapez en rythme !' : mien ? 'Ça s’écrit. Rejouez pour remplacer.' : 'Tapez ce qui brille !') : mien ? '▶ pour réécouter et continuer.' : '▶ et le groupe démarre.';
+  }
+  /* les pastilles de l'accord du moment brillent */
+  let mesureEclairee = -1;
+  function eclairer(k) {
+    if (k === mesureEclairee) return;
+    mesureEclairee = k;
+    const M = m.metre * T, dans = (ins, fin) => m.pistes[ins].notes.filter(n => n.t >= k * M && n.t < k * M + fin).map(n => n.p % 12);
+    const guide = ['piano', 'guitare'].filter(x => x !== m.actif).flatMap(x => dans(x, M)), notes = new Set(guide.length ? guide : m.actif === 'contrebasse' ? [] : dans('contrebasse', M * .7));
+    /* si l'accord n'a aucune note commune avec les pastilles, la note de base du style convient toujours */
+    if (!palette().some(p => notes.has(p))) notes.add(palette()[0]);
+    $$('#jeu .pastilles [data-p]').forEach(b => b.classList.toggle('brille', notes.has(+b.dataset.p % 12)));
+  }
+  /* une prise par tour de boucle : « Retirer » enlève la dernière ; une mesure rejouée remplace l'ancienne */
+  function nouvellePrise(ins, t) {
+    const tour = A.lecture.tour, M = m.metre * T, k = Math.floor(t / M);
+    if (!prise || prise.tour !== tour || prise.ins !== ins) { avantChange(); prise = { tour, ins, mesures: new Set() }; }
+    if (ins !== 'batterie' && !prise.mesures.has(k)) m.pistes[ins].notes = m.pistes[ins].notes.filter(n => Math.floor(n.t / M) !== k || (A.lecture.tus && A.lecture.tus.has(n)));
+    prise.mesures.add(k);
+    setTimeout(conseil);
+  }
+  /* le dé écrit deux mesures : un rythme de la famille du style, des notes de l'accord sur les temps forts */
+  const RYTHMES = [[[0, 12], [12, 6], [18, 18], [42, 6]], [[6, 6], [12, 12], [30, 6], [36, 12]], [[0, 18], [18, 6], [24, 12]], [[0, 6], [6, 6], [12, 12], [30, 18]], [[12, 6], [18, 6], [24, 24]], [[0, 24], [30, 6], [36, 6], [42, 6]]];
+  function phrase() {
+    const ins = m.actif, M = m.metre * T, hasard = l => l[Math.floor(Math.random() * l.length)];
+    if (!aDesNotes(m)) { ouvrirListe(); return; }
+    avantChange();
+    prise = null;
+    const blocs = Array.from({ length: Math.ceil(m.mesures / 2) }, (_, k) => k * 2), libre = blocs.find(k => !m.pistes[ins].notes.some(n => n.t >= k * M && n.t < (k + 2) * M)), de = ins === 'batterie' ? hasard(blocs) : libre ?? hasard(blocs);
+    if (ins === 'batterie') {
+      const t = Math.min(m.mesures, de + 2) * M - 24;
+      m.pistes.batterie.notes = m.pistes.batterie.notes.filter(n => n.t < t || n.t >= t + 24 || n.p === 'grosse');
+      for (let k = 0; k < 24; k += hasard([3, 3, 6])) poser('batterie', hasard(['claire', 'tom1', 'tom2', 'claire']), t + k, 3, .5 + Math.random() * .3);
+      poser('batterie', 'crash', (t + 24) % A.longueur(m), 12, .7);
+    } else {
+      const l = pastilles(ins);
+      let j = 3 + Math.floor(Math.random() * 4);
+      m.pistes[ins].notes = m.pistes[ins].notes.filter(n => n.t < de * M || n.t >= (de + 2) * M);
+      for (let k = de; k < Math.min(de + 2, m.mesures); k++) {
+        mesureEclairee = -1; eclairer(k);
+        const forts = l.map((p, i) => $(`#jeu .pastilles [data-p="${p}"]`).classList.contains('brille') ? i : -1).filter(i => i >= 0);
+        for (const [t, d] of hasard(RYTHMES)) {
+          if (t >= M) continue;
+          j = borne(j + hasard([-2, -1, -1, 1, 1, 2]), 0, l.length - 1);
+          if (t % 24 === 0 && forts.length) j = forts.reduce((a, b) => Math.abs(b - j) < Math.abs(a - j) ? b : a);
+          poser(ins, l[j], k * M + t, Math.min(d, M - t), .5 + Math.random() * .25);
+        }
+      }
+    }
+    mesureEclairee = -1;
+    change();
+    for (const g of $$(`.rang[data-ins="${ins}"] .n`)) if (+g.dataset.t >= de * M && +g.dataset.t < (de + 2) * M) { g.classList.add('neuve'); const r = g.getBoundingClientRect(); if (r.right < innerWidth && r.left > 0) etincelles(r.left + 10, r.top + r.height / 2, m.pistes[ins].c, 5); }
+    conseil();
+    if (!A.lecture.en) { curseur = de * M; lire(); }
+  }
+  function changerMode(v) {
+    if (A.lecture.en) stop();
+    facile = v;
+    try { localStorage.setItem('jazz-studio-facile', v ? '1' : ''); } catch { /* tant pis, on choisira de nouveau */ }
+    document.body.classList.toggle('facile', v);
+    superposer = false; enreg = false; choisir(null); dernier = null;
+    if (v) intensite = .7;
+    afficherJeu(); dessiner(); etats();
+    if (v && !aDesNotes(m)) ouvrirListe();
+    else dire(v ? 'Mode facile : toutes les notes vont ensemble.' : 'Mode libre : tous les outils sont là.');
+  }
 
   /* ---------- clavier de l'ordinateur ---------- */
   const CLAVIER = ['KeyA', 'KeyW', 'KeyS', 'KeyE', 'KeyD', 'KeyF', 'KeyT', 'KeyG', 'KeyY', 'KeyH', 'KeyU', 'KeyJ', 'KeyK', 'KeyO', 'KeyL', 'KeyP', 'Semicolon'];
@@ -849,7 +1014,11 @@
       curseur = borne(curseur + (e.key === 'ArrowLeft' ? -grille() : grille()), 0, A.longueur(m) - 1); dernier = null; placerCurseur(); voir(curseur); return;
     }
     if (choix && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); $(`[data-r=${e.key === 'ArrowUp' ? 'haut' : 'bas'}]`).click(); return; }
-    if (/^Digit[1-5]$/.test(e.code)) { $$('[data-d]')[+e.code[5] - 1].click(); return; }
+    if (facile) {
+      const k = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0'].indexOf(e.code), b = $$('#jeu [data-p]')[k], id = 'clavier' + e.code;
+      if (b && !e.repeat && !tenues.has(id)) presser(id, m.actif, valeur(b), b);
+      if (m.actif !== 'batterie') return;
+    } else if (/^Digit[1-5]$/.test(e.code)) { $$('[data-d]')[+e.code[5] - 1].click(); return; }
     const id = 'clavier' + e.code;
     if (e.repeat || tenues.has(id)) return;
     let p = null;
@@ -862,6 +1031,9 @@
   /* ---------- départ ---------- */
   const memoire = lireBiblio();
   m = memoire || neuf();
+  try { facile = localStorage.getItem('jazz-studio-facile') === '1'; } catch { /* mode libre */ }
+  document.body.classList.toggle('facile', facile);
+  if (facile) intensite = .7;
   tailleCiel();
   afficherJeu(); mixage(); dessiner(); etats(); montrerOnglet();
   let largeur = innerWidth;
@@ -876,5 +1048,5 @@
   preparer(m.actif);
   document.addEventListener('visibilitychange', () => { if (document.hidden && A.lecture.en) stop(); });
   /* prise pour les tests */
-  window.Studio = { get m() { return m; }, get curseur() { return curseur; }, relire, neuf, lien };
+  window.Studio = { get m() { return m; }, get curseur() { return curseur; }, relire, neuf, lien, eclairer };
 })();
