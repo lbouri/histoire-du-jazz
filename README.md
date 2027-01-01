@@ -26,6 +26,7 @@ L'histoire du jazz racontée comme un récit, de 1880 à aujourd'hui, avec la mu
 - **La discographie en 3D** : les albums passent de gauche à droite, on touche, on écoute
 - **Des favoris** gardés dans le navigateur, sans compte ni cookie
 - **Un lecteur dès l'accueil** : seize enregistrements de 1913 à 1925, en entier, et un dé pour en changer au hasard
+- **Le studio** : piano, contrebasse, batterie, saxophone, guitare, trompette et vibraphone à jouer du bout des doigts ; chaque note s'écrit sur la partition, les pistes se superposent, et le morceau se partage par lien, WAV, MIDI ou PDF
 - **Une recherche** par nom, album, année ou instrument, qui pardonne les fautes de frappe, et « Surprends-moi » pour un musicien au hasard
 - **Une icône sur l'écran d'accueil** : le site s'ouvre comme une application, et les pages déjà lues restent lisibles sans connexion
 - **Un sommaire flottant** sur l'accueil et une flèche pour remonter sur toutes les pages
@@ -34,7 +35,7 @@ L'histoire du jazz racontée comme un récit, de 1880 à aujourd'hui, avec la mu
 
 ## Modifier le site
 
-`index.html`, `favoris.html`, `musiciens/`, `courants/`, `assets/pochettes/`, `assets/recherche.js`, `manifest.webmanifest` et `sw.js` sont générés : ne les modifiez pas à la main.
+`index.html`, `studio.html`, `favoris.html`, `musiciens/`, `courants/`, `assets/pochettes/`, `assets/recherche.js`, `manifest.webmanifest` et `sw.js` sont générés : ne les modifiez pas à la main.
 
 | Fichier | Contenu |
 | --- | --- |
@@ -47,6 +48,8 @@ L'histoire du jazz racontée comme un récit, de 1880 à aujourd'hui, avec la mu
 | `src/template.html` | Page d'accueil |
 | `src/musicien.html`, `src/courant.html`, `src/favoris.html` | Modèles des autres pages |
 | `src/index_recherche.py`, `assets/chercher.js` | Recherche, « Surprends-moi » et installation |
+| `src/studio.html`, `assets/studio*` | Le studio : son, partition, instruments, idées de départ |
+| `outils/sons.py` | Prépare `assets/sons/` à partir de prises CC0 (VCSL, VSCO 2 CE, Virtuosity Drums, Emily Guitar, Swirly Drums) |
 | `src/sw.js` | Copie gardée pour le hors connexion |
 | `assets/` | Logo, polices, style et script des pages de musiciens |
 
@@ -77,4 +80,5 @@ Dans **Settings → Pages**, choisir **Deploy from a branch**, puis `main` et `/
 - Les discographies viennent de [MusicBrainz](https://musicbrainz.org) (données CC0). Elles montrent surtout les albums studio parus du vivant des musiciens.
 - Les autres morceaux restent protégés. Aucun n'est copié dans ce dépôt : ils passent par le lecteur officiel de Deezer.
 - Les pochettes du site sont des dessins originaux. Les vraies n'apparaissent que dans ce lecteur.
-- Polices Fraunces et Inter, sous licence SIL Open Font (textes dans `assets/polices/`).
+- Polices Fraunces et Inter, sous licence SIL Open Font (textes dans `assets/polices/`). Les signes de la partition viennent de Bravura (Steinberg, même licence), réduite et renommée « Portee ».
+- Sons du studio : VCSL et VSCO 2 CE (Versilian Studios), Virtuosity Drums, Emily Guitar et Swirly Drums (Karoryfer), tous offerts en CC0.

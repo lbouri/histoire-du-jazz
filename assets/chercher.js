@@ -24,6 +24,7 @@
     for (const [t, s, id] of J.morceaux) f.push({ k: 'Morceaux à écouter', t, s, c: J.couleurs[id], u: `courants/${id}.html#ecoute`, cle: simple(t), plus: simple(s) });
     for (const [slug, nom, , c, , albums] of J.noms) for (const [a, t, d] of albums) f.push({ k: 'Albums', t, s: `${nom} · ${a}`, c, u: `musiciens/${slug}.html#${adresseAlbum(a, t)}`, cle: simple(t) + ' ' + a, plus: simple(nom), ecoute: d });
     for (const [nom, id] of J.cites) f.push({ k: 'Aussi cités', t: nom, s: 'Dans le chapitre ' + nomCourant[id], c: J.couleurs[id], u: `courants/${id}.html`, cle: simple(nom), plus: '' });
+    f.push({ k: 'Sur ce site', t: 'Le studio', s: 'Jouer, écrire et composer', c: '#d9a441', u: 'studio.html', cle: 'studio composer partition creer jouer instruments', plus: 'le musique piano batterie saxophone contrebasse guitare trompette vibraphone' });
     return f;
   }
   /* 0 : rien ; plus la note est haute, mieux c'est */
@@ -39,7 +40,7 @@
     /* un album ou un morceau doit répondre par son titre, pas seulement par le nom du musicien */
     if (!titre && f.k !== 'Morceaux à écouter') return f.k === 'Musiciens et groupes' && mots.join('').length > 2 ? 1 : 0;
     if (f.cle === tout) n += 9; else if (f.cle.startsWith(tout)) n += 4;
-    n += { 'Musiciens et groupes': 6, Courants: 6, 'Aussi cités': -2 }[f.k] || 0;
+    n += { 'Musiciens et groupes': 6, Courants: 6, 'Sur ce site': 6, 'Aussi cités': -2 }[f.k] || 0;
     return n + (f.ecoute ? .2 : 0) + 1 / f.cle.length;
   }
   function distance(a, b) {

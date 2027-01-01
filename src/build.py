@@ -326,12 +326,16 @@ for k,titre,qui,an,ou in (
 ): free(k,titre,qui,an,'',ou)
 RADIO=''.join(f'<li><a href="{html.escape(x["page"])}" target="_blank" rel="noopener">{x["title"]} <span>{x["who"]}</span></a></li>' for x in sorted(TRACKS.values(),key=lambda x:x['who'][-4:]))
 ecrire('index.html',remplir('template.html',{'<!--NAV-->':nav,'<!--MAP-->':"".join(m),'<!--ERAS-->':sections,'<!--MUR-->':mur,'<!--FILTRES-->':filtres,'<!--NB_RADIO-->':str(len(TRACKS)),'<!--RADIO-->':RADIO,'<!--PLAN-->':''.join(f'<li><a href="#{e[0]}" style="--c:{e[4]}"><b>{e[1]}</b><small>{e[2]}</small></a></li>' for e in E),'<!--NB-->':len(MUSICIENS),'<!--LIVES-->':lives,'/*TRACKS*/':json.dumps(TRACKS,ensure_ascii=False)}))
+# le studio : les sons portent leur empreinte, pour ne jamais mélanger deux versions
+SONS=json.loads((HERE/'sons.json').read_text())
+def debut(nom): return {'u':f'assets/sons/{nom}.mp3?v='+hashlib.sha256((ROOT/f'assets/sons/{nom}.mp3').read_bytes()).hexdigest()[:8],'d':SONS[nom]['d'],'p':SONS[nom]['p']}
+ecrire('studio.html',remplir('studio.html',{'{{SONS}}':json.dumps({n:debut(n) for n in SONS},separators=(',',':'))}))
 # application : fiche d'identité et copie pour le hors connexion
 ecrire('manifest.webmanifest',json.dumps({
  'name':'Jazz, un siècle de liberté','short_name':'Jazz','description':'L’histoire du jazz à lire et à écouter.','lang':'fr','id':'./','start_url':'./','scope':'./',
  'display':'standalone','background_color':'#0e0d0c','theme_color':'#0e0d0c','categories':['music','education'],
  'icons':[{'src':'assets/icone-192.png','sizes':'192x192','type':'image/png'},{'src':'assets/icone-512.png','sizes':'512x512','type':'image/png'},{'src':'assets/icone-pleine-512.png','sizes':'512x512','type':'image/png','purpose':'maskable'}],
- 'shortcuts':[{'name':n,'url':u,'icons':[{'src':'assets/icone-192.png','sizes':'192x192'}]} for n,u in (('Rechercher','./#chercher'),('Surprends-moi','./#surprise'),('Mes favoris','favoris.html'))]},ensure_ascii=False,indent=1)+'\n')
-BASE=['index.html','favoris.html']+[f'assets/{n}?v={v}' for n,v in sorted(VERSIONS.items()) if n!='polices.css']+['assets/polices/polices.css','assets/logo.svg','assets/icone-192.png']+[f'assets/polices/{p.name}' for p in sorted((ROOT/'assets/polices').glob('*.woff2'))]
+ 'shortcuts':[{'name':n,'url':u,'icons':[{'src':'assets/icone-192.png','sizes':'192x192'}]} for n,u in (('Composer','studio.html'),('Rechercher','./#chercher'),('Surprends-moi','./#surprise'),('Mes favoris','favoris.html'))]},ensure_ascii=False,indent=1)+'\n')
+BASE=['index.html','favoris.html','studio.html']+[f'assets/{n}?v={v}' for n,v in sorted(VERSIONS.items()) if n!='polices.css']+['assets/polices/polices.css','assets/logo.svg','assets/icone-192.png']+[f'assets/polices/{p.name}' for p in sorted((ROOT/'assets/polices').glob('*.woff2'))]
 empreinte=hashlib.sha256(b''.join((ROOT/b.split('?')[0]).read_bytes() for b in BASE)).hexdigest()[:10]
 ecrire('sw.js',remplir('sw.js',{'/*VERSION*/':empreinte,'/*BASE*/[]':json.dumps(BASE)}))

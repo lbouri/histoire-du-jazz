@@ -33,6 +33,16 @@
  ],
  "shortcuts": [
   {
+   "name": "Composer",
+   "url": "studio.html",
+   "icons": [
+    {
+     "src": "assets/icone-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
    "name": "Rechercher",
    "url": "./#chercher",
    "icons": [

@@ -533,7 +533,7 @@ def test_l_icone_sur_l_ecran_d_accueil(site):
     for page in (INDEX, ROOT / "favoris.html", PAGES["miles-davis"], STYLES["bebop"]):
         lien = re.search(r'rel="manifest" href="([^"]+)"', page.read_text(encoding="utf-8"))
         assert (page.parent / lien[1]).exists()
-    site.click(".poche")
+    site.click(".poche[data-action]")
     assert site.locator(".aide li").count() >= 3
     site.click(".aide .btn")
     assert site.locator(".aide").count() == 0
@@ -683,3 +683,273 @@ def test_l_agencement_de_l_accueil(browser, width, height):
         assert b[".platine"][1] >= b[".vinyl"][3] + 10 and b[".platine"][3] <= b["nav"][1], b
         assert b[".vinyl"][1] >= 0 and b[".platine"][0] >= max(b[".acces"][2], titre) + 10, (titre, b)
         assert b[".platine"][0] <= b[".vinyl"][0] + 1 and b[".vinyl"][2] <= b[".platine"][2], b
+
+
+# ---------- le studio ----------
+
+@pytest.fixture(scope="session")
+def serveur():
+    class Muet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+    s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Muet, directory=str(ROOT)))
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{s.server_port}/"
+    s.shutdown()
+
+
+@pytest.fixture(params=[(390, 664, True), (1280, 800, False)], ids=["telephone", "ordinateur"])
+def studio(request, browser, serveur):
+    w, h, tactile = request.param
+    ctx = browser.new_context(viewport={"width": w, "height": h}, has_touch=tactile)
+    page = ctx.new_page()
+    page.erreurs = []
+    page.on("pageerror", lambda e: page.erreurs.append(str(e)))
+    page.goto(serveur + "studio.html")
+    page.wait_for_function("SonStudio.banques.piano", timeout=15000)
+    yield page
+    assert page.erreurs == []
+    ctx.close()
+
+
+def notes(page, ins):
+    return page.evaluate(f"Studio.m.pistes.{ins}.notes.map(n => [n.t, n.d, n.p])")
+
+
+def toucher(page, *hauteurs, pause=120):
+    for h in hauteurs:
+        page.click(f'#jeu [data-p="{h}"]')
+        page.wait_for_timeout(pause)
+
+
+def instrument(page, nom):
+    page.click(f"#instruments [data-ins={nom}]")
+    page.wait_for_function(f"Studio.m.actif === '{nom}' && SonStudio.banques.{nom}", timeout=15000)
+
+
+def test_studio_ecrire_et_superposer(studio):
+    assert studio.is_visible("#vide") and studio.locator(".portee .n").count() == 0
+    toucher(studio, 60, 64)
+    studio.click("[data-d='6']")
+    toucher(studio, 67, 70)
+    assert notes(studio, "piano") == [[0, 12, 60], [12, 12, 64], [24, 6, 67], [30, 6, 70]]
+    assert not studio.is_visible("#vide") and studio.locator(".portee .n").count() == 4
+    # un autre instrument se pose par-dessus, dès le début
+    instrument(studio, "contrebasse")
+    studio.click("[data-d='24']")
+    studio.locator('#jeu [data-p="33"]').first.click()
+    instrument(studio, "batterie")
+    studio.click("[data-d='12']")
+    studio.click('#jeu [data-p="ride"]', position={"x": 12, "y": 40})
+    studio.wait_for_timeout(120)
+    toucher(studio, "claire")
+    instrument(studio, "saxophone")
+    toucher(studio, 57)
+    assert notes(studio, "contrebasse") == [[0, 24, 33]]
+    assert notes(studio, "batterie") == [[0, 12, "ride"], [12, 12, "claire"]]
+    assert notes(studio, "saxophone") == [[0, 12, 57]]
+    assert studio.locator(".rang").count() == 4
+    # on revient au piano : il continue là où il s'était arrêté
+    instrument(studio, "piano")
+    toucher(studio, 72)
+    assert notes(studio, "piano")[-1] == [36, 12, 72]
+    for attendu in (4, 5, 4):
+        studio.click("#annuler" if attendu == 4 else "#retablir")
+        assert len(notes(studio, "piano")) == attendu
+
+
+def test_studio_valeurs_accords_et_silences(studio):
+    studio.click("#point")
+    toucher(studio, 60)
+    studio.click("#triolet")
+    toucher(studio, 62, 64, 65)
+    assert notes(studio, "piano") == [[0, 18, 60], [18, 4, 62], [22, 4, 64], [26, 4, 65]]
+    studio.click("#triolet")
+    studio.click("#effacer")
+    assert len(notes(studio, "piano")) == 3
+    studio.evaluate("document.querySelector('#debut').click()")
+    studio.click("[data-d='24']")
+    studio.click("#silence")
+    assert studio.evaluate("Studio.curseur") == 24
+    studio.click("#superposer")
+    toucher(studio, 60, 64, 67)
+    assert [n[2] for n in notes(studio, "piano") if n[0] == 24] == [60, 64, 67]
+    studio.click("#superposer")
+    assert studio.evaluate("Studio.curseur") == 48
+    # un accord de jazz d'un seul doigt
+    studio.select_option("#accord", "m7")
+    toucher(studio, 62)
+    assert [n[2] for n in notes(studio, "piano") if n[0] == 48] == [62, 65, 69, 72]
+    # un souffleur ne joue qu'une note à la fois
+    instrument(studio, "trompette")
+    studio.click("#superposer")
+    toucher(studio, 62, 64)
+    assert [n[2] for n in notes(studio, "trompette")] == [64]
+
+
+def test_studio_modifier_une_note(studio):
+    toucher(studio, 60, 64)
+    studio.wait_for_timeout(700)
+    studio.locator(".portee .n").nth(1).click()
+    assert studio.inner_text("#r-nom") == "Mi3"
+    studio.click("[data-r=haut]")
+    studio.click("[data-d='24']")
+    studio.click("[data-r=apres]")
+    assert notes(studio, "piano") == [[0, 12, 60], [24, 24, 65]]
+    studio.fill("#intensite", "90")
+    studio.evaluate("document.querySelector('#intensite').dispatchEvent(new Event('change'))")
+    assert studio.evaluate("Studio.m.pistes.piano.notes[1].v") == .9
+    studio.click("[data-r=sup]")
+    assert notes(studio, "piano") == [[0, 12, 60]] and not studio.is_visible("#retouche")
+    # jouer sans écrire
+    studio.click("#ecrire")
+    toucher(studio, 67)
+    assert len(notes(studio, "piano")) == 1
+
+
+def test_studio_lecture(studio):
+    toucher(studio, 60, 64, 67, 72)
+    studio.evaluate("Studio.m.tempo = 240")
+    studio.click("#lire")
+    studio.wait_for_selector(".n.vive")
+    assert studio.get_attribute("#lire", "aria-label") == "Arrêter"
+    studio.wait_for_function("!SonStudio.lecture.en", timeout=6000)
+    assert studio.get_attribute("#lire", "aria-label") == "Écouter"
+    # en boucle, elle ne s'arrête que si on le demande
+    studio.evaluate("document.querySelector('#boucle').click()")
+    studio.click("#lire")
+    studio.wait_for_timeout(2600)
+    assert studio.evaluate("SonStudio.lecture.en")
+    studio.click("#lire")
+    assert not studio.evaluate("SonStudio.lecture.en")
+
+
+def test_studio_enregistrer_en_jouant(studio):
+    """Une mesure de décompte, puis chaque note jouée se pose sur le temps le plus proche."""
+    studio.evaluate("Studio.m.tempo = 80; Studio.m.swing = 0")
+    studio.click("#enregistrer")
+    studio.wait_for_function("document.querySelector('#compte').textContent !== ''")
+    studio.evaluate("""() => new Promise(fini => {
+        const touche = p => { const b = document.querySelector(`#jeu [data-p="${p}"]`), r = b.getBoundingClientRect(), o = {bubbles: true, pointerId: 5, clientX: r.x + 5, clientY: r.bottom - 8, button: 0};
+            b.dispatchEvent(new PointerEvent('pointerdown', o)); setTimeout(() => dispatchEvent(new PointerEvent('pointerup', o)), 200); };
+        const suite = [[12, 60], [24, 64], [36, 67]];
+        (function voir() {
+            const t = SonStudio.position().brut;
+            if (suite.length && t >= suite[0][0]) touche(suite.shift()[1]);
+            if (suite.length) requestAnimationFrame(voir); else setTimeout(fini, 400);
+        })();
+    })""")
+    studio.click("#enregistrer")
+    ecrit = notes(studio, "piano")
+    assert [n[2] for n in ecrit] == [60, 64, 67], ecrit
+    assert all(abs(n[0] - a) <= 6 for n, a in zip(ecrit, (12, 24, 36))), ecrit
+    assert not studio.evaluate("SonStudio.lecture.en")
+
+
+def test_studio_garde_partage_et_exporte(studio, serveur):
+    studio.fill("#titre", "Essai d’été")
+    toucher(studio, 60, 67)
+    studio.wait_for_timeout(500)
+    lien = studio.evaluate("Studio.lien()")
+    studio.reload()
+    assert studio.input_value("#titre") == "Essai d’été" and len(notes(studio, "piano")) == 2
+    autre = studio.context.browser.new_context()
+    page = autre.new_page()
+    page.goto(lien)
+    page.wait_for_function("Studio.m.titre === 'Essai d’été'")
+    assert notes(page, "piano") == [[0, 12, 60], [12, 12, 67]] and "#" not in page.url
+    autre.close()
+    midi = bytes(studio.evaluate("SonStudio.midi(Studio.m).arrayBuffer().then(b => [...new Uint8Array(b)])"))
+    assert midi[:4] == b"MThd" and midi.count(b"MTrk") == 2 and bytes([0x90, 60]) in midi
+    # une page blanche ne s'exporte pas, elle le dit
+    studio.evaluate("document.querySelector('#x-vider').click(); document.querySelector('#x-vider').click()")
+    assert notes(studio, "piano") == []
+    studio.evaluate("document.querySelector('#x-wav').click()")
+    assert "blanche" in studio.inner_text("#mot")
+
+
+def test_studio_ne_croit_pas_n_importe_quel_lien(studio):
+    m = studio.evaluate("""Studio.relire({titre: '<img src=x onerror=alert(1)>', tempo: 1e9, mesures: 'x', metre: 7, cle: 99, id: '../../x', pistes: {
+        piano: {c: 'red;background:url(x)', vol: 50, notes: [{t: 0, d: 12, p: 60, v: 9}, {t: -4, d: 1, p: 60, v: 1}, {t: 0, d: 12, p: 999, v: 1}, null, {t: 1.5, d: 2, p: 61}]}, batterie: {notes: [{t: 0, d: 6, p: '__proto__', v: 1}]}, inconnu: {notes: []}}})""")
+    assert (m["tempo"], m["mesures"], m["metre"], m["cle"]) == (280, 8, 4, 5)
+    assert m["pistes"]["piano"]["c"] == "#f4ecdc" and m["pistes"]["piano"]["vol"] == 1.2
+    assert m["pistes"]["piano"]["notes"] == [{"t": 0, "d": 12, "p": 60, "v": 1}] and m["pistes"]["batterie"]["notes"] == []
+    assert "inconnu" not in m["pistes"] and "/" not in m["id"]
+
+
+def test_studio_les_idees(studio):
+    for i in range(1, 5):
+        studio.click("#b-morceaux")
+        studio.click(f"[data-idee='{i}']")
+        studio.wait_for_timeout(150)
+        # tout ce qui est écrit est jouable et tient dans la partition
+        perdu = studio.evaluate("""() => { const r = Studio.relire(JSON.parse(JSON.stringify(Studio.m)));
+            return Object.keys(r.pistes).filter(k => r.pistes[k].notes.length !== Studio.m.pistes[k].notes.length || Studio.m.pistes[k].notes.some(n => n.t + n.d > SonStudio.longueur(Studio.m))); }""")
+        assert perdu == [], i
+        assert studio.evaluate("Studio.m.pistes[Studio.m.actif].notes.length") == 0, "La place du soliste est libre"
+
+
+def test_studio_les_mesures_sont_justes(studio):
+    """Quel que soit le rythme, chaque mesure écrite contient exactement ses temps."""
+    fautes = studio.evaluate("""() => {
+        let graine = 7; const h = n => (graine = graine * 16807 % 2147483647) % n, fautes = [];
+        for (let essai = 0; essai < 400; essai++) {
+            const M = [36, 48, 60][h(3)], tri = new Set([0, 1, 2, 3, 4].filter(() => h(3) === 0 )), bornes = [0];
+            while (bornes.at(-1) < M) { const b = Math.floor(bornes.at(-1) / 12); bornes.push(Math.min(M, bornes.at(-1) + (tri.has(b) ? 4 : [3, 6, 9, 12, 24][h(5)]))); }
+            const propres = bornes.filter(x => x % 3 === 0 || (x % 4 === 0 && tri.has(Math.floor(x / 12))));
+            for (let i = 0; i + 1 < propres.length; i++) for (const s of [true, false]) {
+                const q = Partition.decouper(propres[i], propres[i + 1], 0, tri, s), somme = q.reduce((a, x) => a + x.d, 0);
+                if (somme !== propres[i + 1] - propres[i] || q.some(x => x.d <= 0)) fautes.push([propres[i], propres[i + 1], [...tri], q.map(x => x.d)]);
+            }
+        }
+        return fautes.slice(0, 3);
+    }""")
+    assert fautes == []
+
+
+def test_studio_sonne_juste(studio):
+    """On calcule le son de chaque instrument, puis on mesure la hauteur et le niveau obtenus."""
+    import numpy as np
+
+    for ins, hauteurs in {"piano": (48, 62, 77), "contrebasse": (30, 40, 52), "guitare": (43, 59, 71), "saxophone": (47, 58, 69), "trompette": (55, 66, 79), "vibraphone": (55, 68, 82)}.items():
+        son = studio.evaluate("""async ([ins, ps]) => { const m = Studio.neuf(); m.tempo = 60; m.ambiance = 'sec'; m.swing = 0;
+            m.pistes[ins].notes = ps.map((p, i) => ({t: i * 24, d: 12, p, v: .7}));
+            const b = await SonStudio.rendre(m); return Array.from(b.getChannelData(0)).map(x => Math.round(x * 1e4)); }""", [ins, list(hauteurs)])
+        x = np.array(son) / 1e4
+        assert .05 < abs(x).max() <= 1.0, ins
+        for i, p in enumerate(hauteurs):
+            y = x[int((i * 2 + .12) * 44100):int((i * 2 + .8) * 44100)]
+            n = 1 << 19
+            s = abs(np.fft.rfft(y * np.hanning(len(y)), n))
+            f = 440 * 2 ** ((p - 69) / 12)
+            zone = np.arange(int(f / 1.055 * n / 44100), int(f * 1.055 * n / 44100) + 1)
+            k = zone[np.argmax(s[zone])]
+            cents = 1200 * np.log2(k * 44100 / n / f)
+            assert abs(cents) < 25, (ins, p, round(float(cents), 1))
+            # c'est bien la fondamentale qu'on entend, pas un bruit
+            assert s[k] > 8 * np.median(s[: int(4000 * n / 44100)]), (ins, p)
+
+
+@pytest.mark.parametrize("width,height", [(320, 568), (360, 560), (390, 664), (430, 800), (664, 390), (820, 1180), (1280, 720), (1920, 1000)])
+def test_studio_tient_a_l_ecran(browser, serveur, width, height):
+    page = browser.new_page(viewport={"width": width, "height": height})
+    page.goto(serveur + "studio.html")
+    page.evaluate("document.fonts.ready")
+    for ins in ("piano", "contrebasse", "batterie", "saxophone", "guitare", "trompette", "vibraphone"):
+        page.evaluate(f"document.querySelector('#instruments [data-ins={ins}]').click()")
+        mesure = page.evaluate("""() => {
+            const r = e => e.getBoundingClientRect(), j = r(document.querySelector('#jeu')), t = [...document.querySelectorAll('#jeu [data-p]')].map(r);
+            return { page: document.documentElement.scrollWidth <= innerWidth && document.body.scrollHeight <= innerHeight + 1, scene: r(document.querySelector('#scene')).height, lire: r(document.querySelector('#lire')).right <= innerWidth,
+                annuler: r(document.querySelector('#annuler')).right <= innerWidth || innerWidth < 360, dehors: t.filter(k => k.left < -1 || k.right > innerWidth + 1 || k.bottom > innerHeight + 1 || k.top < j.top - 1).length, petites: t.filter(k => k.width < 20 || k.height < 20).length, n: t.length }; }""")
+        assert mesure["page"] and mesure["lire"] and mesure["dehors"] == 0 and mesure["n"] >= 10, (ins, mesure)
+        assert mesure["scene"] >= 118, (ins, mesure)
+        assert page.evaluate("(() => { const r = document.querySelector('#instruments [aria-selected=true]').getBoundingClientRect(); return r.left >= -1 && r.right <= innerWidth + 1; })()"), ins
+    page.close()
+
+
+def test_le_studio_se_trouve_depuis_l_accueil(site):
+    assert site.is_visible('.hero a[href="studio.html"]')
+    site.click(".outils [data-action=chercher]")
+    site.wait_for_selector(".idees a")
+    assert resultats(site, "composer")[0] == "Le studio"

@@ -55,5 +55,5 @@
 .poche img{flex:none;border-radius:14px}
 .poche b{display:block;font:600 1.12rem Fr,Georgia,serif;margin-bottom:2px}
 .poche small{color:#c3baa8;font-size:.86rem}
-.installe .poche{display:none}
+.installe .poche:not(a){display:none}
 @media(prefers-reduced-motion:reduce){.tire svg{animation:none}}
