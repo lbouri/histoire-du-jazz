@@ -1374,3 +1374,11 @@ def test_lumieres_la_note_tient_sa_duree(studio):
     touche.click()
     assert studio.evaluate("Studio.lumieres.jeu.bons") == 1
     assert studio.evaluate("Studio.lumieres.jeu.cibles[0].d * SonStudio.secondes(Studio.lumieres.jeu.m)") > .6
+
+
+def test_studio_aucun_filtre_anime():
+    """Un « filter » animé sur les touches faisait planter le moteur de Safari une fois sur trois."""
+    css, js = (ROOT / "assets/studio.css").read_text(encoding="utf-8"), "".join(p.read_text(encoding="utf-8") for p in (ROOT / "assets").glob("studio*.js"))
+    images = re.findall(r"@keyframes [\w-]+\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}", css)
+    assert len(images) > 2 and not [i for i in images if "filter" in i]
+    assert "filter:" not in "".join(re.findall(r"animate\(\[.*?\]", js))

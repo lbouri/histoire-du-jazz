@@ -1093,7 +1093,7 @@
   /* un bloc bat quand son instrument joue */
   function battre(ins) {
     const b = calme ? null : $(`#jeu .bloc.on[data-de="${ins}"]`);
-    b?.animate([{ filter: 'brightness(1.5)', transform: 'scale(1.05)' }, { filter: 'none', transform: 'none' }], { duration: 220, easing: 'ease-out' });
+    b?.animate([{ opacity: .55, transform: 'scale(1.06)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
   }
   let arme = '';
   function poserBloc(ins, n) {
