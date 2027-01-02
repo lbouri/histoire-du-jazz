@@ -330,7 +330,8 @@ input[type=range]::-moz-range-thumb{width:21px;height:21px;border-radius:50%;bac
 .fret.vise span{color:#14100c;background:#f0c35a;box-shadow:0 0 20px #f0c35a}
 .kit .vise{box-shadow:0 0 0 4px #f0c35a,0 0 30px #f0c35a}
 @media(max-width:599px){.lumiere .doigte{display:none}}
-@keyframes viser{from{filter:brightness(.86)}}
+/* pas de « filter » animé ici : le moteur de Safari plante en le redessinant sur les touches */
+@keyframes viser{from{opacity:.8}}
 #lumieres::backdrop{background:#000b}#lumieres h2{font:600 1.25rem Fr,Georgia,serif;margin:18px 0 9px}#lumieres .dedans>h2:first-child{margin-top:8px}
 .puces{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}.puces::-webkit-scrollbar{display:none}
 .puces button{flex:none;display:flex;align-items:center;gap:7px;height:44px;padding:0 13px;border-radius:13px;border:1px solid var(--bord);background:#ffffff08;font-weight:600;font-size:.86rem}

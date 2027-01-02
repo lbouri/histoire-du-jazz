@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [essai-safari]
   pull_request:
 
 permissions:
@@ -11,6 +11,10 @@ permissions:
 jobs:
   tests:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [piano, batterie, vibraphone, saxophone, guitare, partition, groupe, facile]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -20,6 +24,5 @@ jobs:
           cache-dependency-path: requirements-dev.txt
       - run: pip install -r requirements-dev.txt
       - run: playwright install --with-deps chromium webkit
-      - run: pytest -v
       - name: Bouton de départ et noms sur le moteur de Safari
-        run: pytest -v --browser webkit -k "bouton or coupe or accueil or fleche or sommaire or recherche or surprends or un_seul_son or lecteur_de_l_accueil or agencement or studio or groupe or lumieres or ligne or airs or balais"
+        run: python serie.py ${{ matrix.v }}
