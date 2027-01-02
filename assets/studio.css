@@ -43,7 +43,7 @@ main{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;min-heigh
 #partition:focus-visible{outline-offset:-3px}
 #feuille{position:relative;min-width:100%;--encre:#f4ecdc;--ligne:#f4ecdc47;--papier:#12100e;padding-bottom:58px}
 #feuille.creme{--encre:#2a1c10;--ligne:#2a1c1066;--papier:#f3ead7}
-.regle{position:sticky;top:0;z-index:4;display:flex;height:20px;background:var(--papier);color:var(--encre);font-size:.7rem}
+.regle{position:sticky;top:0;z-index:4;display:flex;height:var(--hr,20px);background:var(--papier);color:var(--encre);font-size:.7rem}
 .regle .coin{position:sticky;left:0;z-index:1;flex:none;width:var(--lt);background:var(--papier)}
 .regle div{position:relative;flex:none;cursor:pointer}
 .regle span{position:absolute;top:3px;padding-left:5px;opacity:.62}
@@ -75,7 +75,7 @@ main{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;min-heigh
 @keyframes naitre{from{transform:scale(2.6);opacity:0}}
 .curseur{position:absolute;top:24px;bottom:6px;border-radius:8px;pointer-events:none;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--i) 34%,transparent) 30% 70%,transparent);border-left:2px solid var(--i);animation:souffle 1.5s ease-in-out infinite alternate}
 @keyframes souffle{from{opacity:.55}}
-.tetelecture{display:none;position:absolute;z-index:2;left:0;top:20px;bottom:0;width:2px;background:var(--or);box-shadow:0 0 14px 3px #d9a44190;pointer-events:none}
+.tetelecture{display:none;position:absolute;z-index:2;left:0;top:var(--hr,20px);bottom:0;width:2px;background:var(--or);box-shadow:0 0 14px 3px #d9a44190;pointer-events:none}
 .lecture .tetelecture{display:block}
 #vide{position:absolute;inset:auto 0 10%;text-align:center;pointer-events:none;color:var(--doux)}
 #vide p:first-child{font:italic 400 1.3rem Fr,Georgia,serif;color:var(--clair)}
@@ -272,8 +272,45 @@ input[type=range]::-moz-range-thumb{width:21px;height:21px;border-radius:50%;bac
 .ligne{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-bottom:10px}.ligne label{display:flex;align-items:center;gap:10px}.ligne select{height:42px;min-width:150px;padding:0 28px 0 11px;border-radius:10px;border:1px solid var(--bord);background:#221b15}
 .case-a-cocher{display:flex!important;align-items:center;gap:10px!important;min-height:42px;cursor:pointer}.case-a-cocher input{width:21px;height:21px;accent-color:var(--or)}
 #apercu{margin-bottom:10px;max-height:190px;overflow:hidden;border-radius:12px;background:#fbf5e8;color:#1c130b;--ligne:#1c130b80;--encre:#1c130b;padding:8px 10px}#apercu:empty{display:none}#apercu .n,#apercu .lig{color:#1c130b!important;fill:#1c130b}#apercu .lig{fill:#1c130b!important}#apercu .zone{fill:none}#apercu .nom{font:600 13px In,sans-serif;fill:currentColor}#apercu .systeme{display:block;width:100%;height:auto}
+/* la grille d'accords, au-dessus de la partition */
+#feuille.grille{--hr:52px}
+.accord{position:absolute;bottom:2px;height:32px;padding:0 9px;border-radius:9px;text-align:left;font:600 1.02rem Fr,Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--encre)}
+.accord:hover{background:#d9a44133}
+.accord.la{background:#d9a441;color:#14100c}
+.accord.choisi{box-shadow:inset 0 0 0 2px #d9a441}
+.chiffre{font:600 15px Fr,Georgia,serif;fill:currentColor;stroke:none}
+/* le groupe : une colonne par instrument, un étage par niveau */
+.instruments .tous{color:#f0cf8a;border-color:#d9a44180;background:#3a2415}
+.instruments .tous svg{color:#d9a441;stroke-width:1.3}
+.instruments .tous[aria-selected=true]{background:var(--or);color:#14100c;border-color:var(--or)}.instruments .tous[aria-selected=true] svg{color:#14100c}
+.instruments .vivant::after{background:none;box-shadow:inset 0 0 0 2px var(--i)}
+#jeu.groupe,#jeu.accords{touch-action:manipulation}
+.blocs{flex:1;display:grid;grid-template:minmax(26px,.8fr) repeat(3,minmax(0,1fr))/auto repeat(7,minmax(0,1fr));gap:5px;min-width:0;padding-top:2px}
+.niveau{align-self:center;padding-right:3px;color:var(--doux);font:italic 400 .84rem Fr,Georgia,serif}
+.qui{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;border-radius:9px;color:var(--i);font-weight:600;font-size:.84rem}
+.qui span{overflow:hidden;text-overflow:ellipsis;color:var(--clair)}.qui svg{flex:none;width:22px;height:22px}
+.qui.moi{background:color-mix(in srgb,var(--i) 24%,transparent)}
+.bloc{display:flex;align-items:flex-end;justify-content:center;gap:3px;padding-bottom:9px;border-radius:12px;border:1px solid color-mix(in srgb,var(--i) 34%,transparent);background:color-mix(in srgb,var(--i) 9%,#14100d);transition:background .16s,box-shadow .2s}
+.bloc i{width:5px;border-radius:3px;height:28%;background:var(--i);opacity:.5}.bloc i:nth-child(2){height:42%}.bloc i:nth-child(3){height:56%}.bloc i:nth-child(4){height:70%}
+.bloc:hover{background:color-mix(in srgb,var(--i) 22%,#14100d)}
+.bloc.on{background:var(--i);border-color:var(--i);box-shadow:0 0 20px color-mix(in srgb,var(--i) 45%,transparent)}
+.bloc.on i{background:#14100c;opacity:.85}
+.petit[aria-pressed=true],.petit.plein{background:var(--or);color:#14100c}
+/* changer un accord */
+.chiffrage{flex:1;display:grid;grid-template-rows:6fr 5fr;gap:9px;min-width:0;padding-top:2px}
+.fonds,.qualites{display:grid;gap:5px;grid-auto-rows:1fr;min-height:0}.fonds{grid-template-columns:repeat(6,1fr)}.qualites{grid-template-columns:repeat(5,1fr)}
+.fonds button,.qualites button,.propositions button{min-width:0;border-radius:11px;border:1px solid var(--bord);background:#ffffff0d;font-weight:600;overflow:hidden}
+.fonds button{font:600 1.08rem Fr,Georgia,serif}.qualites button{font-size:.76rem;line-height:1.1;padding:0 3px}
+.propositions{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:9px;padding-top:4px}.propositions button{border-radius:20px;border:2px solid #d9a44160;background:#3a2415;font:600 1.12rem Fr,Georgia,serif}
+.accords [aria-pressed=true]{background:var(--or)!important;color:#14100c}
+.accords .jeu-tete{justify-content:flex-end}
+.tours{display:flex;align-items:center;justify-content:space-between;gap:10px;grid-column:1/-1;min-height:46px}.tours select{height:40px;padding:0 26px 0 11px;border-radius:10px;border:1px solid var(--bord);background:#221b15}
+@media(min-width:900px){.fonds{grid-template-columns:repeat(12,1fr)}.qualites{grid-template-columns:repeat(9,1fr)}.chiffrage{grid-template-rows:1fr 1fr}.propositions{grid-template-columns:repeat(8,1fr)}.qualites button{font-size:.88rem}}
+@media(max-width:699px){.qui span{display:none}.qui.moi span{display:block;font-size:.72rem}.qui.moi svg{display:none}body:not(.facile) .groupe .conseil,body:not(.facile) .groupe #tourner span{display:none}.groupe .jeu-tete select{flex:1}.niveau{font-size:.76rem}.blocs{gap:4px}.bloc{padding-bottom:6px}}
 @media(max-width:699px){#b-mode{padding:0 11px;font-size:.8rem;height:36px}.haut-page{gap:5px}#titre{padding:0 6px}.petit{padding:0 10px;font-size:.78rem}.conseil{font-size:.93rem}.transport #boucle,.transport #metro{order:2}.transport #annuler{margin-left:0}#accord{width:112px}#gamme{width:96px}#son{width:112px}.kit button{font-size:.6rem}.logo span{display:none}.transport{gap:5px;padding-inline:8px}.tempo button{width:32px}.tempo output{min-width:66px}.rond{width:39px;height:39px}.notes .ecrire span{display:none}.notes .ecrire{padding:0 11px}.instruments button{padding:0 12px}#jeu{height:clamp(150px,33vh,250px);height:clamp(150px,33dvh,250px)}.decaler button{width:38px}.vue{padding:0 6px;font-size:.76rem}}
 @media(max-height:620px){.instruments button{height:38px}.notes button,.intensite{height:38px}.transport,.notes{padding-block:2px}.jouer{width:44px;height:44px}.haut-page{padding-block:2px}#scene{margin:2px 0}}
+@media(max-width:360px){.qualites button{font-size:.62rem;padding:0 1px}}
+@media(max-height:460px){.qui:not(.moi) span{display:none}}
 /* téléphone couché : on garde la partition et l'instrument, le reste se serre */
 @media(max-height:460px){.facile main{grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(0,1.2fr)!important}.facile #jeu{height:auto!important}body{grid-template:minmax(0,1fr)/minmax(0,1fr)}.haut-page{display:none}main{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) minmax(0,1fr)}.transport{grid-area:1/1}.instruments{grid-area:1/2}.instruments span{display:none}.notes{grid-area:3/1}#scene{grid-area:2/1}#jeu{grid-area:2/2/4/3;height:auto}}
 @media(min-width:1180px){body.panneau{grid-template-columns:minmax(0,1fr) 380px}body.panneau #reglages{position:static;grid-area:1/2/3/3;width:auto;box-shadow:none}body.panneau .haut-page,body.panneau main{grid-column:1}.transport,.notes,.haut-page{padding-inline:18px}#jeu{padding:0 18px 16px}.instruments{padding-inline:18px}}

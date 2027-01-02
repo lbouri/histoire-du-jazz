@@ -1,7 +1,7 @@
 /* Le studio : jouer, écrire, superposer, réécouter. Tout reste dans ce navigateur. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const A = SonStudio, P = Partition, T = A.T, calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const A = SonStudio, P = Partition, G = Groupe, T = A.T, calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const borne = (v, a, b) => Math.min(b, Math.max(a, v));
   const el = (nom, props = {}, ...enfants) => { const e = Object.assign(document.createElement(nom), props); e.append(...enfants); return e; };
 
@@ -26,8 +26,8 @@
 
   /* ---------- morceau ---------- */
   function neuf(base = {}) {
-    const m = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), titre: '', tempo: 120, swing: 60, metre: 4, mesures: 8, cle: 0, gamme: '', ambiance: 'club', volume: .8, papier: 'nuit', noms: false, style: '', palette: [], zoom: innerWidth < 700 ? 1 : 1.15, actif: 'piano', pistes: {} };
-    for (const [k, i] of Object.entries(INS)) m.pistes[k] = { vol: .85, pan: { piano: -.15, guitare: .25, vibraphone: .3, saxophone: .05, trompette: -.05 }[k] || 0, muet: false, solo: false, c: i.c, son: '', notes: [] };
+    const m = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), titre: '', tempo: 120, swing: 60, metre: 4, mesures: 8, cle: 0, gamme: '', ambiance: 'club', volume: .8, papier: 'nuit', noms: false, style: '', palette: [], accords: [], allure: 'swing', tourne: false, graine: Math.floor(Math.random() * 1e6), tour: 0, zoom: innerWidth < 700 ? 1 : 1.15, actif: 'piano', pistes: {} };
+    for (const [k, i] of Object.entries(INS)) m.pistes[k] = { vol: .85, pan: { piano: -.15, guitare: .25, vibraphone: .3, saxophone: .05, trompette: -.05 }[k] || 0, muet: false, solo: false, c: i.c, son: '', bloc: 0, notes: [] };
     return Object.assign(m, base);
   }
   /* tout ce qui vient d'un lien ou de la mémoire du navigateur est relu et borné, champ par champ */
@@ -51,6 +51,11 @@
     m.palette = Array.isArray(x.palette) ? [...new Set(x.palette.filter(p => Number.isInteger(p) && p >= 0 && p < 12))] : [];
     if (m.palette.length < 5) m.palette = [];
     m.actif = un(x.actif, Object.keys(INS), 'piano');
+    m.accords = (Array.isArray(x.accords) ? x.accords.slice(0, 64) : []).map(b => (Array.isArray(b) ? b.slice(0, 2) : []).filter(c => Number.isInteger(c?.f) && c.f >= 0 && c.f < 12 && Object.hasOwn(G.QUALITES, c.q)).map(c => ({ f: c.f, q: String(c.q) }))).filter(b => b.length);
+    m.allure = un(x.allure, Object.keys(G.ALLURES), 'swing');
+    m.tourne = !!x.tourne;
+    m.graine = Math.round(nb(x.graine, 0, 1e6, m.graine));
+    m.tour = Math.round(nb(x.tour, 0, 1e6, 0));
     let reste = 6000;
     for (const k of Object.keys(INS)) {
       const a = x.pistes?.[k], p = m.pistes[k];
@@ -58,18 +63,21 @@
       p.vol = nb(a.vol, 0, 1.2, p.vol); p.pan = nb(a.pan, -1, 1, p.pan); p.muet = !!a.muet; p.solo = !!a.solo;
       if (/^#[0-9a-f]{6}$/i.test(a.c)) p.c = a.c;
       p.son = k === 'trompette' && a.son === 'sourdine' ? 'sourdine' : '';
-      for (const n of Array.isArray(a.notes) ? a.notes : []) {
+      p.bloc = un(a.bloc, [0, 1, 2, 3], 0);
+      for (const n of !p.bloc && Array.isArray(a.notes) ? a.notes : []) {
         if (reste-- <= 0) break;
         const h = k === 'batterie' ? un(n?.p, Object.keys(FUTS), null) : Number.isInteger(n?.p) && n.p >= INS[k].bas && n.p <= INS[k].haut ? n.p : null;
         if (h === null || !Number.isInteger(n.t) || n.t < 0 || n.t >= 64 * 60) continue;
         p.notes.push({ t: n.t, d: Math.round(nb(n.d, 1, 240, 12)), p: h, v: nb(n.v, .05, 1, .6) });
       }
     }
+    /* les parties du groupe ne voyagent pas : elles se réinventent à l'identique */
+    for (const k of G.vivants(m)) m.pistes[k].notes = G.notes(m, k);
     return m;
   }
 
   const CLE = 'jazz-compositions';
-  let biblio = [], m, passe = [], futur = [], curseur = 0, choix = null, ecrire = true, duree = 12, pointe = false, triolet = false, superposer = false, enreg = false, boucle = false, metro = false, intensite = .6, accord = '', dernier = null, facile = false, prise = null;
+  let biblio = [], m, passe = [], futur = [], curseur = 0, choix = null, ecrire = true, duree = 12, pointe = false, triolet = false, superposer = false, enreg = false, boucle = false, metro = false, intensite = .6, accord = '', dernier = null, vue = '', facile = false, prise = null;
   function lireBiblio() {
     try { const b = JSON.parse(localStorage.getItem(CLE)); biblio = Array.isArray(b?.liste) ? b.liste.slice(0, 60).map(relire) : []; return biblio.find(x => x.id === b.courant); } catch { return null; }
   }
@@ -89,16 +97,20 @@
   function dire(t, long = 2600) { const o = $('#mot'); o.textContent = t; o.classList.add('vu'); clearTimeout(parle); parle = setTimeout(() => o.classList.remove('vu'), long); }
 
   /* ---------- annuler, rétablir ---------- */
-  const photo = () => JSON.stringify(Object.fromEntries(Object.entries(m.pistes).map(([k, p]) => [k, p.notes]))) + '|' + m.mesures + '|' + curseur;
+  const MEMOIRE = ['mesures', 'accords', 'allure', 'tourne', 'graine', 'tour', 'swing'];
+  const photo = () => JSON.stringify({ n: Object.fromEntries(Object.entries(m.pistes).map(([k, p]) => [k, [p.bloc, p.bloc ? [] : p.notes]])), m: MEMOIRE.map(k => m[k]), c: curseur });
   function avantChange() { passe.push(photo()); if (passe.length > 80) passe.shift(); futur = []; }
   function revenir(de, vers) {
     if (!de.length) return;
     vers.push(photo());
-    const [n, mes, c] = de.pop().split('|'), notes = JSON.parse(n);
-    for (const k of Object.keys(INS)) m.pistes[k].notes = notes[k];
-    m.mesures = +mes; curseur = +c; dernier = null;
+    const x = JSON.parse(de.pop());
+    if (A.lecture.en && x.m[0] !== m.mesures) stop();
+    for (const k of Object.keys(INS)) [m.pistes[k].bloc, m.pistes[k].notes] = x.n[k];
+    MEMOIRE.forEach((k, i) => { m[k] = x.m[i]; });
+    curseur = x.c; dernier = null; signature = '';
     choisir(null);
     change();
+    if (vue) afficherJeu();
   }
 
   /* ---------- partition à l'écran ---------- */
@@ -109,14 +121,35 @@
   const pas = () => triolet ? 4 : Math.round(duree * (pointe ? 1.5 : 1));
   const grille = () => triolet ? 4 : duree >= 12 ? 12 : duree;
 
+  /* le groupe réécrit ses parties dès que la grille, les blocs ou le tour changent */
+  let signature = '', segs = [];
+  function accorderGroupe() {
+    const l = G.vivants(m), s = JSON.stringify([m.id, m.accords, m.allure, m.tourne, m.graine, m.tour, m.mesures, m.metre, l.map(k => k + m.pistes[k].bloc)]);
+    if (s === signature) return;
+    signature = s;
+    segs = G.segments(m);
+    for (const k of l) m.pistes[k].notes = G.notes(m, k);
+    if (choix && m.pistes[choix.ins].bloc) choisir(null);
+  }
+  /* toucher à une partie du groupe, c'est la prendre à son compte : elle ne varie plus */
+  function reprendre(ins) {
+    const p = m.pistes[ins];
+    if (!p.bloc) return;
+    p.bloc = 0;
+    dire('À vous : la partie de ' + INS[ins].nom.toLowerCase() + ' ne varie plus.');
+  }
+  const lireAccords = () => segs.map(s => { const t = P.accord(s, m.cle), x = s.i ? rep.x(s.t) - 6 : s.k * rep.L; return `<button type="button" class="accord" data-k="${s.k}" data-i="${s.i}" data-t="${s.t}" style="left:${x.toFixed(1)}px;max-width:${(rep.L / (s.d < m.metre * T ? 2 : 1) - 4).toFixed(0)}px" aria-label="Mesure ${s.k + 1} : ${t}. Changer l’accord">${t}</button>`; }).join('');
+
   function dessiner() {
+    accorderGroupe();
     P.options.noms = m.noms || facile;
     P.options.couleurs = facile ? couleursNotes() : null;
     rep = P.repere(m, ech());
     const lt = P.largeurTete(m), lg = m.mesures * rep.L + 2, ins = visibles();
     feuille.style.width = lt + lg + 40 + 'px';
     feuille.style.setProperty('--lt', lt + 'px');
-    let h = `<div class="regle"><i class="coin"></i><div style="width:${lg}px">${Array.from({ length: m.mesures }, (_, k) => `<span style="left:${(k * rep.L).toFixed(1)}px">${k + 1}</span>`).join('')}</div></div>`;
+    let h = `<div class="regle"><i class="coin"></i><div style="width:${lg}px">${Array.from({ length: m.mesures }, (_, k) => `<span style="left:${(k * rep.L).toFixed(1)}px">${k + 1}</span>`).join('')}${lireAccords()}</div></div>`;
+    feuille.classList.toggle('grille', segs.length > 0);
     for (const k of ins) {
       const H = P.hauteur(k), p = m.pistes[k], solo = Object.values(m.pistes).some(x => x.solo);
       h += `<div class="rang${k === m.actif ? ' actif' : ''}${(solo ? !p.solo : p.muet) ? ' muet' : ''}" data-ins="${k}" style="--i:${p.c};height:${H}px"><div class="tete"><button type="button" data-aller="${k}">${INS[k].nom}</button><svg width="${lt}" height="${H}" aria-hidden="true">${P.tete(m, k)}</svg></div><svg class="portee" width="${lg}" height="${H}" role="img" aria-label="${INS[k].nom}, ${p.notes.length} notes">${P.rangee(m, k, ech())}</svg></div>`;
@@ -132,6 +165,7 @@
     $('#vide').hidden = aDesNotes(m) || enreg || facile;
     placerCurseur();
     marquerChoix();
+    marquerAccord();
   }
   function placerCurseur() {
     $$('.curseur', feuille).forEach(c => c.remove());
@@ -146,7 +180,7 @@
     const x = P.largeurTete(m) + rep.x(Math.min(t, A.longueur(m) - 1)), a = vitre.scrollLeft, l = vitre.clientWidth;
     if (x < a + P.largeurTete(m) + 10 || x > a + l * .82) vitre.scrollTo({ left: Math.max(0, x - l * .45), behavior: doux && !calme ? 'smooth' : 'instant' });
     const r = $(`.rang[data-ins="${m.actif}"]`, feuille);
-    if (r && (r.offsetTop < vitre.scrollTop + 16 || r.offsetTop + r.offsetHeight > vitre.scrollTop + vitre.clientHeight)) vitre.scrollTo({ top: r.offsetTop - 20, behavior: 'instant', left: undefined });
+    if (r && (r.offsetTop < vitre.scrollTop + (segs.length ? 46 : 16) || r.offsetTop + r.offsetHeight > vitre.scrollTop + vitre.clientHeight)) vitre.scrollTo({ top: r.offsetTop - (segs.length ? 50 : 20), behavior: 'instant', left: undefined });
   }
   function change() {
     A.lecture.sale = true;
@@ -178,7 +212,7 @@
       if (brut < -g) return null;
       const total = A.longueur(m), t = Math.round(A.droit(Math.max(0, brut), m.swing) / g) * g, tt = t >= total ? (boucle ? t % total : null) : t;
       if (tt === null) return null;
-      if (facile) nouvellePrise(ins, tt);
+      if (facile) nouvellePrise(ins, tt); else reprendre(ins);
       const notes = hauteurs.map(p => poser(ins, p, tt, g, intensite));
       notes.forEach(n => (A.lecture.tus ||= new Set()).add(n));
       change();
@@ -188,6 +222,7 @@
     const t = ensemble && dernier ? dernier.t : curseur;
     if (!rallonger(t)) { dire('64 mesures : la partition est pleine.'); return null; }
     if (!(ensemble && dernier)) avantChange();
+    reprendre(ins);
     const notes = hauteurs.map(p => poser(ins, p, t, pas(), intensite));
     dernier = { ins, t, quand: ensemble && dernier ? dernier.quand : maintenant };
     curseur = superposer ? t : t + pas();
@@ -260,6 +295,9 @@
     let de = Math.floor((avecEnreg ? curseur : curseur >= Math.min(fin, A.longueur(m)) ? 0 : curseur) / M) * M;
     if (de >= A.longueur(m)) de = 0;
     enreg = avecEnreg;
+    /* réécouter, c'est déjà un autre tour */
+    if (!enreg && G.vivants(m).length && entendu === m.id + m.tour) { m.tour++; accorderGroupe(); if (vue) afficherJeu(); }
+    entendu = m.id + m.tour;
     if (enreg) avantChange();
     curseurAvant = de;
     /* hors boucle, on s'arrête après la dernière mesure écrite */
@@ -269,9 +307,10 @@
     dernier = null;
     dessiner();
     etats();
+    if (facile && !vue) conseil();
     requestAnimationFrame(suivre);
   }
-  let curseurAvant = 0;
+  let curseurAvant = 0, entendu = '';
   function stop() {
     const t = A.lecture.en ? Math.max(0, A.position().t) : 0, faisait = enreg;
     A.arreter();
@@ -293,10 +332,14 @@
     const { brut, t } = A.position(), tl = $('.tetelecture', feuille), lt = P.largeurTete(m), x = lt + rep.x(brut < 0 ? L.base : t);
     $('#compte').textContent = '';
     if (enreg && A.temps < L.depart) $('#compte').textContent = Math.max(1, m.metre - Math.ceil((L.depart - A.temps) / (A.secondes(m) * T)) + 1);
-    if (facile) eclairer(Math.floor(t / (m.metre * T)));
+    const tour = L.premier + Math.floor(Math.max(0, brut) / L.bout);
+    if (tour !== m.tour && G.vivants(m).length) { m.tour = tour; entendu = m.id + tour; dessiner(); if (vue === 'groupe') afficherJeu(); requestAnimationFrame(suivre); return; }
+    if (facile) eclairer(Math.floor(t / (m.metre * T)), t);
+    marquerAccord(t);
     if (tl) tl.style.transform = `translateX(${x.toFixed(1)}px)`;
     const l = vitre.clientWidth, but = Math.max(0, x - lt - (l - lt) * .38);
     if (Math.abs(vitre.scrollLeft - but) > l * 1.2) vitre.scrollLeft = but; else vitre.scrollLeft += (but - vitre.scrollLeft) * (calme ? 1 : .14);
+    const frappes = new Set();
     while (L.file.length && L.file[0].q <= A.temps) {
       const { e, d } = L.file.shift(), ms = Math.max(110, d * 1000 - 30);
       for (const g of index[e.ins]?.get(e.n.t) || []) {
@@ -305,7 +348,9 @@
         if (e.n.v > .3) { const r = g.getBoundingClientRect(), v = vitre.getBoundingClientRect(); if (r.left > v.left + lt && r.right < v.right && r.top > v.top - 10 && r.bottom < v.bottom + 20) etincelles(r.left + 12, r.top + r.height / 2, m.pistes[e.ins].c, 3 + Math.round(e.n.v * 4)); }
       }
       if (e.ins === m.actif && !tenues.size) allumer(e.ins, e.n.p, Math.min(ms, 420));
+      frappes.add(e.ins);
     }
+    if (vue === 'groupe') frappes.forEach(battre);
     requestAnimationFrame(suivre);
   }
 
@@ -336,6 +381,7 @@
     if (!choix) return false;
     const l = m.pistes[choix.ins].notes, n = l[choix.i];
     avantChange();
+    reprendre(choix.ins);
     f(n, l);
     l.sort((a, b) => a.t - b.t || (a.p > b.p ? 1 : -1));
     const i = l.indexOf(n), ins = choix.ins;
@@ -349,7 +395,9 @@
 
   vitre.addEventListener('click', e => {
     const aller = e.target.closest('[data-aller]');
-    if (aller) { activer(aller.dataset.aller); return; }
+    if (aller) { vue = ''; activer(aller.dataset.aller); return; }
+    const ac = e.target.closest('.accord');
+    if (ac) { ouvrirAccord(+ac.dataset.k, +ac.dataset.i); return; }
     const r = e.target.closest('.rang');
     if (!r) { const g = e.target.closest('.regle div'); if (g && !A.lecture.en) { curseur = Math.floor(rep.t(e.clientX - g.getBoundingClientRect().left) / (m.metre * T)) * m.metre * T; choisir(null); placerCurseur(); } return; }
     const ins = r.dataset.ins, g = e.target.closest('.n');
@@ -394,8 +442,8 @@
     relacherTout();
     m.actif = ins;
     /* chaque piste reprend là où elle s'arrête : un nouvel instrument se pose donc dès le début */
-    if (!ici && !A.lecture.en) curseur = Math.max(0, ...m.pistes[ins].notes.map(n => n.t + n.d));
-    if (!ici && !A.lecture.en) rallonger(curseur);
+    if (!ici && !A.lecture.en) curseur = m.pistes[ins].bloc ? 0 : Math.max(0, ...m.pistes[ins].notes.map(n => n.t + n.d));
+    if (!ici && !A.lecture.en && !facile) rallonger(curseur);
     dernier = null;
     if (choix && choix.ins !== ins) choisir(null);
     afficherJeu();
@@ -413,6 +461,7 @@
   function afficherJeu() {
     const ins = m.actif, i = INS[ins], L = jeu.clientWidth || innerWidth, c = m.pistes[ins].c;
     jeu.style.setProperty('--i', c);
+    if (vue) { vue === 'groupe' ? afficherGroupe() : afficherAccord(); return; }
     jeu.className = i.genre + (i.lames ? ' lames' : '') + ' ' + ins;
     let tete = '', corps = '';
     if (facile) { afficherFacile(ins, i); return; }
@@ -607,11 +656,17 @@
       b.style.setProperty('--i', p.c);
       b.dataset.ins = k;
       b.setAttribute('role', 'tab');
-      b.setAttribute('aria-selected', k === m.actif);
+      b.setAttribute('aria-selected', !vue && k === m.actif);
       b.classList.toggle('plein', p.notes.length > 0);
+      b.classList.toggle('vivant', p.bloc > 0);
       b.classList.toggle('muet', p.muet);
       return b;
     }));
+    const gr = el('button', { type: 'button', className: 'tous', innerHTML: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="4" width="4.500" height="4.500" rx="1.200"/><rect class="p" x="9.800" y="4" width="4.500" height="4.500" rx="1.200"/><rect x="16" y="4" width="4.500" height="4.500" rx="1.200"/><rect class="p" x="3.500" y="10" width="4.500" height="4.500" rx="1.200"/><rect x="9.800" y="10" width="4.500" height="4.500" rx="1.200"/><rect x="16" y="10" width="4.500" height="4.500" rx="1.200"/><rect x="3.500" y="16" width="4.500" height="4.500" rx="1.200"/><rect x="9.800" y="16" width="4.500" height="4.500" rx="1.200"/><rect class="p" x="16" y="16" width="4.500" height="4.500" rx="1.200"/></svg><span>Le groupe</span>' });
+    gr.dataset.groupe = '';
+    gr.setAttribute('role', 'tab');
+    gr.setAttribute('aria-selected', !!vue);
+    $('#instruments').prepend(gr);
     $('#tempo b').textContent = m.tempo;
     $('#tempo small').textContent = TEMPOS.find(x => m.tempo < x[0])[1];
     $('#lire').classList.toggle('on', A.lecture.en && !enreg);
@@ -655,7 +710,7 @@
   }
 
   const clic = (s, f) => $(s).addEventListener('click', f);
-  $('#instruments').addEventListener('click', e => { const b = e.target.closest('[data-ins]'); if (b && b.dataset.ins !== m.actif) activer(b.dataset.ins); });
+  $('#instruments').addEventListener('click', e => { if (e.target.closest('[data-groupe]')) { montrer('groupe'); return; } const b = e.target.closest('[data-ins]'); if (b && (vue || b.dataset.ins !== m.actif)) { const ici = b.dataset.ins === m.actif; vue = ''; activer(b.dataset.ins, ici); } });
   clic('#lire', () => A.lecture.en ? stop() : lire());
   clic('#enregistrer', () => A.lecture.en ? stop() : lire(true));
   clic('#debut', () => { if (A.lecture.en) { stop(); } curseur = 0; dernier = null; choisir(null); placerCurseur(); vitre.scrollTo({ left: 0, behavior: calme ? 'instant' : 'smooth' }); });
@@ -675,12 +730,13 @@
     const l = m.pistes[m.actif].notes, t = Math.max(-1, ...l.filter(n => n.t < curseur).map(n => n.t));
     if (t < 0) { dire('Rien à effacer avant le curseur.'); return; }
     avantChange();
+    reprendre(m.actif);
     m.pistes[m.actif].notes = l.filter(n => n.t !== t);
     curseur = t; dernier = null;
     change(); voir(t);
   });
   $('#intensite').addEventListener('input', e => { intensite = e.target.value / 100; if (choix) m.pistes[choix.ins].notes[choix.i].v = intensite; etats(); });
-  $('#intensite').addEventListener('change', () => { if (choix) { const n = m.pistes[choix.ins].notes[choix.i]; change(); ecouter(choix.ins, n); } });
+  $('#intensite').addEventListener('change', () => { if (choix) { const n = m.pistes[choix.ins].notes[choix.i]; reprendre(choix.ins); change(); ecouter(choix.ins, n); } });
   for (const b of $$('[data-zoom]')) b.addEventListener('click', () => { m.zoom = borne(m.zoom * (b.dataset.zoom > 0 ? 1.2 : 1 / 1.2), .6, 2.4); dessiner(); voir(curseur, false); garder(); });
   const tempo = v => { A.rebaser(() => { m.tempo = borne(Math.round(v), 40, 280); }); etats(); garder(); };
   for (const b of $$('[data-tempo]')) b.addEventListener('click', () => tempo(m.tempo + +b.dataset.tempo));
@@ -722,7 +778,7 @@
     return new Uint8Array(await new Blob(o).arrayBuffer());
   }
   async function lien() {
-    const x = { ...m, id: undefined, zoom: undefined, pistes: Object.fromEntries(Object.entries(m.pistes).filter(([, p]) => p.notes.length)) }, b = new TextEncoder().encode(JSON.stringify(x));
+    const x = { ...m, id: undefined, zoom: undefined, pistes: Object.fromEntries(Object.entries(m.pistes).filter(([, p]) => p.notes.length || p.bloc).map(([k, p]) => [k, p.bloc ? { ...p, notes: [] } : p])) }, b = new TextEncoder().encode(JSON.stringify(x));
     const z = window.CompressionStream ? 'z' + base64Long(await passer(b, new CompressionStream('deflate-raw'))) : 'j' + base64Long(b);
     return location.origin + location.pathname + '#m=' + z;
   }
@@ -757,10 +813,10 @@
   clic('#x-wav', seulement(async () => {
     const b = $('#x-wav'), s = $('span', b), t = s.textContent;
     b.disabled = true; s.textContent = 'Préparation du son…';
-    try { await donner(A.wav(await A.rendre(m)), nomFichier('wav')); } catch { direIci('Le son n’a pas pu être préparé.'); }
+    try { await donner(A.wav(await A.rendre(deroule())), nomFichier('wav')); } catch { direIci('Le son n’a pas pu être préparé.'); }
     b.disabled = false; s.textContent = t;
   }));
-  clic('#x-midi', seulement(() => donner(A.midi(m), nomFichier('mid'))));
+  clic('#x-midi', seulement(() => donner(A.midi(deroule()), nomFichier('mid'))));
   clic('#x-pdf', seulement(() => {
     P.options.noms = $('#x-noms').checked; P.options.couleurs = null;
     const h = el('header', {}, el('h1', { textContent: m.titre || 'Sans titre' }), el('p', { textContent: `♩ = ${m.tempo}${m.swing > 9 ? ' · swing' : ''}` }));
@@ -775,9 +831,9 @@
     if (Date.now() - sur > 4000) { sur = Date.now(); dire('Touchez encore une fois pour tout effacer.'); return; }
     if (A.lecture.en) stop();
     avantChange();
-    for (const p of Object.values(m.pistes)) p.notes = [];
-    curseur = 0; dernier = null; sur = 0;
-    choisir(null); change(); dire('Effacé. La flèche « Annuler » peut encore tout ramener.');
+    for (const p of Object.values(m.pistes)) { p.notes = []; p.bloc = 0; }
+    m.tourne = false; curseur = 0; dernier = null; sur = 0;
+    choisir(null); change(); if (vue) afficherJeu(); dire('Effacé. La flèche « Annuler » peut encore tout ramener.');
   });
   if (navigator.requestMIDIAccess) {
     $('#x-clavier').hidden = false;
@@ -803,10 +859,10 @@
   function ouvrirMorceau(x) {
     if (A.lecture.en) stop();
     sauver();
-    m = x; passe = []; futur = []; curseur = 0; dernier = null; choix = null;
+    m = x; passe = []; futur = []; signature = ''; entendu = ''; if (vue === 'accord') vue = 'groupe'; curseur = 0; dernier = null; choix = null;
     $('#retouche').hidden = true;
     for (const k of Object.keys(vues)) delete vues[k];
-    afficherJeu(); mixage(); change();
+    accorderGroupe(); afficherJeu(); mixage(); change();
     montrerOnglet();
     vitre.scrollTo(0, 0);
     voir(0, false);
@@ -820,13 +876,15 @@
       b.addEventListener('click', () => {
         const d = i.faire?.(), x = neuf({ style: i.faire ? i.nom : '' });
         if (d) {
-          const { pistes, sons, ...r } = d;
+          const { blocs, sons, ...r } = d;
           Object.assign(x, r);
-          for (const [q, notes] of Object.entries(pistes)) x.pistes[q].notes = notes.sort((a, b) => a.t - b.t);
+          for (const [q, n] of Object.entries(blocs)) x.pistes[q].bloc = n;
           for (const [q, s] of Object.entries(sons || {})) x.pistes[q].son = s;
         }
         $('#morceaux').close();
+        vue = '';
         ouvrirMorceau(x);
+        if (d && !facile) { boucle = true; etats(); }
         if (d && facile) { boucle = false; lire(); }
         else if (d) dire('À vous : touchez ▶ pour écouter, puis ajoutez votre ' + INS[x.actif].nom.toLowerCase() + '.', 4200);
       });
@@ -867,6 +925,7 @@
     const l = Object.keys(INS).filter(k => m.pistes[k].notes.length);
     $('#x-quoi').replaceChildren(el('option', { value: '', textContent: 'Tout le groupe' }), ...l.map(k => el('option', { value: k, textContent: INS[k].nom + ' seul' + (/e$/.test(INS[k].nom) && k !== 'vibraphone' && k !== 'saxophone' ? 'e' : '') })));
     $('#x-noms').checked = m.noms || facile;
+    $('.tours').hidden = !G.vivants(m).length;
     apercu();
     $('#garder').showModal();
   }
@@ -934,11 +993,12 @@
   }
   /* les pastilles de l'accord du moment brillent */
   let mesureEclairee = -1;
-  function eclairer(k) {
-    if (k === mesureEclairee) return;
-    mesureEclairee = k;
+  function eclairer(k, t = k * m.metre * T) {
+    const la = segs.length && k >= 0 ? G.auTemps(segs, t) : null, cle = la ? la.t : k;
+    if (cle === mesureEclairee) return;
+    mesureEclairee = cle;
     const M = m.metre * T, dans = (ins, fin) => m.pistes[ins].notes.filter(n => n.t >= k * M && n.t < k * M + fin).map(n => n.p % 12);
-    const guide = ['piano', 'guitare'].filter(x => x !== m.actif).flatMap(x => dans(x, M)), notes = new Set(guide.length ? guide : m.actif === 'contrebasse' ? [] : dans('contrebasse', M * .7));
+    const guide = ['piano', 'guitare'].filter(x => x !== m.actif).flatMap(x => dans(x, M)), notes = new Set(la ? G.tons(la) : guide.length ? guide : m.actif === 'contrebasse' ? [] : dans('contrebasse', M * .7));
     /* si l'accord n'a aucune note commune avec les pastilles, la note de base du style convient toujours */
     if (!palette().some(p => notes.has(p))) notes.add(palette()[0]);
     $$('#jeu .pastilles [data-p]').forEach(b => b.classList.toggle('brille', notes.has(+b.dataset.p % 12)));
@@ -946,7 +1006,7 @@
   /* une prise par tour de boucle : « Retirer » enlève la dernière ; une mesure rejouée remplace l'ancienne */
   function nouvellePrise(ins, t) {
     const tour = A.lecture.tour, M = m.metre * T, k = Math.floor(t / M);
-    if (!prise || prise.tour !== tour || prise.ins !== ins) { avantChange(); prise = { tour, ins, mesures: new Set() }; }
+    if (!prise || prise.tour !== tour || prise.ins !== ins) { avantChange(); reprendre(ins); prise = { tour, ins, mesures: new Set() }; }
     if (ins !== 'batterie' && !prise.mesures.has(k)) m.pistes[ins].notes = m.pistes[ins].notes.filter(n => Math.floor(n.t / M) !== k || (A.lecture.tus && A.lecture.tus.has(n)));
     prise.mesures.add(k);
     setTimeout(conseil);
@@ -957,6 +1017,7 @@
     const ins = m.actif, M = m.metre * T, hasard = l => l[Math.floor(Math.random() * l.length)];
     if (!aDesNotes(m)) { ouvrirListe(); return; }
     avantChange();
+    reprendre(ins);
     prise = null;
     const blocs = Array.from({ length: Math.ceil(m.mesures / 2) }, (_, k) => k * 2), libre = blocs.find(k => !m.pistes[ins].notes.some(n => n.t >= k * M && n.t < (k + 2) * M)), de = ins === 'batterie' ? hasard(blocs) : libre ?? hasard(blocs);
     if (ins === 'batterie') {
@@ -985,12 +1046,165 @@
     conseil();
     if (!A.lecture.en) { curseur = de * M; lire(); }
   }
+
+  /* ---------- le groupe ----------
+     Un bloc par instrument : calme, balance ou solo. On allume, on éteint, même pendant que ça joue. */
+  const deroule = () => G.vivants(m).length ? G.derouler(m, Math.max(1, Math.min(+$('#x-tours').value, Math.floor(360 / (A.longueur(m) * A.secondes(m))) || 1))) : m;
+  function montrer(v) {
+    relacherTout();
+    vue = v;
+    choisir(null);
+    afficherJeu(); etats(); montrerOnglet();
+  }
+  const DE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><circle class="p" cx="8.500" cy="8.500" r="1.600"/><circle class="p" cx="12" cy="12" r="1.600"/><circle class="p" cx="15.500" cy="15.500" r="1.600"/></svg>';
+  function formation() {
+    const n = Object.values(m.pistes).filter(p => p.notes.length || p.bloc).length, s = G.soliste(m);
+    return !n ? 'Touchez un bloc : il joue.' : G.FORMATIONS[n] + (s ? ' · solo de ' + INS[s].nom.toLowerCase() : '');
+  }
+  const nomGrille = () => { const s = JSON.stringify(m.accords); return Object.keys(G.GRILLES).find(k => JSON.stringify(G.grille(k, m.cle)) === s) || ''; };
+  function afficherGroupe() {
+    jeu.className = 'groupe';
+    const g = nomGrille(), opt = (l, v) => l.map(([k, nom]) => `<option value="${k}"${k === v ? ' selected' : ''}>${nom}</option>`).join('');
+    const choixLibres = facile ? '' : `<select id="g-allure" aria-label="Façon de jouer">${opt(Object.entries(G.ALLURES).map(([k, x]) => [k, x.nom]), m.allure)}</select><select id="g-grille" aria-label="Grille d’accords">${opt([...(g ? [] : [['', m.accords.length ? 'Ma grille' : 'Accords…']]), ...Object.entries(G.GRILLES).map(([k, [nom]]) => [k, nom]), ...(m.accords.length ? [['-', 'Sans accords']] : [])], g)}</select>`;
+    const ligne = n => `<b class="niveau">${G.NIVEAUX[n]}</b>` + G.ORDRE.map(k => { const p = m.pistes[k], on = G.niveau(m, k) === n; return `<button type="button" class="bloc n${n}${on ? ' on' : ''}" data-bloc="${n}" data-de="${k}" style="--i:${p.c}" aria-pressed="${on}" aria-label="${INS[k].nom} : ${G.NIVEAUX[n].toLowerCase()}">${'<i></i>'.repeat(n + 1)}</button>`; }).join('');
+    jeu.innerHTML = `<div class="jeu-tete">${choixLibres}<p class="conseil">${formation()}</p><button type="button" class="petit" id="tourner" aria-pressed="${m.tourne}" title="À chaque tour, le solo passe au suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v4.500h-4.500"/></svg><span>Chacun son tour</span></button><button type="button" class="petit" id="surprise" aria-label="${facile ? 'Surprise : un autre groupe' : 'Une autre version'}">${DE}</button></div>`
+      + `<div class="corps"><div class="blocs"><b></b>${G.ORDRE.map(k => `<button type="button" class="qui${!m.pistes[k].bloc && m.pistes[k].notes.length ? ' moi' : ''}" data-qui="${k}" style="--i:${m.pistes[k].c}" aria-label="Jouer : ${INS[k].nom}"><svg viewBox="0 0 24 24" aria-hidden="true">${INS[k].icone}</svg><span>${!m.pistes[k].bloc && m.pistes[k].notes.length ? 'Vous' : INS[k].nom}</span></button>`).join('')}${ligne(3)}${ligne(2)}${ligne(1)}</div></div>`;
+  }
+  /* un bloc bat quand son instrument joue */
+  function battre(ins) {
+    const b = calme ? null : $(`#jeu .bloc.on[data-de="${ins}"]`);
+    b?.animate([{ filter: 'brightness(1.5)', transform: 'scale(1.05)' }, { filter: 'none', transform: 'none' }], { duration: 220, easing: 'ease-out' });
+  }
+  let arme = '';
+  function poserBloc(ins, n) {
+    const p = m.pistes[ins], ici = G.niveau(m, ins);
+    if (!p.bloc && p.notes.length && arme !== ins) { arme = ins; setTimeout(() => { arme = ''; }, 4000); dire('Vous avez écrit ici. Touchez encore pour laisser la place au groupe.'); return; }
+    arme = '';
+    avantChange();
+    if (n === 3) { m.tourne = false; for (const x of Object.values(m.pistes)) if (x.bloc === 3) x.bloc = 2; }
+    if (ici === n) { p.bloc = 0; p.notes = []; } else { p.bloc = n; p.muet = false; }
+    if (!G.vivants(m).length) m.tourne = false;
+    if (p.bloc && ins !== 'batterie' && !m.accords.length) { m.accords = G.grille('deuxcinq', m.cle); dire('Une grille d’accords est posée : touchez un accord, en haut, pour le changer.', 4200); }
+    if (!facile && p.bloc) boucle = true;
+    suiteGroupe(p.bloc > 0);
+  }
+  function suiteGroupe(demarrer) {
+    prise = null;
+    for (const k of G.vivants(m)) preparer(k);
+    A.reseau(m);
+    change(); mixage(); afficherJeu();
+    if (demarrer && facile && !A.lecture.en) lire();
+  }
+  function surprendre() {
+    const au = l => l[Math.floor(Math.random() * l.length)], libre = k => m.pistes[k].bloc || !m.pistes[k].notes.length;
+    avantChange();
+    if (facile) {
+      for (const k of G.ORDRE) if (libre(k)) { m.pistes[k].bloc = 0; m.pistes[k].notes = []; }
+      const mettre = (k, n) => { if (libre(k)) m.pistes[k].bloc = n; };
+      mettre('contrebasse', au([1, 2, 2])); mettre('batterie', au([1, 2, 2]));
+      mettre(au(['piano', 'guitare']), au([1, 2, 2]));
+      const s = au(['saxophone', 'trompette', 'vibraphone', 'guitare', 'piano']);
+      mettre(s, 3);
+      if (Math.random() < .5) { const k = au(['saxophone', 'trompette', 'vibraphone']); if (k !== s) mettre(k, au([1, 2])); }
+      m.tourne = false;
+      if (!m.accords.length) m.accords = G.grille(au(Object.keys(G.GRILLES)), m.cle);
+    }
+    m.graine = Math.floor(Math.random() * 1e6);
+    suiteGroupe(true);
+  }
+  function changerGrille(v) {
+    if (A.lecture.en) stop();
+    avantChange();
+    if (v === '-') { m.accords = []; for (const k of G.vivants(m)) if (k !== 'batterie') { m.pistes[k].bloc = 0; m.pistes[k].notes = []; } }
+    else if (G.GRILLES[v]) {
+      m.accords = G.grille(v, m.cle);
+      /* sans notes à vous, le morceau prend la longueur de la grille */
+      if (!Object.values(m.pistes).some(p => !p.bloc && p.notes.length)) m.mesures = m.accords.length;
+    }
+    curseur = 0;
+    suiteGroupe(false);
+  }
+  function changerAllure(v) {
+    const x = G.ALLURES[v], [a, b, c] = x.tempo;
+    avantChange();
+    A.rebaser(() => { m.allure = v; m.swing = x.swing; if (m.tempo < a || m.tempo > b) m.tempo = c; });
+    suiteGroupe(false);
+  }
+
+  /* ---------- changer un accord ---------- */
+  let ici = { k: 0, i: 0 };
+  const accordIci = () => { const l = G.mesure(m, ici.k); return l[Math.min(ici.i, l.length - 1)]; };
+  function ouvrirAccord(k, i) { ici = { k, i }; montrer('accord'); }
+  function marquerAccord(t) {
+    const la = t != null && A.lecture.en && segs.length ? G.auTemps(segs, t).t : -1;
+    for (const b of feuille.querySelectorAll('.accord')) {
+      b.classList.toggle('la', +b.dataset.t === la);
+      b.classList.toggle('choisi', vue === 'accord' && +b.dataset.k === ici.k && +b.dataset.i === ici.i);
+    }
+  }
+  function afficherAccord() {
+    const x = accordIci();
+    if (!x) { vue = 'groupe'; afficherGroupe(); return; }
+    const deux = G.mesure(m, ici.k).length > 1, titre = f => P.nommer(60 + f, m.cle, false);
+    jeu.className = 'accords';
+    const tete = `<div class="jeu-tete"><div class="decaler"><button type="button" data-vers="-1" aria-label="Accord précédent">◀</button><span class="vue">Mesure ${ici.k + 1}${deux ? ', ' + (ici.i ? 'fin' : 'début') : ''}</span><button type="button" data-vers="1" aria-label="Accord suivant">▶</button></div>${facile ? '' : `<button type="button" class="petit" id="deux" aria-pressed="${deux}">2 accords</button>`}<button type="button" class="petit plein" id="fini">Terminé</button></div>`;
+    jeu.innerHTML = tete + '<div class="corps">' + (facile
+      ? `<div class="propositions">${G.propositions(m, ici.k, ici.i, palette()).concat(x).filter((c, i, l) => l.findIndex(y => y.f === c.f && y.q === c.q) === i).slice(-8).map(c => `<button type="button" data-f="${c.f}" data-q="${c.q}" aria-pressed="${c.f === x.f && c.q === x.q}">${P.accord(c, m.cle)}</button>`).join('')}</div>`
+      : `<div class="chiffrage"><div class="fonds">${Array.from({ length: 12 }, (_, f) => `<button type="button" data-f="${f}" aria-pressed="${f === x.f}">${titre(f)}</button>`).join('')}</div><div class="qualites">${Object.entries(G.QUALITES).map(([q, { nom }]) => `<button type="button" data-q="${q}" aria-pressed="${q === x.q}" aria-label="${nom}">${nom}</button>`).join('')}</div></div>`) + '</div>';
+    marquerAccord();
+    const b = $(`.accord[data-k="${ici.k}"][data-i="${ici.i}"]`, feuille);
+    if (b && !A.lecture.en) { const g = P.largeurTete(m) + b.offsetLeft; if (g < vitre.scrollLeft + P.largeurTete(m) || g > vitre.scrollLeft + vitre.clientWidth - 90) vitre.scrollTo({ left: Math.max(0, g - vitre.clientWidth * .4), behavior: calme ? 'instant' : 'smooth' }); }
+  }
+  /* la grille se répète ; dès qu'on la retouche, chaque mesure devient la sienne */
+  function etalerGrille() { const l = m.accords.length; m.accords = Array.from({ length: Math.max(l, m.mesures) }, (_, k) => m.accords[k % l].map(c => ({ ...c }))); }
+  function changerAccord(f, q) {
+    const x = accordIci();
+    avantChange();
+    etalerGrille();
+    Object.assign(m.accords[ici.k][ici.i], { f: f ?? x.f, q: q ?? x.q });
+    change(); afficherJeu();
+    if (A.lecture.en) return;
+    /* hors lecture, on entend l'accord choisi */
+    const y = accordIci();
+    A.reveiller();
+    preparer('piano').then(() => { const g = A.reseau(m), t = A.temps + .02; [36 + y.f, ...G.QUALITES[y.q].a.map(i => 60 + (y.f + i) % 12)].forEach(p => A.jouer(g, 'piano', m.pistes.piano, p, .5, t, 1.1)); });
+  }
+  jeu.addEventListener('change', e => {
+    if (e.target.id === 'g-allure') changerAllure(e.target.value);
+    if (e.target.id === 'g-grille') changerGrille(e.target.value);
+  });
+  jeu.addEventListener('click', e => {
+    if (!vue) return;
+    const b = e.target.closest('button');
+    if (!b) return;
+    const d = b.dataset;
+    if (d.bloc) poserBloc(d.de, +d.bloc);
+    else if (d.qui) { vue = ''; activer(d.qui, d.qui === m.actif); }
+    else if (b.id === 'surprise') surprendre();
+    else if (b.id === 'tourner') {
+      if (!m.tourne && G.vivants(m).length < 2) { dire('Il faut au moins deux instruments du groupe.'); return; }
+      avantChange(); m.tourne = !m.tourne; if (!m.tourne) for (const p of Object.values(m.pistes)) p.bloc = Math.min(p.bloc, 2);
+      suiteGroupe(m.tourne);
+      if (m.tourne) dire('À chaque tour, le solo passe au musicien suivant.');
+    } else if (b.id === 'fini') montrer('groupe');
+    else if (b.id === 'deux') {
+      avantChange(); etalerGrille();
+      const l = m.accords[ici.k];
+      if (l.length > 1) l.splice(ici.i ? 0 : 1, 1); else l.push({ ...l[0] });
+      ici.i = l.length - 1;
+      change(); afficherJeu();
+    } else if (d.vers) {
+      const n = segs.findIndex(s => s.k === ici.k && s.i === ici.i), s = segs[(n + +d.vers + segs.length) % segs.length];
+      ici = { k: s.k, i: s.i }; afficherAccord();
+    } else if (d.f || d.q) changerAccord(d.f ? +d.f : null, d.q);
+  });
   function changerMode(v) {
     if (A.lecture.en) stop();
     facile = v;
     try { localStorage.setItem('jazz-studio-facile', v ? '1' : ''); } catch { /* tant pis, on choisira de nouveau */ }
     document.body.classList.toggle('facile', v);
     superposer = false; enreg = false; choisir(null); dernier = null;
+    if (!v || !aDesNotes(m)) vue = '';
     if (v) intensite = .7;
     afficherJeu(); dessiner(); etats();
     if (v && !aDesNotes(m)) ouvrirListe();
@@ -1048,5 +1262,5 @@
   preparer(m.actif);
   document.addEventListener('visibilitychange', () => { if (document.hidden && A.lecture.en) stop(); });
   /* prise pour les tests */
-  window.Studio = { get m() { return m; }, get curseur() { return curseur; }, relire, neuf, lien, eclairer };
+  window.Studio = { get m() { return m; }, get vue() { return vue; }, deroule, get curseur() { return curseur; }, relire, neuf, lien, eclairer };
 })();

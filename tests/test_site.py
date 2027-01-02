@@ -1028,3 +1028,173 @@ def test_le_studio_se_trouve_depuis_l_accueil(site):
     site.click(".outils [data-action=chercher]")
     site.wait_for_selector(".idees a")
     assert resultats(site, "composer")[0] == "Le studio"
+
+
+def idee(page, nom):
+    page.click("#b-morceaux")
+    page.click(f"#idees button:has-text('{nom}')")
+
+
+def test_groupe_juste_dans_toutes_les_grilles(studio):
+    """Chaque partie reste dans la tessiture de l'instrument, suit la grille et change à chaque tour."""
+    fautes = studio.evaluate("""() => {
+        const G = Groupe, lim = {piano: [36, 84], contrebasse: [28, 55], saxophone: [44, 76], guitare: [40, 76], trompette: [52, 83], vibraphone: [53, 89]}, o = new Set();
+        for (const allure of Object.keys(G.ALLURES)) for (const nom of Object.keys(G.GRILLES)) for (const metre of [3, 4, 5]) for (const niv of [1, 2, 3]) {
+            const m = Studio.neuf({allure, metre, graine: 7, cle: -1, accords: G.grille(nom, -1)}), q = allure + ' ' + nom + ' ' + metre + ' ' + niv + ' ';
+            m.mesures = m.accords.length;
+            for (const k of G.ORDRE) m.pistes[k].bloc = niv;
+            const segs = G.segments(m), M = metre * 12;
+            for (const k of G.ORDRE) {
+                const l = G.notes(m, k, 0), s = JSON.stringify(l);
+                if (!l.length) o.add(q + k + ' : vide');
+                if (s !== JSON.stringify(G.notes(m, k, 0))) o.add(q + k + ' : ne se rejoue pas');
+                if (niv > 1 && [1, 2, 3].every(t => s === JSON.stringify(G.notes(m, k, t)))) o.add(q + k + ' : ne varie pas');
+                let fin = 0;
+                for (const n of l) {
+                    if (!Number.isInteger(n.t) || n.d < 1 || n.t + n.d > m.mesures * M || n.v < .05 || n.v > 1) o.add(q + k + ' : valeur');
+                    if (k === 'batterie') { if (!Partition.FUTS[n.p]) o.add('fût ' + n.p); continue; }
+                    if (n.p < lim[k][0] || n.p > lim[k][1]) o.add(q + k + ' : tessiture');
+                    if (niv === 3 && k !== 'piano' && n.t % 24 === 0 && !G.tons(G.auTemps(segs, n.t)).includes(n.p % 12)) o.add(q + k + ' : appui à côté');
+                    if (SonStudio.MONO[k]) { if (n.t < fin) o.add(q + k + ' : deux notes à la fois'); fin = n.t + n.d; }
+                }
+            }
+        }
+        return [...o].slice(0, 20); }""")
+    assert fautes == []
+
+
+def test_groupe_la_batterie_ne_roule_pas_sans_arret(studio):
+    """Les relances restent courtes : le début des mesures garde son rythme."""
+    assert studio.evaluate("""() => { const m = Studio.neuf({accords: Groupe.grille('blues'), mesures: 12, graine: 3}); m.pistes.batterie.bloc = 2;
+        return [0, 1, 2, 3].every(t => Groupe.notes(m, 'batterie', t).filter(n => n.t % 48 < 24 && /tom/.test(n.p)).length === 0); }""")
+
+
+def test_groupe_change_a_chaque_tour(studio):
+    idee(studio, "Bebop")
+    studio.evaluate("Studio.m.tempo = 280")
+    avant = notes(studio, "contrebasse")
+    assert studio.locator(".accord").count() == 15 and studio.locator(".accord").first.inner_text() == "Si♭7"
+    assert studio.get_attribute("#boucle", "aria-pressed") == "true"
+    studio.click("#lire")
+    studio.wait_for_selector(".accord.la")
+    studio.wait_for_function("Studio.m.tour === 1", timeout=25000)
+    assert notes(studio, "contrebasse") != avant
+    assert studio.evaluate("JSON.stringify(Studio.m.pistes.contrebasse.notes) === JSON.stringify(Groupe.notes(Studio.m, 'contrebasse', 1))")
+    studio.click("#lire")
+
+
+def test_groupe_suit_les_accords(studio):
+    idee(studio, "Blues en fa")
+    premiere = "Studio.m.pistes.contrebasse.notes[0].p % 12"
+    assert studio.evaluate(premiere) == 5
+    batterie = notes(studio, "batterie")
+    studio.locator(".accord").first.click()
+    studio.click(".fonds [data-f='2']")
+    studio.click(".qualites [data-q=m7]")
+    assert studio.locator(".accord").first.inner_text() == "Rém7"
+    assert studio.evaluate(premiere) == 2 and notes(studio, "batterie") == batterie
+    studio.click("#deux")
+    assert studio.locator(".accord").count() == 13
+    studio.click("#deux")
+    studio.click("[data-vers='1']")
+    assert studio.inner_text("#jeu .vue") == "Mesure 2"
+    studio.click("#fini")
+    for _ in range(4):
+        studio.click("#annuler")
+    assert studio.evaluate(premiere) == 5 and studio.locator(".accord").first.inner_text() == "Fa7"
+
+
+def test_groupe_dans_une_page_blanche(studio):
+    """Un bloc touché sur une page vide : une grille se pose, le reste de la partition reste libre."""
+    studio.click("[data-groupe]")
+    assert studio.locator(".bloc").count() == 21 and studio.locator(".accord").count() == 0
+    studio.click("[data-de=contrebasse][data-bloc='2']")
+    assert notes(studio, "contrebasse") and studio.locator(".accord").count() == 8
+    studio.select_option("#g-grille", "blues")
+    assert studio.evaluate("Studio.m.mesures") == 12
+    studio.select_option("#g-allure", "ballade")
+    assert studio.evaluate("[Studio.m.tempo, Studio.m.swing]") == [66, 40]
+    studio.select_option("#g-grille", "-")
+    assert notes(studio, "contrebasse") == [] and studio.locator(".accord").count() == 0
+
+
+def test_groupe_reprendre_une_partie(studio):
+    """Écrire dans une partie du groupe la fige ; la rendre au groupe demande une confirmation."""
+    idee(studio, "Blues en fa")
+    instrument(studio, "contrebasse")
+    avant = notes(studio, "contrebasse")
+    studio.locator('#jeu [data-p="33"]').first.click()
+    studio.wait_for_timeout(100)
+    assert studio.evaluate("Studio.m.pistes.contrebasse.bloc") == 0
+    assert notes(studio, "contrebasse")[1:] == avant[1:] and notes(studio, "contrebasse")[0][2] == 33
+    studio.click("[data-groupe]")
+    assert "moi" in studio.get_attribute("[data-qui=contrebasse]", "class")
+    bloc = "[data-de=contrebasse][data-bloc='1']"
+    studio.click(bloc)
+    assert studio.evaluate("Studio.m.pistes.contrebasse.bloc") == 0 and "Touchez encore" in studio.inner_text("#mot")
+    studio.click(bloc)
+    assert studio.evaluate("Studio.m.pistes.contrebasse.bloc") == 1
+    studio.click("#annuler")
+    assert notes(studio, "contrebasse")[0][2] == 33
+
+
+def test_groupe_blocs_en_mode_facile(studio):
+    studio.click("#b-debute")
+    studio.click("#idees button:has-text('Swing')")
+    studio.wait_for_function("SonStudio.lecture.en && SonStudio.lecture.pas > 12", timeout=15000)
+    studio.click("[data-groupe]")
+    studio.click("[data-de=saxophone][data-bloc='3']")
+    assert studio.evaluate("SonStudio.lecture.en") and "solo de saxophone" in studio.inner_text("#jeu .conseil")
+    # un seul soliste à la fois
+    studio.click("[data-de=piano][data-bloc='3']")
+    assert studio.evaluate("[Studio.m.pistes.piano.bloc, Studio.m.pistes.saxophone.bloc]") == [3, 2]
+    studio.click("[data-de=piano][data-bloc='3']")
+    assert notes(studio, "piano") == [] and studio.locator(".bloc.on").count() == 4
+    studio.click("#tourner")
+    assert len(set(studio.evaluate("[0, 1, 2, 3].map(t => Groupe.soliste(Studio.m, t))"))) == 4
+    studio.click("#surprise")
+    assert studio.locator(".bloc.on").count() >= 3
+    studio.click("#lire")
+    # un accord se change aussi, parmi ceux qui vont bien
+    studio.locator(".accord").first.click()
+    assert studio.locator(".propositions button").count() == 8
+    autre = studio.locator(".propositions [aria-pressed=false]").first
+    nom = autre.inner_text()
+    autre.click()
+    assert studio.locator(".accord").first.inner_text() == nom
+
+
+def test_groupe_voyage_et_s_exporte(studio):
+    idee(studio, "Bossa")
+    studio.wait_for_timeout(400)
+    lien = studio.evaluate("Studio.lien()")
+    assert len(lien) < 1600, "Les parties du groupe ne sont pas dans le lien"
+    avant = studio.evaluate("JSON.stringify(Object.values(Studio.m.pistes).map(p => p.notes))")
+    studio.reload()
+    assert studio.evaluate("JSON.stringify(Object.values(Studio.m.pistes).map(p => p.notes))") == avant
+    autre = studio.context.browser.new_context()
+    page = autre.new_page()
+    page.goto(lien)
+    page.wait_for_function("Studio.m.titre !== ''")
+    assert page.evaluate("JSON.stringify(Object.values(Studio.m.pistes).map(p => p.notes))") == avant
+    autre.close()
+    studio.click("#b-garder")
+    assert studio.is_visible("#x-tours") and studio.locator("#apercu .chiffre").count() == 4
+    studio.select_option("#x-tours", "3")
+    r = studio.evaluate("""() => { const d = Studio.deroule(), L = SonStudio.longueur(Studio.m), part = k => JSON.stringify(d.pistes.contrebasse.notes.filter(n => n.t >= k * L && n.t < (k + 1) * L).map(n => [n.t - k * L, n.p]));
+        return [d.mesures, new Set([part(0), part(1), part(2)]).size]; }""")
+    assert r == [24, 3]
+
+
+def test_groupe_ne_sature_pas_et_laisse_passer_le_soliste(studio):
+    if studio.viewport_size["width"] < 1000:
+        pytest.skip("Le son ne dépend pas de la taille de l'écran")
+    crete, solo, accords = studio.evaluate("""async () => {
+        const {blocs, sons, ...r} = Idees.find(i => i.nom === 'Jazz-funk').faire(), m = Object.assign(Studio.neuf(), r, {graine: 5});
+        for (const k in blocs) m.pistes[k].bloc = blocs[k];
+        m.pistes.saxophone.bloc = 3;
+        for (const k of Groupe.vivants(m)) m.pistes[k].notes = Groupe.notes(m, k);
+        const rendre = async qui => { const x = JSON.parse(JSON.stringify(m)); for (const k in x.pistes) { x.pistes[k].bloc = 0; if (qui && k !== qui) x.pistes[k].notes = []; }
+            const d = (await SonStudio.rendre(x)).getChannelData(0); let c = 0, s = 0; for (const v of d) { c = Math.max(c, Math.abs(v)); s += v * v; } return [c, s / d.length]; };
+        return [(await rendre())[0], (await rendre('saxophone'))[1], (await rendre('guitare'))[1]]; }""")
+    assert crete < 1 and solo > accords * 2

@@ -5,7 +5,7 @@ const SonStudio = (() => {
   const MONO = { saxophone: 1, trompette: 1, contrebasse: 1 };
   const LACHER = { piano: .28, vibraphone: .6, contrebasse: .14, guitare: .2, saxophone: .1, trompette: .09 };
   const EGAL = { grosse: 1, claire: .95, rim: 1.35, tom1: .8, tom2: .8, charley: 1.9, ouvert: 1.1, pied: 1.3, ride: 1.5, dome: .8, crash: .62, balai: 1.2 };
-  const NIVEAU = { piano: 1, contrebasse: 1.25, guitare: 1, saxophone: 1, trompette: .9, vibraphone: .95, batterie: 1 };
+  const NIVEAU = { piano: .9, contrebasse: 1.25, guitare: .9, saxophone: 1.55, trompette: 1.1, vibraphone: .95, batterie: 1.35 };
   const SALLES = { sec: null, studio: [.5, .1], club: [1.1, .2], salle: [2.8, .32] };
   const sons = JSON.parse(document.getElementById('sons').textContent);
   let ctx, direct, actuelle;
@@ -55,7 +55,12 @@ const SonStudio = (() => {
     const maitre = c.createGain(), limite = c.createDynamicsCompressor(), retour = c.createGain(), conv = c.createConvolver(), coupe = c.createBiquadFilter(), voies = {};
     limite.threshold.value = -12; limite.ratio.value = 5; limite.attack.value = .004; limite.release.value = .18;
     coupe.type = 'highpass'; coupe.frequency.value = 180;
-    coupe.connect(conv); conv.connect(retour); retour.connect(maitre); maitre.connect(limite); limite.connect(c.destination);
+    coupe.connect(conv); conv.connect(retour); retour.connect(maitre); maitre.connect(limite);
+    /* tout le groupe ensemble : les crêtes s'arrondissent au lieu de saturer */
+    const moitie = c.createGain(), rond = c.createWaveShaper();
+    moitie.gain.value = .5;
+    rond.curve = Float32Array.from({ length: 4097 }, (_, i) => { const x = (i / 2048 - 1) * 2, a = Math.abs(x); return a < .75 ? x : Math.sign(x) * (.75 + .23 * Math.tanh((a - .75) / .23)); });
+    limite.connect(moitie); moitie.connect(rond); rond.connect(c.destination);
     const g = {
       c, maitre, limite,
       voie(ins) {
@@ -146,10 +151,11 @@ const SonStudio = (() => {
   const secondes = m => 60 / m.tempo / T;
   const longueur = m => m.mesures * m.metre * T;
 
-  function evenements(m) {
+  /* une piste confiée au groupe change à chaque tour : on demande la partie du tour voulu */
+  function evenements(m, tour = m.tour) {
     const l = [], max = longueur(m);
     for (const [ins, p] of Object.entries(m.pistes)) {
-      const notes = p.notes.filter(n => n.t < max).sort((a, b) => a.t - b.t);
+      const notes = (p.bloc && tour !== m.tour ? Groupe.notes(m, ins, tour) : p.notes).filter(n => n.t < max).sort((a, b) => a.t - b.t);
       notes.forEach((n, i) => {
         let d = n.d;
         /* un souffleur ne joue qu'une note à la fois */
@@ -165,7 +171,7 @@ const SonStudio = (() => {
   const lecture = { en: false };
   function lancer(m, de, { boucle, metronome, decompte = 0, bout = longueur(m), fin }) {
     arreter();
-    const g = reseau(m), L = Object.assign(lecture, { en: true, m, boucle, metronome, bout, tus: null, tour: -1, fin, origine: ctx.currentTime + .09 + decompte * secondes(m), base: de, pas: de, liste: evenements(m), sale: false, file: [], voix: [] });
+    const g = reseau(m), L = Object.assign(lecture, { en: true, m, boucle, metronome, bout, tus: null, tour: -1, fin, origine: ctx.currentTime + .09 + decompte * secondes(m), base: de, pas: de, liste: evenements(m), premier: m.tour, no: m.tour, sale: false, file: [], voix: [] });
     L.depart = L.origine;
     for (let t = 0; t < decompte; t += T) clic(g, ctx.currentTime + .09 + t * secondes(m), t % (m.metre * T) === 0);
     L.horloge = setInterval(avancer, 25);
@@ -175,11 +181,15 @@ const SonStudio = (() => {
   function avancer() {
     const L = lecture, g = actuelle, total = L.bout;
     if (!L.en) return;
-    if (L.sale) { L.liste = evenements(L.m); L.sale = false; }
+    if (L.sale) { L.liste = evenements(L.m, L.no); L.sale = false; }
     const vise = L.base + (ctx.currentTime + .14 - L.origine) / secondes(L.m);
     while (L.pas < vise) {
       const tour = Math.floor(L.pas / total) * total, bout = Math.min(vise, tour + total), a = L.pas - tour, b = bout - tour;
-      if (tour !== L.tour) { L.tour = tour; L.tus = null; }
+      if (tour !== L.tour) {
+        L.tour = tour; L.tus = null;
+        const no = L.premier + Math.round(tour / total);
+        if (no !== L.no) { L.no = no; L.liste = evenements(L.m, no); }
+      }
       if (tour > 0 && !L.boucle) { if (quand(tour) <= ctx.currentTime) { arreter(); L.fin?.(); } return; }
       for (const e of L.liste) {
         if (e.a < a - 1e-6) continue;

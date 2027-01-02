@@ -90,7 +90,7 @@
  <div id="apercu" aria-hidden="true"></div>
  <button type="button" class="large plein" id="x-pdf">Imprimer ou enregistrer en PDF</button>
  <h2>Partager</h2>
- <div class="deux"><button type="button" class="large" id="x-lien">Copier un lien<small>Qui l’ouvre reçoit sa copie</small></button><button type="button" class="large" id="x-wav"><span>Le son</span><small>Fichier audio WAV</small></button><button type="button" class="large" id="x-midi">Fichier MIDI<small>Pour un logiciel de musique</small></button></div>
+ <div class="deux"><button type="button" class="large" id="x-lien">Copier un lien<small>Qui l’ouvre reçoit sa copie</small></button><label class="tours" for="x-tours" hidden>Le son et le MIDI durent<select id="x-tours"><option value="1">un tour</option><option value="2">deux tours</option><option value="3">trois tours</option><option value="4">quatre tours</option></select></label><button type="button" class="large" id="x-wav"><span>Le son</span><small>Fichier audio WAV</small></button><button type="button" class="large" id="x-midi">Fichier MIDI<small>Pour un logiciel de musique</small></button></div>
 </dialog>
 <p id="mot" role="status"></p>
 <canvas id="eclats" aria-hidden="true"></canvas>
@@ -99,6 +99,7 @@
 <script type="application/json" id="sons">{{SONS}}</script>
 <script src="assets/studio-son.js"></script>
 <script src="assets/studio-partition.js"></script>
+<script src="assets/studio-groupe.js"></script>
 <script src="assets/studio-idees.js"></script>
 <script src="assets/studio.js"></script>
 </body>

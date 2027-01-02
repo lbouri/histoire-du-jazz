@@ -47,6 +47,8 @@ const Partition = (() => {
   const NOMS = ['Do', 'Ré', 'Mi', 'Fa', 'Sol', 'La', 'Si'];
   const nommer = (midi, k = 0, octave = true) => { const e = epeler(midi, k); return NOMS[(e.d % 7 + 7) % 7] + ({ '-1': '♭', 1: '♯' }[e.alt] || '') + (octave ? Math.floor(e.d / 7) - 1 : ''); };
 
+  const accord = (x, k = 0) => nommer(60 + x.f, k, false) + Groupe.QUALITES[x.q].signe;
+
   /* ---------- rythme ---------- */
   function decouper(a, b, deb, tri, silence) {
     const o = [];
@@ -260,7 +262,9 @@ const Partition = (() => {
     const fin = { ...m, mesures: bout };
     for (let a = 0; a < bout; a += 4) {
       const b = Math.min(bout, a + 4), lt = largeurTete(m) + 4, ech = ((largeur - lt) / 4 - MARGE - FIN) / M, r = repere(m, ech);
-      let y = 0, g = '';
+      const grille = m.accords?.length, haut = grille ? 20 : 0;
+      let y = haut, g = '';
+      if (grille) for (const s of Groupe.segments(fin)) if (s.k >= a && s.k < b) g += `<text class="chiffre" x="${(lt - a * r.L + r.x(s.t) - (s.i ? 0 : 12)).toFixed(1)}" y="16">${accord(s, m.cle)}</text>`;
       for (const ins of qui) {
         g += `<g transform="translate(0 ${y})"><text class="nom" x="0" y="22">${a ? '' : NOMS_INS[ins]}</text>`;
         PORTEES[ins].forEach((p, i) => {
@@ -270,11 +274,11 @@ const Partition = (() => {
         g += '</g>';
         y += hauteur(ins) - 6;
       }
-      o.push(`<svg viewBox="0 0 ${largeur} ${y + 10}" class="systeme" role="img" aria-label="Mesures ${a + 1} à ${b}">${g}<path class="barre" stroke-width="1.500" d="M.800 36V${y - 30}"/></svg>`);
+      o.push(`<svg viewBox="0 0 ${largeur} ${y + 10}" class="systeme" role="img" aria-label="Mesures ${a + 1} à ${b}">${g}<path class="barre" stroke-width="1.500" d="M.800 ${36 + haut}V${y - 30}"/></svg>`);
     }
     return o.join('');
   }
   const NOMS_INS = { piano: 'Piano', contrebasse: 'Contrebasse', batterie: 'Batterie', saxophone: 'Saxophone ténor', guitare: 'Guitare', trompette: 'Trompette', vibraphone: 'Vibraphone' };
 
-  return { S, options, NOMS_INS, FUTS, NUANCES, epeler, nommer, repere, rangee, tete, hauteur, bases, largeurTete, imprimer, decouper, accords };
+  return { S, options, NOMS_INS, FUTS, NUANCES, epeler, nommer, accord, repere, rangee, tete, hauteur, bases, largeurTete, imprimer, decouper, accords };
 })();
