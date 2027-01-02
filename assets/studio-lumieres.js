@@ -1,59 +1,8 @@
 /* Les lumières : les notes tombent vers l'instrument, la touche s'éclaire, on joue.
-   Mélodies du domaine public, notées ici : nom, octave, durée (w ronde, h blanche, q noire, e croche, s double) ; « . » pointée, « ~ » liée à la suivante. */
-const Airs = (() => {
-  const SAINTS = 'rq c4q e4q f4q|g4w|rq c4q e4q f4q|g4w|rq c4q e4q f4q|g4h e4h|c4h e4h|d4w|rq e4q e4q d4q|c4h. c4q|e4h g4h|g4q f4h.|rh e4q f4q|g4h e4h|c4h d4h|c4w';
-  const CLAIR = 'c4q c4q c4q d4q|e4h d4h|c4q e4q d4q d4q|c4w';
-  const VENT = 'e4q e4q e4h|e4q e4q e4h|e4q g4q c4q. d4e|e4w|f4q f4q f4q. f4e|f4q e4q e4q e4e e4e|';
-  const RAG = 'e4e c5q e4e c5q e4e c5e~|c5h~ c5e';
-  const RIFF = 'g4e a4e c5q a4q g4q|eb4e e4e g4h rq';
-  const A = [
-    { id: 'clair', nom: 'Au clair de la lune', texte: 'Pour commencer en douceur.', niveau: 1, tempo: 112, swing: 60, allure: 'swing',
-      air: `${CLAIR}|${CLAIR}|d4q d4q d4q d4q|a3h a3h|d4q c4q b3q a3q|g3w|${CLAIR}`, accords: '0:6 0:6+7:7 0:6+7:7 0:6 0:6 0:6+7:7 0:6+7:7 0:6 7:7 5:6 2:m7+7:7 7:7 0:6 0:6+7:7 0:6+7:7 0:6' },
-    { id: 'blues', nom: 'Premier blues', texte: 'Un petit riff, écrit pour ce site.', niveau: 1, tempo: 116, swing: 70, allure: 'swing',
-      air: `${RIFF}|${RIFF}|g4e a4e c5q a4q g4q|f4e g4e a4h rq|${RIFF}|d5q b4q g4h|c5q a4q f4h|g4e a4e c5q a4q g4q|c4h rh`, accords: '0:7 0:7 0:7 0:7 5:7 5:7 0:7 0:7 7:7 5:7 0:7 0:7' },
-    { id: 'saints', nom: 'When the Saints', texte: 'Le grand air des fanfares de La Nouvelle-Orléans.', niveau: 1, tempo: 152, swing: 70, allure: 'swing',
-      air: SAINTS, accords: '0:6 0:6 0:6 0:6 0:6 0:6 0:6 7:7 7:7 0:6 0:7 5:6 5:m6 0:6 2:m7+7:7 0:6' },
-    { id: 'joie', nom: 'Ode à la joie', texte: 'Beethoven, 1824, mais ça swingue.', niveau: 1, tempo: 132, swing: 65, allure: 'swing',
-      air: 'e4q e4q f4q g4q|g4q f4q e4q d4q|c4q c4q d4q e4q|e4q. d4e d4h|e4q e4q f4q g4q|g4q f4q e4q d4q|c4q c4q d4q e4q|d4q. c4e c4h|d4q d4q e4q c4q|d4q e4e f4e e4q c4q|d4q e4e f4e e4q d4q|c4q d4q g3h|e4q e4q f4q g4q|g4q f4q e4q d4q|c4q c4q d4q e4q|d4q. c4e c4h',
-      accords: '0:6 7:7 0:6 7:7 0:6 7:7 0:6 7:7+0:6 7:7 7:7 4:7 2:7+7:7 0:6 7:7 0:6 7:7+0:6' },
-    { id: 'vent', nom: 'Vive le vent', texte: 'Jingle Bells, James Pierpont, 1857.', niveau: 2, tempo: 160, swing: 60, allure: 'swing',
-      air: `${VENT}e4q d4q d4q e4q|d4h g4h|${VENT}g4q g4q f4q d4q|c4w`, accords: '0:6 0:6 0:6 0:7 5:6 0:6 2:7 7:7 0:6 0:6 0:6 0:7 5:6 0:6 7:7 0:6' },
-    { id: 'grace', nom: 'Amazing Grace', texte: 'Lent et large, à trois temps.', niveau: 2, tempo: 84, swing: 40, metre: 3, allure: 'ballade',
-      air: 'rh g3q|c4h e4e c4e|e4h d4q|c4h a3q|g3h g3q|c4h e4e c4e|e4h d4q|g4h.|g4h e4q|g4h e4e c4e|e4h d4q|c4h a3q|g3h g3q|c4h e4e c4e|e4h d4q|c4h.|c4h.', accords: '0:6 0:6 0:7 5:6 0:6 0:6 9:m7 7:7 7:7 0:6 0:7 5:6 0:6 9:m7 7:7 0:6 0:6' },
-    { id: 'chariot', nom: 'Swing Low, Sweet Chariot', texte: 'Un spiritual des années 1860.', niveau: 2, tempo: 76, swing: 50, allure: 'ballade',
-      air: 'e4q c4h e4q|c4h c4e a3e g3q|c4e c4e c4e c4e e4e e4e g4q|g4w|a4e g4e e4h g4q|c4h c4e a3e g3q|c4e c4e c4e c4e e4e e4e d4q|c4w', accords: '0:6 5:6+0:6 0:6 7:7 0:7 5:6+0:6 0:6+7:7 0:6' },
-    { id: 'green', nom: 'Greensleeves', texte: 'Air anglais du XVIᵉ siècle. John Coltrane l’a repris.', niveau: 2, tempo: 138, swing: 60, metre: 3, allure: 'modal',
-      air: 'rh a3q|c4h d4q|e4q. f4e e4q|d4h b3q|g3q. a3e b3q|c4h a3q|a3q. g#3e a3q|b3h g#3q|e3h a3q|c4h d4q|e4q. f4e e4q|d4h b3q|g3q. a3e b3q|c4q. b3e a3q|g#3q. f#3e g#3q|a3h.|a3h rq|g4h.|g4q. f#4e e4q|d4h b3q|g3q. a3e b3q|c4h a3q|a3q. g#3e a3q|b3h g#3q|e3h.|g4h.|g4q. f#4e e4q|d4h b3q|g3q. a3e b3q|c4q. b3e a3q|g#3q. f#3e g#3q|a3h.|a3h.',
-      accords: '9:m7 9:m7 9:m7 7:7 7:7 9:m7 9:m7 4:7 4:7 9:m7 9:m7 7:7 7:7 9:m7 4:7 9:m7 9:m7 0:maj7 0:maj7 7:7 7:7 9:m7 9:m7 4:7 4:7 0:maj7 0:maj7 7:7 7:7 9:m7 4:7 9:m7 9:m7' },
-    { id: 'entertainer', nom: 'The Entertainer', texte: 'Scott Joplin, 1902. Le ragtime, juste avant le jazz.', niveau: 3, tempo: 138, swing: 0, allure: 'swing',
-      air: `rh. d4e d#4e|${RAG} c5e d5e d#5e|e5e c5e d5e e5q b4e d5q|c5h. d4e d#4e|${RAG}~ c5e a4e g4e|f#4e a4e c5e e5q d5e c5e a4e|d5h. d4e d#4e|${RAG} c5e d5e d#5e|e5e c5e d5e e5q b4e d5q|c5h. c5e d5e|e5e c5e d5e e5q c5e d5e c5e|e5e c5e d5e e5q c5e d5e c5e|e5e c5e d5e e5q b4e d5q|c5w`,
-      accords: '7:7 0:6+0:7 5:6+0:6 0:6+7:7 0:6 0:6+0:7 5:6+0:6 2:7 7:7 0:6+0:7 5:6+0:6 0:6+7:7 0:6+0:7 0:6+0:7 5:6+5:m6 0:6+7:7 0:6' }
-  ];
-  const D = { w: 48, h: 24, q: 12, e: 6, s: 3 }, L = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 };
-  function lire(air, metre = 4) {
-    const o = [];
-    let t = 0, liee = false;
-    air.split('|').forEach((b, k) => {
-      for (const x of b.trim().split(/\s+/)) {
-        const r = x.match(/^(?:r|([a-g])([#b]?)(\d))([whqes])(\.?)(~?)$/);
-        if (!r) throw new Error('note illisible : ' + x);
-        const d = D[r[4]] * (r[5] ? 1.5 : 1);
-        if (r[1]) { const p = 12 * (+r[3] + 1) + L[r[1]] + (r[2] === '#' ? 1 : r[2] ? -1 : 0); if (liee) o.at(-1).d += d; else o.push({ t, d, p, v: .7 }); }
-        liee = !!r[6];
-        t += d;
-      }
-      if (t !== (k + 1) * metre * 12) throw new Error('mesure ' + (k + 1) + ' : ' + t);
-    });
-    return o;
-  }
-  return A.map(a => ({ ...a, notes: lire(a.air, a.metre) }));
-})();
-
-/* Le jeu lui-même. « s » est le studio : il prête ses instruments, son clavier et ses étincelles. */
+   « s » est le studio : il prête ses instruments, son clavier et ses étincelles. */
 function Lumieres(s) {
   const { $, el, A, P, G, INS } = s, T = A.T, borne = (v, a, b) => Math.min(b, Math.max(a, v));
   const TEINTES = { 0: '#f0c35a', 2: '#e88464', 4: '#f4ecdc', 5: '#9fd0c4', 7: '#d89a63', 9: '#c3aee0', 11: '#a9c878' };
-  const MILIEU = { piano: 67, vibraphone: 69, trompette: 67, saxophone: 60, guitare: 60, contrebasse: 43 };
   const CLE = 'jazz-studio-lumieres';
   const toile = $('#rayons'), c = toile.getContext('2d'), scene = $('#pluie');
   let reglage = { ins: 'piano', attend: true, vitesse: .7, simple: true, scores: {} }, j = null;
@@ -66,10 +15,9 @@ function Lumieres(s) {
   function peindreChoix() {
     const d = $('#lumieres .dedans'), m = s.m, a = Object.values(m.pistes).some(p => p.notes.length);
     d.innerHTML = `<h2>Avec quel instrument ?</h2><div class="puces">${Object.entries(INS).map(([k, i]) => `<button type="button" data-ins="${k}" aria-pressed="${k === reglage.ins}" style="--i:${i.c}"><svg viewBox="0 0 24 24" aria-hidden="true">${i.icone}</svg>${i.nom}</button>`).join('')}</div>`
-      + `<h2>Comment ?</h2><div class="reglages-lum">${choix('attend', [[true, 'Il m’attend'], [false, 'En rythme']])}${choix('vitesse', [[.5, 'Très lent'], [.7, 'Lent'], [1, 'Normal']])}${choix('simple', [[true, 'Simple'], [false, 'Toutes les notes']])}</div><h2>Quel air ?</h2><div class="idees airs"></div>`;
-    const l = $('.airs', d);
-    if (a) l.append(carte({ id: '', nom: m.titre || 'Mon morceau', texte: m.pistes[reglage.ins].notes.length ? 'Votre morceau, en lumières.' : 'Pas encore de ' + INS[reglage.ins].nom.toLowerCase() + ' dans ce morceau.' }, !m.pistes[reglage.ins].notes.length));
-    l.append(...Airs.map(x => carte(x)));
+      + `<h2>Comment ?</h2><div class="reglages-lum">${choix('attend', [[true, 'Il m’attend'], [false, 'En rythme']])}${choix('vitesse', [[.5, 'Très lent'], [.7, 'Lent'], [1, 'Normal']])}${choix('simple', [[true, 'Simple'], [false, 'Toutes les notes']])}</div><h2>Quel air ?</h2>${a ? '<div class="idees airs mien"></div>' : ''}${Object.entries(Airs.GENRES).map(([g, nom]) => `<h3>${nom}</h3><div class="idees airs" data-genre="${g}"></div>`).join('')}`;
+    if (a) $('.mien', d).append(carte({ id: '', nom: m.titre || 'Mon morceau', texte: m.pistes[reglage.ins].notes.length ? 'Votre morceau, en lumières.' : 'Pas encore de ' + INS[reglage.ins].nom.toLowerCase() + ' dans ce morceau.' }, !m.pistes[reglage.ins].notes.length));
+    for (const x of Airs) $(`[data-genre=${x.genre}]`, d).append(carte(x));
   }
   function carte(x, morte) {
     const n = reglage.scores[x.id + '/' + reglage.ins], b = el('button', { type: 'button', disabled: !!morte }, el('b', { textContent: x.nom }), el('small', { textContent: x.texte }));
@@ -94,15 +42,15 @@ function Lumieres(s) {
     const a = Airs.find(x => x.id === id);
     let m;
     if (a) {
-      m = s.neuf({ titre: a.nom, tempo: a.tempo, swing: a.swing, metre: a.metre || 4, allure: a.allure, accords: G.lireGrille(a.accords), graine: 11 });
+      m = s.neuf({ titre: a.nom, tempo: a.tempo, swing: a.swing, metre: a.metre || 4, cle: a.cle || 0, allure: a.allure, accords: G.lireGrille(a.accords), graine: 11 });
       m.mesures = m.accords.length;
-      const porteur = ins === 'batterie' ? 'saxophone' : ins, ps = a.notes.map(n => n.p), bas = Math.min(...ps), haut = Math.max(...ps), i = INS[porteur];
-      const dec = [-36, -24, -12, 0, 12, 24].filter(d => bas + d >= i.bas && haut + d <= i.haut).sort((x, y) => Math.abs((bas + haut) / 2 + x - MILIEU[porteur]) - Math.abs((bas + haut) / 2 + y - MILIEU[porteur]))[0];
+      const porteur = ins === 'batterie' ? 'saxophone' : ins;
       for (const k of ['piano', 'contrebasse', 'batterie']) if (k !== porteur) m.pistes[k].bloc = k === 'piano' ? 1 : 2;
       if (porteur === 'piano') m.pistes.guitare.bloc = 1;
       if (porteur === 'contrebasse') m.pistes.piano.bloc = 2;
       for (const k of G.vivants(m)) m.pistes[k].notes = G.notes(m, k);
-      m.pistes[porteur].notes = a.notes.map(n => ({ ...n, p: n.p + dec }));
+      m.pistes[porteur].notes = Airs.partie(a, porteur, 'melodie', null, INS[porteur]);
+      m.air = a.id; m.chant = porteur;
     } else {
       m = s.relire(JSON.parse(JSON.stringify(s.m)));
       m.titre ||= 'Mon morceau';
@@ -288,7 +236,7 @@ function Lumieres(s) {
 
   /* ---------- une touche est jouée ---------- */
   function frapper(p) {
-    if (!j || !j.pret || j.pause || j.fini) return;
+    if (!j || !j.pret || j.pause || j.fini) return 0;
     const sec = A.secondes(j.m), tp = j.attend ? j.tp : A.lecture.en ? A.position().brut : j.tp, q = j.lieux.get(p);
     const libres = j.cibles.filter(x => !x.etat), proche = j.attend ? libres[0] : null;
     let x;
@@ -298,7 +246,7 @@ function Lumieres(s) {
       j.fausses++;
       if (j.attend) { if (proche && (proche.a - tp) * sec < .45) { proche.gene = true; j.serie = 0; } }
       tableau();
-      return;
+      return 0;
     }
     const ecart = (tp - x.a) * sec, parfait = j.attend ? !x.gene : Math.abs(ecart) < .075;
     x.etat = 1; j.bons++; if (parfait) j.parfaits++;
@@ -306,6 +254,7 @@ function Lumieres(s) {
     j.record = Math.max(j.record, j.serie);
     if (q) { j.jugement = { mot: parfait ? j.serie && j.serie % 10 === 0 ? j.serie + ' d’affilée !' : 'Parfait' : j.attend ? 'Oui' : ecart < 0 ? 'Un peu tôt' : 'Un peu tard', c: parfait ? '#f7dfa3' : '#d9c6a5', x: q.x, y: q.y, t: performance.now() }; s.etincelles(q.x, q.y, couleur(p), parfait ? 16 : 7); s.onde(q.x, q.y, couleur(p)); }
     tableau();
+    return x.d * sec * .94;
   }
   function tableau() { $('.serie', scene).textContent = j.serie > 1 ? j.serie + ' de suite' : ''; }
   const note = () => { const n = j.cibles.length || 1; return Math.round(100 * (j.attend ? j.parfaits : j.bons - (j.bons - j.parfaits) * .15) / n); };

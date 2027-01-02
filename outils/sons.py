@@ -2,7 +2,7 @@
 
 Toutes les prises viennent de bibliothèques CC0 (domaine public volontaire) :
 VCSL et VSCO 2 CE (Versilian Studios), Virtuosity Drums, Emily Guitar et Swirly Drums (Karoryfer).
-Usage : python outils/sons.py DOSSIER_DE_TRAVAIL   (demande ffmpeg, numpy, scipy et le réseau)
+Usage : python outils/sons.py DOSSIER_DE_TRAVAIL [batterie]   (demande ffmpeg, numpy, scipy et le réseau)
 """
 import json
 import pathlib
@@ -133,6 +133,9 @@ def melodique(nom, adresses, bornes, duree, fondu, debit="72k", tenue=False, tra
 
 
 def main():
+    if sys.argv[2:] == ["batterie"]:
+        T = json.loads((ICI / "src/sons.json").read_text())
+        return finir(T)
     T = {}
     piano = VCSL + "Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_{}_vl3_rr1.wav"
     T["piano"] = melodique("piano", [(n[:-1], piano.format(n)) for n in "C1 E1 G#1 C2 E2 G#2 C3 E3 G#3 C4 E4 G#4 C5 E5 G#5 C6 E6".split()], (33, 86), 3.4, 1.6)
@@ -148,6 +151,10 @@ def main():
     T["sourdine"] = melodique("sourdine", [(n.split("_")[0][:-1], so.format(n)) for n in "A#2_v1 C3_v1 D#3_v1 G#3_v1 A#3_v1 D4_v1 F4_v1 A4_v1".split()], (52, 84), 4.2, .5, "64k", tenue=True)
     vib = VCSL + "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_{}_v2_rr1_Main.wav"
     T["vibraphone"] = melodique("vibraphone", [(n[:-1], vib.format(n)) for n in "F2 A2 C3 E3 G3 B3 D4 F4 A4 C5 E5".split()], (53, 89), 3.4, 1.8)
+    finir(T)
+
+
+def finir(T):
     # batterie : deux forces par élément ; l'écart de niveau entre éléments est gardé, puis réglé à l'oreille du mixage
     kit = TAMBOURS + "Samples/oh/{}/oh_{}.flac"
     pieces = [("grosse", "kick", "kick_snoff_vl2_rr1", "kick_snoff_vl4_rr1", .9, .9), ("claire", "snare", "snare_center_vl12", "snare_center_vl28", .9, .85),
@@ -161,13 +168,14 @@ def main():
         for suffixe, fichier, gain in (("-", doux, .55), ("+", fort, 1)):
             x = couper(attaque(lire(kit.format(dossier, fichier)), .05), duree, duree * .5)
             prises.append((cle + suffixe, x * crete * gain / np.abs(x).max()))
-    for suffixe, n, gain in (("-", 1, .2), ("+", 3, .34)):
-        x = couper(attaque(lire(BALAIS + BALAI.format(n)), .05), .9, .35)
+    # balais : de vrais coups qui s'éteignent, pas le frottement continu (il sonnait comme un souffle coupé net)
+    for suffixe, n, gain in (("-", 3, .3), ("+", 6, .5)):
+        x = couper(attaque(lire(BALAIS + BALAI.format(n)), .05), .9, .5)
         prises.append(("balai" + suffixe, x * gain / np.abs(x).max()))
     T["batterie"] = ecrire("batterie", prises, "112k")
     (ICI / "src/sons.json").write_text(json.dumps(T, separators=(",", ":")) + "\n")
 
 
-BALAI = "Samples/snare_stir/stir_dl{}_rr1.wav"
+BALAI = "Samples/snare_main/snare_hit_vl{}_rr1_top.wav"
 if __name__ == "__main__":
     main()

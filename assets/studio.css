@@ -331,13 +331,23 @@ input[type=range]::-moz-range-thumb{width:21px;height:21px;border-radius:50%;bac
 .kit .vise{box-shadow:0 0 0 4px #f0c35a,0 0 30px #f0c35a}
 @media(max-width:599px){.lumiere .doigte{display:none}}
 @keyframes viser{from{filter:brightness(.86)}}
-#lumieres{margin:auto;width:min(660px,calc(100% - 20px));max-height:calc(100dvh - 24px);padding:10px 18px 22px;border:1px solid var(--bord);border-radius:24px;background:#181310;color:inherit;overflow-y:auto}
 #lumieres::backdrop{background:#000b}#lumieres h2{font:600 1.25rem Fr,Georgia,serif;margin:18px 0 9px}#lumieres .dedans>h2:first-child{margin-top:8px}
 .puces{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}.puces::-webkit-scrollbar{display:none}
 .puces button{flex:none;display:flex;align-items:center;gap:7px;height:44px;padding:0 13px;border-radius:13px;border:1px solid var(--bord);background:#ffffff08;font-weight:600;font-size:.86rem}
 .puces svg{width:22px;height:22px;color:var(--i)}.puces [aria-pressed=true]{border-color:var(--i);background:color-mix(in srgb,var(--i) 24%,#14110f)}
 .reglages-lum{display:flex;flex-wrap:wrap;gap:8px}.reglages-lum .choix{flex:1 1 auto}.reglages-lum .choix button{flex:1;white-space:nowrap}
 .airs button{position:relative}.airs button:disabled{opacity:.5}.niveau-air{display:block;margin-top:6px;color:#f0cf8a;font-size:.82rem;font-weight:600}
+/* une ligne de la partition : son nom et son menu */
+.tete .nom{position:absolute;z-index:1;left:0;top:0;display:flex;align-items:center}.tete .nom button{position:static}
+.tete .nom [data-ligne]{min-width:34px;height:24px;min-height:24px;padding:0 0 5px;line-height:1;font-size:1.05rem;font-weight:800;letter-spacing:.05em;border-radius:8px;background:color-mix(in srgb,var(--i) 20%,var(--papier))}
+.remplir{position:absolute;z-index:2;left:calc(var(--lt) + 54px);top:50%;transform:translateY(-50%);height:40px;padding:0 17px;border-radius:99px;border:1px dashed color-mix(in srgb,var(--i) 70%,transparent);background:color-mix(in srgb,var(--i) 14%,var(--papier));color:var(--encre);font-weight:600;font-size:.88rem}
+#ligne,#lumieres{margin:auto;width:min(660px,calc(100% - 20px));max-height:calc(100dvh - 24px);padding:10px 18px 22px;border:1px solid var(--bord);border-radius:24px;background:#181310;color:inherit;overflow-y:auto}
+#ligne::backdrop{background:#000b}#ligne h2{display:flex;align-items:center;gap:10px;font:600 1.4rem Fr,Georgia,serif;margin:8px 0 12px}#ligne h2 svg{width:30px;height:30px;color:var(--i)}
+#ligne h3,#lumieres h3{font:600 1.1rem Fr,Georgia,serif;margin:18px 0 9px}#lumieres h3,#ligne h4{font:600 .86rem In,system-ui,sans-serif;color:#f0cf8a;margin:15px 0 8px}
+#ligne .choix button{flex:1}.gestes{display:flex;flex-wrap:wrap;gap:8px}.gestes .petit{height:42px}.gestes .petit:disabled{opacity:.4}
+.airs.suite button{border-color:#d9a441;background:#3a2415}.petitmot{margin-top:9px;color:var(--doux);font-size:.86rem}
+#ligne .airs button{position:relative}.airs button:disabled{opacity:.5}
+#mot:has(button){display:flex;align-items:center;gap:12px;width:max-content;text-align:left}#mot button{flex:none;padding:5px 12px;border-radius:99px;background:#14100c;color:#f7dfa3;font-weight:600;pointer-events:auto}
 @media(max-width:699px){#b-mode{padding:0 11px;font-size:.8rem;height:36px}.haut-page{gap:5px}#titre{padding:0 6px}.petit{padding:0 10px;font-size:.78rem}.conseil{font-size:.93rem}.transport #boucle,.transport #metro{order:2}.transport #annuler{margin-left:0}#accord{width:112px}#gamme{width:96px}#son{width:112px}.kit button{font-size:.6rem}.logo span{display:none}.transport{gap:5px;padding-inline:8px}.tempo button{width:32px}.tempo output{min-width:66px}.rond{width:39px;height:39px}.notes .ecrire span{display:none}.notes .ecrire{padding:0 11px}.instruments button{padding:0 12px}#jeu{height:clamp(150px,33vh,250px);height:clamp(150px,33dvh,250px)}.decaler button{width:38px}.vue{padding:0 6px;font-size:.76rem}}
 @media(max-height:620px){.instruments button{height:38px}.notes button,.intensite{height:38px}.transport,.notes{padding-block:2px}.jouer{width:44px;height:44px}.haut-page{padding-block:2px}#scene{margin:2px 0}}
 @media(max-width:360px){.qualites button{font-size:.62rem;padding:0 1px}}

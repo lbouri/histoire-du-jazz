@@ -26,7 +26,7 @@
 
   /* ---------- morceau ---------- */
   function neuf(base = {}) {
-    const m = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), titre: '', tempo: 120, swing: 60, metre: 4, mesures: 8, cle: 0, gamme: '', ambiance: 'club', volume: .8, papier: 'nuit', noms: false, style: '', palette: [], accords: [], allure: 'swing', tourne: false, graine: Math.floor(Math.random() * 1e6), tour: 0, zoom: innerWidth < 700 ? 1 : 1.15, actif: 'piano', pistes: {} };
+    const m = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), titre: '', tempo: 120, swing: 60, metre: 4, mesures: 8, cle: 0, gamme: '', ambiance: 'club', volume: .8, papier: 'nuit', noms: false, style: '', palette: [], accords: [], allure: 'swing', tourne: false, air: '', chant: '', graine: Math.floor(Math.random() * 1e6), tour: 0, zoom: innerWidth < 700 ? 1 : 1.15, actif: 'piano', pistes: {} };
     for (const [k, i] of Object.entries(INS)) m.pistes[k] = { vol: .85, pan: { piano: -.15, guitare: .25, vibraphone: .3, saxophone: .05, trompette: -.05 }[k] || 0, muet: false, solo: false, c: i.c, son: '', bloc: 0, notes: [] };
     return Object.assign(m, base);
   }
@@ -54,6 +54,8 @@
     m.accords = (Array.isArray(x.accords) ? x.accords.slice(0, 64) : []).map(b => (Array.isArray(b) ? b.slice(0, 2) : []).filter(c => Number.isInteger(c?.f) && c.f >= 0 && c.f < 12 && Object.hasOwn(G.QUALITES, c.q)).map(c => ({ f: c.f, q: String(c.q) }))).filter(b => b.length);
     m.allure = un(x.allure, Object.keys(G.ALLURES), 'swing');
     m.tourne = !!x.tourne;
+    m.air = un(x.air, Airs.map(a => a.id), '');
+    m.chant = un(x.chant, Object.keys(INS), '');
     m.graine = Math.round(nb(x.graine, 0, 1e6, m.graine));
     m.tour = Math.round(nb(x.tour, 0, 1e6, 0));
     let reste = 6000;
@@ -95,23 +97,31 @@
   addEventListener('pagehide', () => sauver());
   document.addEventListener('visibilitychange', () => { if (document.hidden) sauver(); });
   let parle;
-  function dire(t, long = 2600) { const o = $('#mot'); o.textContent = t; o.classList.add('vu'); clearTimeout(parle); parle = setTimeout(() => o.classList.remove('vu'), long); }
+  function dire(t, long = 2600, geste) {
+    const o = $('#mot');
+    o.textContent = t;
+    if (geste) { const b = el('button', { type: 'button', textContent: geste[0] }); b.addEventListener('click', () => { o.classList.remove('vu'); geste[1](); }); o.append(b); }
+    o.classList.add('vu'); clearTimeout(parle); parle = setTimeout(() => o.classList.remove('vu'), long);
+  }
 
   /* ---------- annuler, rétablir ---------- */
   const MEMOIRE = ['mesures', 'accords', 'allure', 'tourne', 'graine', 'tour', 'swing'];
-  const photo = () => JSON.stringify({ n: Object.fromEntries(Object.entries(m.pistes).map(([k, p]) => [k, [p.bloc, p.bloc ? [] : p.notes]])), m: MEMOIRE.map(k => m[k]), c: curseur });
-  function avantChange() { passe.push(photo()); if (passe.length > 80) passe.shift(); futur = []; }
+  /* ajouter un air peut aussi changer le tempo, la mesure et le titre : ceux-là ne reviennent qu'avec lui */
+  const CADRE = ['tempo', 'metre', 'cle', 'titre', 'air', 'chant'];
+  const photo = cadre => JSON.stringify({ e: cadre ? CADRE.map(k => m[k]) : null, n: Object.fromEntries(Object.entries(m.pistes).map(([k, p]) => [k, [p.bloc, p.bloc ? [] : p.notes]])), m: MEMOIRE.map(k => m[k]), c: curseur });
+  function avantChange(cadre) { passe.push(photo(cadre === true)); if (passe.length > 80) passe.shift(); futur = []; }
   function revenir(de, vers) {
     if (!de.length) return;
-    vers.push(photo());
     const x = JSON.parse(de.pop());
-    if (A.lecture.en && x.m[0] !== m.mesures) stop();
+    vers.push(photo(!!x.e));
+    if (A.lecture.en && (x.m[0] !== m.mesures || x.e)) stop();
+    if (x.e) CADRE.forEach((k, i) => { m[k] = x.e[i]; });
     for (const k of Object.keys(INS)) [m.pistes[k].bloc, m.pistes[k].notes] = x.n[k];
     MEMOIRE.forEach((k, i) => { m[k] = x.m[i]; });
     curseur = x.c; dernier = null; signature = '';
     choisir(null);
     change();
-    if (vue) afficherJeu();
+    if (vue || x.e) afficherJeu();
   }
 
   /* ---------- partition à l'écran ---------- */
@@ -153,7 +163,7 @@
     feuille.classList.toggle('grille', segs.length > 0);
     for (const k of ins) {
       const H = P.hauteur(k), p = m.pistes[k], solo = Object.values(m.pistes).some(x => x.solo);
-      h += `<div class="rang${k === m.actif ? ' actif' : ''}${(solo ? !p.solo : p.muet) ? ' muet' : ''}" data-ins="${k}" style="--i:${p.c};height:${H}px"><div class="tete"><button type="button" data-aller="${k}">${INS[k].nom}</button><svg width="${lt}" height="${H}" aria-hidden="true">${P.tete(m, k)}</svg></div><svg class="portee" width="${lg}" height="${H}" role="img" aria-label="${INS[k].nom}, ${p.notes.length} notes">${P.rangee(m, k, ech())}</svg></div>`;
+      h += `<div class="rang${k === m.actif ? ' actif' : ''}${(solo ? !p.solo : p.muet) ? ' muet' : ''}" data-ins="${k}" style="--i:${p.c};height:${H}px"><div class="tete"><div class="nom"><button type="button" data-aller="${k}">${INS[k].nom}</button><button type="button" data-ligne="${k}" aria-label="${INS[k].nom} : ajouter un air, vider la ligne">⋯</button></div><svg width="${lt}" height="${H}" aria-hidden="true">${P.tete(m, k)}</svg></div><svg class="portee" width="${lg}" height="${H}" role="img" aria-label="${INS[k].nom}, ${p.notes.length} notes">${P.rangee(m, k, ech())}</svg>${!p.notes.length && aDesNotes(m) && !enreg ? `<button type="button" class="remplir" data-ligne="${k}">+ Ajouter un air</button>` : ''}</div>`;
     }
     feuille.innerHTML = h + '<i class="tetelecture"></i>';
     index = {};
@@ -245,7 +255,8 @@
     hs.forEach((h, i) => allumer(ins, h, 0, i ? null : depuis));
     const ecrit = !lumiere && (facile ? A.lecture.en : ecrire || enreg) ? inscrire(ins, hs, depuis) : null;
     tenues.set(id, { ins, hs, voix, t0: A.temps, ecrit });
-    if (lumiere) lumieres.frapper(p);
+    /* en lumières, la note tient sa durée écrite, même si le doigt s'en va */
+    if (lumiere) tenues.get(id).dure = lumieres.frapper(p);
     else if (ecrit) envoler(ins, ecrit, depuis);
     else if (depuis) { const r = depuis.getBoundingClientRect(); etincelles(r.left + r.width / 2, r.top + r.height * .6, piste.c, 8); }
   }
@@ -256,7 +267,7 @@
     x.hs.forEach(h => eteindre(x.ins, h));
     if (x.ins !== 'batterie') {
       /* une touche effleurée donne quand même une vraie note */
-      const mini = enreg || (facile && A.lecture.en) ? .16 : Math.min(1.1, pas() * A.secondes(m));
+      const mini = x.dure || enreg || (facile && A.lecture.en) ? x.dure || .16 : Math.min(1.1, pas() * A.secondes(m));
       x.voix.forEach(v => v.arreter(Math.max(A.temps, x.t0 + mini)));
       if (x.ecrit?.g && A.lecture.en) {
         const fin = Math.round(A.droit(Math.max(0, A.position().brut), m.swing) / x.ecrit.g) * x.ecrit.g, debut = Math.round(A.droit(Math.max(0, x.ecrit.t0), m.swing) / x.ecrit.g) * x.ecrit.g;
@@ -396,6 +407,8 @@
   function ecouter(ins, n) { A.reveiller(); preparer(ins).then(() => A.jouer(A.reseau(m), ins, m.pistes[ins], n.p, n.v, A.temps, Math.min(1, n.d * A.secondes(m)))); allumer(ins, n.p, 260); }
 
   vitre.addEventListener('click', e => {
+    const ligne = e.target.closest('[data-ligne]');
+    if (ligne) { ouvrirLigne(ligne.dataset.ligne); return; }
     const aller = e.target.closest('[data-aller]');
     if (aller) { vue = ''; activer(aller.dataset.aller); return; }
     const ac = e.target.closest('.accord');
@@ -1217,6 +1230,80 @@
     if (v && !aDesNotes(m)) ouvrirListe();
     else dire(v ? 'Mode facile : toutes les notes vont ensemble.' : 'Mode libre : tous les outils sont là.');
   }
+
+  /* ---------- une ligne : la remplir avec un air, la vider ----------
+     Chaque air a une partie pour chaque instrument ; l'air déjà posé ailleurs est proposé en premier. */
+  let ligne = '', role = '';
+  const ecrites = sauf => Object.entries(m.pistes).some(([k, p]) => k !== sauf && p.notes.length && !p.bloc);
+  const rolesDe = (ins, a) => { const l = Airs.ROLES[ins]; return a && m.air === a.id && m.chant && m.chant !== ins && m.pistes[m.chant].notes.length ? [...l].sort((x, y) => (x[0] === 'melodie') - (y[0] === 'melodie')) : l; };
+  function ouvrirLigne(ins) {
+    relacherTout();
+    if (ins !== m.actif || vue) { vue = ''; activer(ins); }
+    ligne = ins; role = Airs.ROLES[ins][0][0];
+    peindreLigne();
+    $('#ligne').showModal();
+    $('#ligne').scrollTop = 0;
+  }
+  function peindreLigne() {
+    const d = $('#ligne .dedans'), p = m.pistes[ligne], i = INS[ligne], l = Airs.ROLES[ligne], suite = Airs.find(a => a.id === m.air && ecrites(ligne)), autres = ecrites(ligne);
+    const carte = (a, r, mot) => {
+      const non = autres && (a.metre || 4) !== m.metre, b = el('button', { type: 'button', disabled: non }, el('b', { textContent: mot || a.nom }), el('small', { textContent: non ? 'À ' + (a.metre || 4) + ' temps : ne va pas avec ce morceau.' : mot ? a.nom : a.texte }));
+      b.dataset.air = a.id;
+      b.addEventListener('click', () => { $('#ligne').close(); remplir(ligne, a, r); });
+      return b;
+    };
+    d.style.setProperty('--i', p.c);
+    d.innerHTML = `<h2 id="ligne-nom"><svg viewBox="0 0 24 24" aria-hidden="true">${i.icone}</svg>${i.nom}</h2><div class="gestes"><button type="button" class="petit" id="l-vider"${p.notes.length ? '' : ' disabled'}>Vider la ligne</button><button type="button" class="petit" id="l-muet" aria-pressed="${p.muet}" aria-label="Couper le son">Muet</button><button type="button" class="petit" id="l-solo" aria-pressed="${p.solo}" aria-label="Entendre seul">Solo</button></div>`;
+    if (suite) d.append(el('h3', { textContent: 'La suite de « ' + suite.nom + ' »' }), el('div', { className: 'idees airs suite' }, ...rolesDe(ligne, suite).map(([r, mot]) => carte(suite, r, mot))));
+    d.append(el('h3', { textContent: suite ? 'Un autre air' : 'Ajouter un air' }));
+    if (l.length > 1) { const c = el('div', { className: 'choix' }); c.innerHTML = l.map(([r, mot]) => `<button type="button" data-role="${r}" aria-pressed="${r === role}">${mot}</button>`).join(''); d.append(c); }
+    if (p.notes.length) d.append(el('p', { className: 'petitmot', textContent: 'L’air remplacera les notes de cette ligne.' }));
+    for (const [g, nom] of Object.entries(Airs.GENRES)) d.append(el('h4', { textContent: nom }), el('div', { className: 'idees airs' }, ...Airs.filter(a => a.genre === g && a !== suite).map(a => carte(a, role))));
+  }
+  $('#ligne').addEventListener('click', e => {
+    const d = $('#ligne'), b = e.target.closest('button'), p = m.pistes[ligne];
+    if (e.target === d || b?.classList.contains('fermer')) { d.close(); return; }
+    if (b?.dataset.role) { role = b.dataset.role; const y = d.scrollTop; peindreLigne(); d.scrollTop = y; }
+    if (b?.id === 'l-vider') { d.close(); viderLigne(ligne); }
+    if (b?.id === 'l-muet' || b?.id === 'l-solo') { const k = b.id === 'l-muet' ? 'muet' : 'solo'; p[k] = !p[k]; A.reseau(m); change(); mixage(); b.setAttribute('aria-pressed', p[k]); }
+  });
+  const ANNULER = ['Annuler', () => revenir(passe, futur)];
+  function viderLigne(ins) {
+    const p = m.pistes[ins];
+    avantChange(true);
+    p.notes = []; p.bloc = 0;
+    if (m.chant === ins) m.chant = '';
+    if (!aDesNotes(m)) { m.air = ''; if (A.lecture.en) stop(); }
+    if (!G.vivants(m).length) m.tourne = false;
+    if (!A.lecture.en) curseur = 0;
+    dernier = null; prise = null;
+    choisir(null); change(); afficherJeu();
+    dire('Ligne vidée : ' + INS[ins].nom.toLowerCase() + '.', 5000, ANNULER);
+  }
+  function remplir(ins, a, r) {
+    const accords = G.lireGrille(a.accords), p = m.pistes[ins], seul = !ecrites(ins);
+    avantChange(true);
+    if (A.lecture.en) stop();
+    if (seul) {
+      /* rien d'autre n'est écrit : l'air apporte son tempo, sa mesure et ses accords ; le groupe suivra */
+      const ancien = Airs.find(x => x.id === m.air);
+      Object.assign(m, { metre: a.metre || 4, tempo: a.tempo, swing: a.swing, cle: a.cle || 0, allure: a.allure, accords, mesures: accords.length, style: '', palette: [] });
+      if (!m.titre || m.titre === ancien?.nom) m.titre = a.nom;
+      m.air = a.id; m.chant = '';
+    }
+    const grille = m.air === a.id && m.accords.length ? m.accords : accords, mesures = Math.max(accords.length, seul ? 0 : m.mesures);
+    p.bloc = 0; p.muet = false;
+    p.notes = Airs.partie(a, ins, r, neuf({ metre: m.metre, allure: a.allure, accords: grille, mesures: accords.length, graine: m.graine, cle: m.cle }), INS[ins]);
+    m.mesures = Math.min(64, mesures);
+    if (r === 'melodie' && m.air === a.id) m.chant = ins; else if (m.chant === ins) m.chant = '';
+    curseur = 0; dernier = null; prise = null;
+    choisir(null); preparer(ins); A.reseau(m);
+    change(); afficherJeu();
+    vitre.scrollTo({ left: 0, behavior: calme ? 'instant' : 'smooth' });
+    dire(a.nom + ', ' + Airs.ROLES[ins].find(x => x[0] === r)[1].toLowerCase() + ' : c’est écrit.', 5000, ANNULER);
+    if (facile) lire();
+  }
+  clic('#b-remplir', () => ouvrirLigne(m.actif));
 
   /* ---------- les lumières : le studio prête ses instruments, puis reprend son morceau ---------- */
   const lumieres = Lumieres({

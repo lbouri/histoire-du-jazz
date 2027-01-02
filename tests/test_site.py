@@ -1224,7 +1224,7 @@ def test_lumieres_le_morceau_attend(studio):
     studio.wait_for_timeout(400)
     avant = studio.evaluate("JSON.stringify(Studio.m)")
     studio.evaluate("document.querySelector('[data-lumieres]').click()")
-    assert studio.locator("#lumieres .airs button").count() == 10
+    assert studio.locator("#lumieres .airs button").count() == studio.evaluate("Airs.length") + 1
     studio.click("#lumieres [data-ins=piano]")
     studio.click("#lumieres [data-air=clair]")
     studio.wait_for_function("Studio.lumieres.jeu?.pret && Studio.lumieres.jeu.tp >= 0", timeout=20000)
@@ -1275,3 +1275,102 @@ def test_lumieres_avec_son_propre_morceau(studio):
     studio.evaluate("Studio.lumieres.quitter(true)")
     assert studio.input_value("#titre") == "The Entertainer" and len(notes(studio, "piano")) == 77
     assert studio.evaluate("Studio.m.tempo") == 138
+
+
+def test_airs_bien_ecrits(studio):
+    """Mesures pleines, autant d'accords que de mesures, et une partie juste pour chaque instrument."""
+    assert studio.evaluate("Airs.length") >= 26
+    fautes = studio.evaluate("""() => { const o = [], lim = {piano: [36, 84], contrebasse: [28, 55], saxophone: [44, 76], guitare: [40, 76], trompette: [52, 83], vibraphone: [53, 89]};
+        for (const a of Airs) {
+            const accords = Groupe.lireGrille(a.accords), segs = Groupe.segments({accords, mesures: accords.length, metre: a.metre || 4});
+            if (a.air.split('|').length !== accords.length) o.push(a.id + ' : ' + accords.length + ' accords');
+            if (!Airs.GENRES[a.genre] || ![1, 2, 3].includes(a.niveau)) o.push(a.id + ' : fiche');
+            for (const ins of Groupe.ORDRE) for (const [r] of Airs.ROLES[ins]) {
+                const m = Studio.neuf({metre: a.metre || 4, allure: a.allure, accords, mesures: accords.length, graine: 3}), [bas, haut] = lim[ins] || [], l = Airs.partie(a, ins, r, m, {bas, haut}), q = a.id + ' ' + ins + ' ' + r;
+                if (!l.length || l.some(n => n.t + n.d > accords.length * (a.metre || 4) * 12)) o.push(q + ' : longueur');
+                if (lim[ins] && l.some(n => n.p < bas || n.p > haut)) o.push(q + ' : tessiture');
+                if (r === 'voix') { if (l.length !== a.notes.length) o.push(q + ' : notes');
+                    const faux = l.filter(n => !Groupe.tons(Groupe.auTemps(segs, n.t)).includes(n.p % 12)).length; if (faux) o.push(q + ' : ' + faux + ' notes hors accord'); }
+            }
+        } return o; }""")
+    assert fautes == []
+
+
+def test_ligne_remplir_puis_suite_pour_le_suivant(studio):
+    instrument(studio, "trompette")
+    studio.click("[data-ligne=trompette]")
+    assert studio.locator("#ligne .suite").count() == 0 and studio.is_disabled("#l-vider")
+    studio.click("#ligne [data-air=saints]")
+    assert [studio.input_value("#titre"), studio.evaluate("Studio.m.tempo"), studio.evaluate("Studio.m.mesures")] == ["When the Saints", 152, 16]
+    assert len(notes(studio, "trompette")) == 32 and studio.locator(".accord").count() == 17
+    instrument(studio, "saxophone")
+    studio.click(".rang.actif .remplir")
+    premiere = studio.locator("#ligne .airs button").first
+    assert premiere.get_attribute("data-air") == "saints" and "Deuxième voix" in premiere.inner_text()
+    assert studio.is_disabled("#ligne [data-air=grace]"), "Un air à trois temps ne va pas avec un morceau à quatre"
+    premiere.click()
+    un, deux = notes(studio, "trompette"), notes(studio, "saxophone")
+    assert [n[:2] for n in un] == [n[:2] for n in deux] and [n[2] for n in un] != [n[2] for n in deux]
+    for ins, mot in (("contrebasse", "Ligne de basse"), ("batterie", "Le rythme"), ("piano", "Les accords")):
+        instrument(studio, ins)
+        studio.click(f"[data-ligne={ins}]")
+        assert mot in studio.locator("#ligne .airs button").first.inner_text()
+        studio.locator("#ligne .airs button").first.click()
+        assert notes(studio, ins)
+    assert notes(studio, "trompette") == un
+    studio.wait_for_timeout(400)
+    studio.reload()
+    studio.click("#instruments [data-ins=vibraphone]")
+    studio.click("[data-ligne=vibraphone]")
+    assert studio.get_attribute("#ligne .airs button >> nth=0", "data-air") == "saints", "La suite est proposée même après être revenu"
+
+
+def test_ligne_vider_et_annuler(studio):
+    toucher(studio, 60, 64, 67)
+    studio.evaluate("Studio.m.pistes.saxophone.notes = [{t: 0, d: 12, p: 60, v: .6}]")
+    avant = notes(studio, "piano")
+    studio.click("[data-ligne=piano]")
+    studio.click("#l-vider")
+    assert notes(studio, "piano") == [] and len(notes(studio, "saxophone")) == 1
+    studio.click("#mot button")
+    assert notes(studio, "piano") == avant
+    # annuler un air rend aussi le tempo, la mesure et le titre
+    studio.evaluate("Studio.m.pistes.saxophone.notes = []")
+    studio.click("[data-ligne=piano]")
+    studio.click("#ligne [data-air=grace]")
+    assert studio.evaluate("[Studio.m.metre, Studio.m.tempo]") == [3, 84]
+    studio.click("#mot button")
+    assert studio.evaluate("[Studio.m.metre, Studio.m.tempo, Studio.m.titre, Studio.m.air]") == [4, 120, "", ""] and notes(studio, "piano") == avant
+
+
+def test_ligne_en_mode_facile(studio):
+    studio.click("#b-debute")
+    studio.click("#idees button:has-text('Blues en fa')")
+    studio.wait_for_function("SonStudio.lecture.en", timeout=15000)
+    studio.click("#lire")
+    studio.click("[data-ligne=saxophone]")
+    studio.click("#ligne [data-air=minuit]")
+    studio.wait_for_function("SonStudio.lecture.en", timeout=15000)
+    assert studio.evaluate("[Studio.m.air, Studio.m.accords[0][0].q]") == ["minuit", "m7"], "Le groupe suit les accords de l'air"
+    assert studio.evaluate("Studio.m.pistes.contrebasse.bloc") == 2
+    studio.click("#lire")
+
+
+def test_les_balais_s_eteignent(studio):
+    """Un frottement continu, coupé net, faisait un bruit étrange dans les ballades."""
+    if studio.viewport_size["width"] < 1000:
+        pytest.skip("Le son ne dépend pas de la taille de l'écran")
+    debut, fin = studio.evaluate("""async () => { const m = Studio.neuf({tempo: 60, ambiance: 'sec'}); m.pistes.batterie.notes = [{t: 0, d: 12, p: 'balai', v: .6}];
+        const b = await SonStudio.rendre(m), x = b.getChannelData(0), e = (a, z) => { let s = 0; for (let i = a * 44100 | 0; i < z * 44100; i++) s += x[i] * x[i]; return s / (z - a); };
+        return [e(.02, .12), e(.4, .7)]; }""")
+    assert debut > fin * 100
+
+
+def test_lumieres_la_note_tient_sa_duree(studio):
+    lumieres(studio, "saxophone", "grace", attend=True, simple=False, vitesse=1)
+    studio.wait_for_function("Studio.lumieres.jeu.tp >= 24", timeout=20000)
+    p = studio.evaluate("Studio.lumieres.jeu.cibles[0].p")
+    touche = studio.locator(f"#jeu [data-p='{p}']")
+    touche.click()
+    assert studio.evaluate("Studio.lumieres.jeu.bons") == 1
+    assert studio.evaluate("Studio.lumieres.jeu.cibles[0].d * SonStudio.secondes(Studio.lumieres.jeu.m)") > .6

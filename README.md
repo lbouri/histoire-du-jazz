@@ -26,7 +26,7 @@ L'histoire du jazz racontée comme un récit, de 1880 à aujourd'hui, avec la mu
 - **La discographie en 3D** : les albums passent de gauche à droite, on touche, on écoute
 - **Des favoris** gardés dans le navigateur, sans compte ni cookie
 - **Un lecteur dès l'accueil** : seize enregistrements de 1913 à 1925, en entier, et un dé pour en changer au hasard
-- **Le studio** : piano, contrebasse, batterie, saxophone, guitare, trompette et vibraphone à jouer du bout des doigts ; chaque note s'écrit sur la partition, les pistes se superposent, et le morceau se garde, s'imprime ou se partage (fichier, PDF, lien, WAV, MIDI). Un groupe l'accompagne : il suit une grille d'accords modifiable, et chaque instrument (calme, balance ou solo) invente une partie différente à chaque tour. Le mode lumières fait tomber les notes d'un air connu (domaine public) vers l'instrument choisi : il attend le joueur ou avance en rythme. Un mode facile, optionnel, permet de jouer sans rien savoir : un style, un groupe qui tourne, des pastilles qui vont toutes ensemble
+- **Le studio** : piano, contrebasse, batterie, saxophone, guitare, trompette et vibraphone à jouer du bout des doigts ; chaque note s'écrit sur la partition, les pistes se superposent, et le morceau se garde, s'imprime ou se partage (fichier, PDF, lien, WAV, MIDI). Un groupe l'accompagne : il suit une grille d'accords modifiable, et chaque instrument (calme, balance ou solo) invente une partie différente à chaque tour. Chaque ligne de la partition peut se vider ou se remplir avec un air connu, qui a une partie pour chaque instrument. Le mode lumières fait tomber les notes d'un air connu (domaine public) vers l'instrument choisi : il attend le joueur ou avance en rythme. Un mode facile, optionnel, permet de jouer sans rien savoir : un style, un groupe qui tourne, des pastilles qui vont toutes ensemble
 - **Une recherche** par nom, album, année ou instrument, qui pardonne les fautes de frappe, et « Surprends-moi » pour un musicien au hasard
 - **Une icône sur l'écran d'accueil** : le site s'ouvre comme une application, et les pages déjà lues restent lisibles sans connexion
 - **Un sommaire flottant** sur l'accueil et une flèche pour remonter sur toutes les pages
@@ -48,7 +48,7 @@ L'histoire du jazz racontée comme un récit, de 1880 à aujourd'hui, avec la mu
 | `src/template.html` | Page d'accueil |
 | `src/musicien.html`, `src/courant.html`, `src/favoris.html` | Modèles des autres pages |
 | `src/index_recherche.py`, `assets/chercher.js` | Recherche, « Surprends-moi » et installation |
-| `src/studio.html`, `assets/studio*` | Le studio : lumières (`studio-lumieres.js` : airs du domaine public et jeu), son, partition, instruments, groupe (`studio-groupe.js` : accords et parties inventées), idées de départ |
+| `src/studio.html`, `assets/studio*` | Le studio : lumières (`studio-airs.js` : airs du domaine public et parties par instrument, `studio-lumieres.js` : le jeu), son, partition, instruments, groupe (`studio-groupe.js` : accords et parties inventées), idées de départ |
 | `outils/sons.py` | Prépare `assets/sons/` à partir de prises CC0 (VCSL, VSCO 2 CE, Virtuosity Drums, Emily Guitar, Swirly Drums) |
 | `src/sw.js` | Copie gardée pour le hors connexion |
 | `assets/` | Logo, polices, style et script des pages de musiciens |
