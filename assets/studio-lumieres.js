@@ -7,7 +7,7 @@ const Airs = (() => {
   const RAG = 'e4e c5q e4e c5q e4e c5e~|c5h~ c5e';
   const RIFF = 'g4e a4e c5q a4q g4q|eb4e e4e g4h rq';
   const A = [
-    { id: 'clair', nom: 'Au clair de la lune', texte: 'Quatre notes pour commencer.', niveau: 1, tempo: 112, swing: 60, allure: 'swing',
+    { id: 'clair', nom: 'Au clair de la lune', texte: 'Pour commencer en douceur.', niveau: 1, tempo: 112, swing: 60, allure: 'swing',
       air: `${CLAIR}|${CLAIR}|d4q d4q d4q d4q|a3h a3h|d4q c4q b3q a3q|g3w|${CLAIR}`, accords: '0:6 0:6+7:7 0:6+7:7 0:6 0:6 0:6+7:7 0:6+7:7 0:6 7:7 5:6 2:m7+7:7 7:7 0:6 0:6+7:7 0:6+7:7 0:6' },
     { id: 'blues', nom: 'Premier blues', texte: 'Un petit riff, écrit pour ce site.', niveau: 1, tempo: 116, swing: 70, allure: 'swing',
       air: `${RIFF}|${RIFF}|g4e a4e c5q a4q g4q|f4e g4e a4h rq|${RIFF}|d5q b4q g4h|c5q a4q f4h|g4e a4e c5q a4q g4q|c4h rh`, accords: '0:7 0:7 0:7 0:7 5:7 5:7 0:7 0:7 7:7 5:7 0:7 0:7' },
