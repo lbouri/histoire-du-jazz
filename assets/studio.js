@@ -77,7 +77,7 @@
   }
 
   const CLE = 'jazz-compositions';
-  let biblio = [], m, passe = [], futur = [], curseur = 0, choix = null, ecrire = true, duree = 12, pointe = false, triolet = false, superposer = false, enreg = false, boucle = false, metro = false, intensite = .6, accord = '', dernier = null, vue = '', facile = false, prise = null;
+  let biblio = [], m, passe = [], futur = [], curseur = 0, choix = null, ecrire = true, duree = 12, pointe = false, triolet = false, superposer = false, enreg = false, boucle = false, metro = false, intensite = .6, accord = '', dernier = null, vue = '', lumiere = null, facile = false, prise = null;
   function lireBiblio() {
     try { const b = JSON.parse(localStorage.getItem(CLE)); biblio = Array.isArray(b?.liste) ? b.liste.slice(0, 60).map(relire) : []; return biblio.find(x => x.id === b.courant); } catch { return null; }
   }
@@ -86,6 +86,7 @@
   function garder() { clearTimeout(minuteur); minuteur = setTimeout(sauver, 300); }
   function sauver() {
     clearTimeout(minuteur);
+    if (lumiere) return;
     const i = biblio.findIndex(x => x.id === m.id);
     if (i >= 0) biblio[i] = m; else if (aDesNotes(m) || m.titre) biblio.unshift(m);
     try { localStorage.setItem(CLE, JSON.stringify({ courant: m.id, liste: biblio })); } catch { dire('Plus de place dans ce navigateur : effacez un ancien morceau.'); }
@@ -236,15 +237,16 @@
   const tenues = new Map(), voixSeule = {};
   function presser(id, ins, p, depuis) {
     A.reveiller();
-    const piste = m.pistes[ins], g = A.reseau(m), hs = ins === 'batterie' ? [p] : ACCORDS[INS[ins].accords && !facile ? accord : ''][1].map(i => p + i).filter(h => h <= INS[ins].haut);
+    const piste = m.pistes[ins], g = A.reseau(m), hs = ins === 'batterie' ? [p] : ACCORDS[INS[ins].accords && !facile && !lumiere ? accord : ''][1].map(i => p + i).filter(h => h <= INS[ins].haut);
     if (!A.banques[A.banque(ins, piste)]) preparer(ins);
     if (A.MONO[ins]) voixSeule[ins]?.arreter(A.temps, .05);
-    const voix = hs.map(h => A.jouer(g, ins, piste, h, intensite, A.temps, null)).filter(Boolean);
+    const voix = hs.map(h => A.jouer(g, ins, piste, h, lumiere ? .78 : intensite, A.temps, null)).filter(Boolean);
     if (A.MONO[ins]) voixSeule[ins] = voix[0];
     hs.forEach((h, i) => allumer(ins, h, 0, i ? null : depuis));
-    const ecrit = (facile ? A.lecture.en : ecrire || enreg) ? inscrire(ins, hs, depuis) : null;
+    const ecrit = !lumiere && (facile ? A.lecture.en : ecrire || enreg) ? inscrire(ins, hs, depuis) : null;
     tenues.set(id, { ins, hs, voix, t0: A.temps, ecrit });
-    if (ecrit) envoler(ins, ecrit, depuis);
+    if (lumiere) lumieres.frapper(p);
+    else if (ecrit) envoler(ins, ecrit, depuis);
     else if (depuis) { const r = depuis.getBoundingClientRect(); etincelles(r.left + r.width / 2, r.top + r.height * .6, piste.c, 8); }
   }
   function relacher(id) {
@@ -461,13 +463,14 @@
   function afficherJeu() {
     const ins = m.actif, i = INS[ins], L = jeu.clientWidth || innerWidth, c = m.pistes[ins].c;
     jeu.style.setProperty('--i', c);
-    if (vue) { vue === 'groupe' ? afficherGroupe() : afficherAccord(); return; }
+    if (vue && !lumiere) { vue === 'groupe' ? afficherGroupe() : afficherAccord(); return; }
     jeu.className = i.genre + (i.lames ? ' lames' : '') + ' ' + ins;
     let tete = '', corps = '';
-    if (facile) { afficherFacile(ins, i); return; }
+    if (facile && !lumiere) { afficherFacile(ins, i); return; }
+    const voulu = lumiere?.etendue;
     if (i.genre === 'clavier' || i.genre === 'vent') {
-      const place = i.genre === 'vent' ? L - (L < 600 ? 104 : 250) : L, n = borne(Math.floor(place / (L < 600 ? i.genre === 'vent' ? 44 : 39 : i.genre === 'vent' ? 56 : 48)), 6, 29);
-      let de = vues[ins] ?? i.vue;
+      const place = i.genre === 'vent' && !(voulu && L < 600) ? L - (L < 600 ? 104 : 250) : L, n = voulu ? Math.max(8, Array.from({ length: voulu[1] - voulu[0] + 1 }, (_, k) => voulu[0] + k).filter(p => !noire(p)).length + noire(voulu[0]) + noire(voulu[1])) : borne(Math.floor(place / (L < 600 ? i.genre === 'vent' ? 44 : 39 : i.genre === 'vent' ? 56 : 48)), 6, 29);
+      let de = voulu ? voulu[0] : vues[ins] ?? i.vue;
       while (noire(de)) de--;
       const blanches = [];
       for (let p = de; blanches.length < n && p <= i.haut; p++) if (!noire(p)) blanches.push(p);
@@ -481,7 +484,8 @@
       corps = `<div class="touches">${corps}</div>`;
       if (i.genre === 'vent') corps = `<div class="doigte" id="doigte" aria-hidden="true">${ins === 'saxophone' ? DOIGTE_SAX : DOIGTE_TROMPETTE}</div>` + corps;
     } else if (i.genre === 'cordes') {
-      const n = borne(Math.floor((L - 24) / (L < 600 ? 46 : 62)), 6, 13), max = 13 - n, de = borne(vues[ins] ?? 0, 0, max);
+      const n = borne(Math.floor((L - 24) / (L < 600 ? 46 : 62)), 6, 13), max = 13 - n, couvre = d => voulu ? Array.from({ length: voulu[1] - voulu[0] + 1 }, (_, k) => voulu[0] + k).filter(p => i.cordes.some(v => p >= v + d && p < v + d + n)).length : 0;
+      const de = voulu ? Array.from({ length: max + 1 }, (_, d) => d).reduce((a, d) => couvre(d) > couvre(a) ? d : a, 0) : borne(vues[ins] ?? 0, 0, max);
       vues[ins] = de;
       tete = decaler(de ? 'Case ' + de : 'À vide', 'case ' + (de + n - 1), de > 0, de < max);
       corps = `<div class="manche" style="--n:${n}">` + Array.from({ length: n }, (_, j) => `<i class="case${de + j === 0 ? ' sillet' : ''}${[3, 5, 7, 9].includes(de + j) ? ' repere' : de + j === 12 ? ' repere deux' : ''}" style="left:${j * 100 / n}%;width:${100 / n}%"><small>${de + j || ''}</small></i>`).join('')
@@ -666,7 +670,10 @@
     gr.dataset.groupe = '';
     gr.setAttribute('role', 'tab');
     gr.setAttribute('aria-selected', !!vue);
-    $('#instruments').prepend(gr);
+    const lu = el('button', { type: 'button', className: 'tous', innerHTML: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.500h18M7 20.500v-5M12 20.500v-5M17 20.500v-5"/><rect class="p" x="5" y="8" width="4" height="5" rx="1.300"/><rect class="p" x="10" y="3" width="4" height="7" rx="1.300"/><rect class="p" x="15" y="6.500" width="4" height="5" rx="1.300"/></svg><span>Lumières</span>' });
+    lu.dataset.lumieres = '';
+    lu.setAttribute('aria-haspopup', 'dialog');
+    $('#instruments').prepend(gr, lu);
     $('#tempo b').textContent = m.tempo;
     $('#tempo small').textContent = TEMPOS.find(x => m.tempo < x[0])[1];
     $('#lire').classList.toggle('on', A.lecture.en && !enreg);
@@ -710,7 +717,7 @@
   }
 
   const clic = (s, f) => $(s).addEventListener('click', f);
-  $('#instruments').addEventListener('click', e => { if (e.target.closest('[data-groupe]')) { montrer('groupe'); return; } const b = e.target.closest('[data-ins]'); if (b && (vue || b.dataset.ins !== m.actif)) { const ici = b.dataset.ins === m.actif; vue = ''; activer(b.dataset.ins, ici); } });
+  $('#instruments').addEventListener('click', e => { if (e.target.closest('[data-lumieres]')) { ouvrirLumieres(); return; } if (e.target.closest('[data-groupe]')) { montrer('groupe'); return; } const b = e.target.closest('[data-ins]'); if (b && (vue || b.dataset.ins !== m.actif)) { const ici = b.dataset.ins === m.actif; vue = ''; activer(b.dataset.ins, ici); } });
   clic('#lire', () => A.lecture.en ? stop() : lire());
   clic('#enregistrer', () => A.lecture.en ? stop() : lire(true));
   clic('#debut', () => { if (A.lecture.en) { stop(); } curseur = 0; dernier = null; choisir(null); placerCurseur(); vitre.scrollTo({ left: 0, behavior: calme ? 'instant' : 'smooth' }); });
@@ -1211,11 +1218,35 @@
     else dire(v ? 'Mode facile : toutes les notes vont ensemble.' : 'Mode libre : tous les outils sont là.');
   }
 
+  /* ---------- les lumières : le studio prête ses instruments, puis reprend son morceau ---------- */
+  const lumieres = Lumieres({
+    $, el, A, P, G, INS, neuf, relire, preparer, etincelles, onde,
+    get m() { return lumiere ? lumiere.avant : m; },
+    entrer(x, etendue) { relacherTout(); if (!lumiere) { sauver(); lumiere = { avant: m, vues: { ...vues } }; } lumiere.etendue = etendue; m = x; },
+    afficher() { afficherJeu(); },
+    sortir(x) {
+      relacherTout();
+      const l = lumiere;
+      lumiere = null;
+      m = l.avant;
+      for (const k of Object.keys(vues)) delete vues[k];
+      Object.assign(vues, l.vues);
+      if (x) { vue = ''; ouvrirMorceau(x); } else { A.reseau(m); afficherJeu(); dessiner(); etats(); montrerOnglet(); }
+    }
+  });
+  function ouvrirLumieres() { if (A.lecture.en) stop(); relacherTout(); lumieres.ouvrir(); }
+  clic('#b-lumieres', ouvrirLumieres);
+
   /* ---------- clavier de l'ordinateur ---------- */
   const CLAVIER = ['KeyA', 'KeyW', 'KeyS', 'KeyE', 'KeyD', 'KeyF', 'KeyT', 'KeyG', 'KeyY', 'KeyH', 'KeyU', 'KeyJ', 'KeyK', 'KeyO', 'KeyL', 'KeyP', 'Semicolon'];
   const BATTERIE = { KeyA: 'grosse', KeyS: 'claire', KeyD: 'rim', KeyF: 'charley', KeyG: 'ouvert', KeyH: 'ride', KeyJ: 'tom1', KeyK: 'tom2', KeyL: 'crash', KeyB: 'balai', KeyP: 'pied' };
   addEventListener('keydown', e => {
     if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) && e.target.type !== 'range' || $('dialog[open]')) return;
+    if (lumiere && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      if (e.key === 'Escape') { lumieres.quitter(); return; }
+      if (e.code === 'Space') { if (!e.target.closest('.fin-lum')) { e.preventDefault(); if (!e.repeat) lumieres.pause(); } return; }
+      if (/^(Backspace|Delete|Arrow|Digit)/.test(e.code)) return;
+    } else if (lumiere) return;
     if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ') { e.preventDefault(); e.shiftKey ? revenir(futur, passe) : revenir(passe, futur); return; }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.code === 'Space' && !e.repeat) { e.preventDefault(); A.lecture.en ? stop() : lire(); return; }
@@ -1228,7 +1259,7 @@
       curseur = borne(curseur + (e.key === 'ArrowLeft' ? -grille() : grille()), 0, A.longueur(m) - 1); dernier = null; placerCurseur(); voir(curseur); return;
     }
     if (choix && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); $(`[data-r=${e.key === 'ArrowUp' ? 'haut' : 'bas'}]`).click(); return; }
-    if (facile) {
+    if (facile && !lumiere) {
       const k = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0'].indexOf(e.code), b = $$('#jeu [data-p]')[k], id = 'clavier' + e.code;
       if (b && !e.repeat && !tenues.has(id)) presser(id, m.actif, valeur(b), b);
       if (m.actif !== 'batterie') return;
@@ -1251,7 +1282,7 @@
   tailleCiel();
   afficherJeu(); mixage(); dessiner(); etats(); montrerOnglet();
   let largeur = innerWidth;
-  addEventListener('resize', () => { tailleCiel(); if (innerWidth !== largeur) { largeur = innerWidth; } afficherJeu(); });
+  addEventListener('resize', () => { tailleCiel(); if (innerWidth !== largeur) { largeur = innerWidth; } afficherJeu(); if (lumiere) lumieres.mesurer(); });
   document.fonts?.ready.then(() => dessiner());
   depuisLien().then(x => {
     if (!x) return;
@@ -1260,7 +1291,7 @@
     dire('Morceau reçu. C’est votre copie : modifiez-la librement.', 4200);
   });
   preparer(m.actif);
-  document.addEventListener('visibilitychange', () => { if (document.hidden && A.lecture.en) stop(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) return; if (lumiere) { if (!lumieres.jeu?.pause) lumieres.pause(); } else if (A.lecture.en) stop(); });
   /* prise pour les tests */
-  window.Studio = { get m() { return m; }, get vue() { return vue; }, deroule, get curseur() { return curseur; }, relire, neuf, lien, eclairer };
+  window.Studio = { get m() { return m; }, get vue() { return vue; }, deroule, lumieres, get curseur() { return curseur; }, relire, neuf, lien, eclairer };
 })();

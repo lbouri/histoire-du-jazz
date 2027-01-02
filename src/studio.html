@@ -37,7 +37,7 @@
  </section>
  <section id="scene" aria-label="Partition">
   <div id="partition" tabindex="0"><div id="feuille"></div></div>
-  <div id="vide"><p>La page est blanche.</p><p>Jouez une note : elle s’écrit ici.</p><button type="button" id="b-idee">Partir d’une idée</button> <button type="button" id="b-debute">Je débute</button></div>
+  <div id="vide"><p>La page est blanche.</p><p>Jouez une note : elle s’écrit ici.</p><button type="button" id="b-idee">Partir d’une idée</button> <button type="button" id="b-debute">Je débute</button> <button type="button" id="b-lumieres">Jouer un air connu</button></div>
   <div id="retouche" role="toolbar" aria-label="Modifier la note" hidden><b id="r-nom"></b><button type="button" data-r="haut" aria-label="Monter d’un demi-ton">↑</button><button type="button" data-r="bas" aria-label="Descendre d’un demi-ton">↓</button><button type="button" data-r="avant" aria-label="Avancer dans le temps">←</button><button type="button" data-r="apres" aria-label="Reculer dans le temps">→</button><button type="button" data-r="sup" aria-label="Supprimer la note"><svg viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg></button><button type="button" data-r="fin" aria-label="Terminer">✓</button></div>
   <p id="compte" aria-hidden="true"></p>
  </section>
@@ -54,6 +54,10 @@
   <button type="button" data-zoom="1" aria-label="Agrandir la partition"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21M7.500 10.500h6M10.500 7.500v6"/></svg></button>
  </section>
  <section class="instruments" role="tablist" aria-label="Instruments" id="instruments"></section>
+ <section id="pluie" aria-label="Notes lumineuses">
+  <div class="tete-lum"><button type="button" class="rond" id="lum-fermer" aria-label="Quitter">✕</button><b class="titre-lum"></b><span class="serie" role="status"></span><button type="button" class="jouer on" id="lum-pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path class="p l" d="M8 5l12 7-12 7z"/><path class="p s" d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg></button></div>
+  <div class="avance" aria-hidden="true"><i></i></div><p class="rebours" aria-hidden="true"></p><div class="fin-lum" hidden></div>
+ </section>
  <section id="jeu" aria-label="Instrument"></section>
 </main>
 <aside id="reglages" aria-label="Réglages">
@@ -92,6 +96,8 @@
  <h2>Partager</h2>
  <div class="deux"><button type="button" class="large" id="x-lien">Copier un lien<small>Qui l’ouvre reçoit sa copie</small></button><label class="tours" for="x-tours" hidden>Le son et le MIDI durent<select id="x-tours"><option value="1">un tour</option><option value="2">deux tours</option><option value="3">trois tours</option><option value="4">quatre tours</option></select></label><button type="button" class="large" id="x-wav"><span>Le son</span><small>Fichier audio WAV</small></button><button type="button" class="large" id="x-midi">Fichier MIDI<small>Pour un logiciel de musique</small></button></div>
 </dialog>
+<dialog id="lumieres" aria-label="Suivre les lumières"><button type="button" class="fermer" aria-label="Fermer">✕</button><div class="dedans"></div></dialog>
+<canvas id="rayons" aria-hidden="true"></canvas>
 <p id="mot" role="status"></p>
 <canvas id="eclats" aria-hidden="true"></canvas>
 <div id="impression"></div>
@@ -101,6 +107,7 @@
 <script src="assets/studio-partition.js"></script>
 <script src="assets/studio-groupe.js"></script>
 <script src="assets/studio-idees.js"></script>
+<script src="assets/studio-lumieres.js"></script>
 <script src="assets/studio.js"></script>
 </body>
 </html>

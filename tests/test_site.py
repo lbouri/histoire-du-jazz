@@ -1198,3 +1198,80 @@ def test_groupe_ne_sature_pas_et_laisse_passer_le_soliste(studio):
             const d = (await SonStudio.rendre(x)).getChannelData(0); let c = 0, s = 0; for (const v of d) { c = Math.max(c, Math.abs(v)); s += v * v; } return [c, s / d.length]; };
         return [(await rendre())[0], (await rendre('saxophone'))[1], (await rendre('guitare'))[1]]; }""")
     assert crete < 1 and solo > accords * 2
+
+
+def lumieres(page, ins, air, attend=True, simple=True, vitesse=1):
+    page.evaluate(f"""() => {{ const l = Studio.lumieres; Object.assign(l.reglage, {{ins: '{ins}', simple: {str(simple).lower()}, vitesse: {vitesse}}}); return l.commencer('{air}', {{attend: {str(attend).lower()}}}); }}""")
+    page.wait_for_function("Studio.lumieres.jeu?.pret", timeout=20000)
+
+
+def test_lumieres_tous_les_airs_sur_tous_les_instruments(studio):
+    """Chaque note de chaque air a sa touche à l'écran, et le clavier ne déborde pas."""
+    fautes = studio.evaluate("""async () => { const o = [], l = Studio.lumieres;
+        for (const ins of Groupe.ORDRE) for (const a of Airs) {
+            Object.assign(l.reglage, {ins, simple: false}); await l.commencer(a.id, {attend: true});
+            const j = l.jeu, q = ins + ' ' + a.id;
+            if (ins !== 'batterie' && j.cibles.length !== a.notes.length) o.push(q + ' : ' + j.cibles.length + ' sur ' + a.notes.length);
+            if (!j.cibles.length || j.cibles.some(x => { const r = j.lieux.get(x.p).b.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth || r.width < 20; })) o.push(q + ' : touche hors écran');
+            l.reglage.simple = true; await l.commencer(a.id);
+            if (l.jeu.cibles.some((x, i, t) => i && Math.round(x.a - t[i - 1].a) < 11)) o.push(q + ' : trop serré en simple');
+        } l.quitter(); return o; }""")
+    assert fautes == []
+
+
+def test_lumieres_le_morceau_attend(studio):
+    toucher(studio, 60, 64)
+    studio.wait_for_timeout(400)
+    avant = studio.evaluate("JSON.stringify(Studio.m)")
+    studio.evaluate("document.querySelector('[data-lumieres]').click()")
+    assert studio.locator("#lumieres .airs button").count() == 10
+    studio.click("#lumieres [data-ins=piano]")
+    studio.click("#lumieres [data-air=clair]")
+    studio.wait_for_function("Studio.lumieres.jeu?.pret && Studio.lumieres.jeu.tp >= 0", timeout=20000)
+    studio.wait_for_timeout(500)
+    assert studio.evaluate("Studio.lumieres.jeu.tp") == 0, "Le temps s'arrête sur la première note"
+    vise = studio.locator("#jeu .vise")
+    assert vise.count() >= 1
+    bonne = studio.evaluate("Studio.lumieres.jeu.cibles[0].p")
+    toucher(studio, bonne + 4)
+    assert studio.evaluate("[Studio.lumieres.jeu.tp, Studio.lumieres.jeu.bons]") == [0, 0]
+    toucher(studio, bonne)
+    studio.wait_for_function("Studio.lumieres.jeu.tp > 2")
+    assert studio.evaluate("Studio.lumieres.jeu.bons") == 1
+    # un robot joue la suite
+    studio.evaluate("""() => { const l = Studio.lumieres; l.jeu.m.tempo = 900;
+        const r = () => { const j = l.jeu; if (!j || j.fini) return; const x = j.cibles.find(c => !c.etat); if (x && x.a <= j.tp + 1e-6) l.frapper(x.p); requestAnimationFrame(r); }; r(); }""")
+    studio.wait_for_selector(".fin-lum:not([hidden])", timeout=30000)
+    assert "43 notes sur 44" in studio.inner_text(".fin-lum") and studio.inner_text(".etoiles") == "★★★"
+    studio.click("#lum-fermer")
+    assert studio.evaluate("JSON.stringify(Studio.m)") == avant, "Le morceau en cours n'a pas bougé"
+    studio.evaluate("document.querySelector('[data-lumieres]').click()")
+    assert studio.inner_text("[data-air=clair] .niveau-air") == "★★★"
+    studio.click("#lumieres .fermer")
+
+
+def test_lumieres_en_rythme(studio):
+    lumieres(studio, "saxophone", "saints", attend=False, simple=False)
+    assert studio.evaluate("Studio.lumieres.jeu.m.pistes.saxophone.notes.length") == 0, "L'ordinateur ne joue pas à ma place"
+    studio.evaluate("""() => { const l = Studio.lumieres, r = () => { const j = l.jeu; if (!j || j.fini) return;
+        const x = j.cibles.find(c => !c.etat); if (x && x.a <= j.tp && x !== j.cibles[3]) l.frapper(x.p); requestAnimationFrame(r); }; r(); }""")
+    studio.wait_for_function("Studio.lumieres.jeu.bons > 6", timeout=30000)
+    assert studio.evaluate("[Studio.lumieres.jeu.rate, Studio.lumieres.jeu.cibles[3].etat]") == [1, -1]
+    studio.click("#lum-pause")
+    assert not studio.evaluate("SonStudio.lecture.en")
+    studio.click("#lum-pause")
+    assert studio.evaluate("SonStudio.lecture.en")
+    studio.keyboard.press("Escape")
+    assert not studio.evaluate("SonStudio.lecture.en || document.body.classList.contains('lumiere')")
+
+
+def test_lumieres_avec_son_propre_morceau(studio):
+    idee(studio, "Blues en fa")
+    lumieres(studio, "contrebasse", "", simple=False)
+    assert studio.evaluate("Studio.lumieres.jeu.cibles.length") == len(studio.evaluate("Studio.lumieres.jeu.m.pistes.contrebasse.partition"))
+    studio.click("#lum-fermer")
+    assert studio.evaluate("Studio.m.pistes.contrebasse.bloc") == 2
+    lumieres(studio, "piano", "entertainer", vitesse=.5)
+    studio.evaluate("Studio.lumieres.quitter(true)")
+    assert studio.input_value("#titre") == "The Entertainer" and len(notes(studio, "piano")) == 77
+    assert studio.evaluate("Studio.m.tempo") == 138
