@@ -536,7 +536,7 @@ def test_l_icone_sur_l_ecran_d_accueil(site):
     site.click(".poche[data-action]")
     assert site.locator(".aide li").count() >= 3
     site.click(".aide .btn")
-    assert site.locator(".aide").count() == 0
+    site.locator(".aide").wait_for(state="detached", timeout=3000)
 
 
 def test_hors_connexion(browser):
